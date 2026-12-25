@@ -1,4 +1,4 @@
-- Téléphone : le conseil tient sur une seule ligne fine, avec le pourcentage de montée de taverne dedans
-- Fond en verre teinté : on voit le jeu à travers
-- Panneau ouvert plus étroit et plus compact sur téléphone
-- Phones: slim one-line advice bar, see-through background, tighter panel
+- Téléphone : le conseil se range dans la bande libre à côté du plateau, à droite ou à gauche ; le faire glisser vers le milieu le remet sur une ligne
+- Fond translucide, panneau ouvert plus compact
+- Phones: advice sits in the free band beside the board, left or right; drag it to the middle for a one-line bar
+- See-through background, tighter panel

@@ -117,23 +117,23 @@ public class OverlayService extends Service implements Hs.Sink {
         tabs = Ui.box(this, LinearLayout.HORIZONTAL); { int g = Ui.dp(this, 10); tabs.setPadding(g, Ui.dp(this, 6), g, g); } root.addView(tabs, Ui.lp(-1, -2, 0));
         int type = Build.VERSION.SDK_INT >= 26 ? 2038 : WindowManager.LayoutParams.TYPE_PHONE;
         wp = new WindowManager.LayoutParams(-2, -2, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT);
-        wp.gravity = Gravity.TOP | Gravity.LEFT; wp.x = prefs.getInt("x", Ui.dp(this, 12)); wp.y = prefs.getInt("y", Ui.dp(this, 60));
+        wp.gravity = Gravity.TOP | Gravity.LEFT; wp.x = prefs.getInt("x", Ui.dp(this, 12)); wp.y = prefs.getInt("y", Ui.dp(this, phone() ? 8 : 60));
         if (phone()) wp.y = prefs.getInt("y", Ui.dp(this, 8)); small = prefs.getBoolean("small", true); if (!prefs.getBoolean("v113", false)) { small = true; prefs.edit().putBoolean("v113", true).putBoolean("small", true).apply(); } if (!prefs.getBoolean("v124", false)) prefs.edit().putBoolean("v124", true).putBoolean("rail", false).apply(); rail = prefs.getBoolean("rail", false);
         View.OnTouchListener drag = new View.OnTouchListener() {
             float dx, dy; int sx, sy; boolean moved;
             public boolean onTouch(View v, MotionEvent e) {
-                if (e.getAction() == MotionEvent.ACTION_DOWN) { dx = e.getRawX(); dy = e.getRawY(); sx = wp.x; sy = wp.y; moved = false; }
+                if (e.getAction() == MotionEvent.ACTION_DOWN) { dx = e.getRawX(); dy = e.getRawY(); if (wp.gravity != (Gravity.TOP | Gravity.LEFT)) { int[] at = new int[2]; root.getLocationOnScreen(at); sx = at[0]; sy = at[1]; } else { sx = wp.x; sy = wp.y; } moved = false; }
                 else if (e.getAction() == MotionEvent.ACTION_MOVE) {
                     float mx = e.getRawX() - dx, my = e.getRawY() - dy;
                     if (!moved && Math.hypot(mx, my) < Ui.dp(OverlayService.this, 8)) return true;
-                    moved = true; wp.x = sx + (int) mx; wp.y = sy + (int) my; clamp(); update();
+                    moved = true; wp.gravity = Gravity.TOP | Gravity.LEFT; wp.x = sx + (int) mx; wp.y = sy + (int) my; clamp(); update();
                 } else if (e.getAction() == MotionEvent.ACTION_UP) {
-                    if (moved) prefs.edit().putInt("x", wp.x).putInt("y", wp.y).apply(); else if (small) { small = false; size(); }
+                    if (moved) dropped(); else if (small) { small = false; size(); }
                 }
                 return true;
             }
         }; head.setOnTouchListener(drag); pics.setOnTouchListener(drag);
-        clamp(); measure(); wm.addView(root, wp); dots = new Dots(this, wm, prefs, Dots.SHOP); heroDots = new Dots(this, wm, prefs, Dots.HERO); pickDots = new Dots(this, wm, prefs, Dots.PICK); boardDots = new Dots(this, wm, prefs, Dots.BOARD);
+        clamp(); measure(); cutout(); anchor(); wm.addView(root, wp); dots = new Dots(this, wm, prefs, Dots.SHOP); heroDots = new Dots(this, wm, prefs, Dots.HERO); pickDots = new Dots(this, wm, prefs, Dots.PICK); boardDots = new Dots(this, wm, prefs, Dots.BOARD);
 ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher); logo.setContentDescription(Lang.tr("BG Tracker actif, ouvrir le panneau"));
         badge = new Floating(this, wm, prefs, logo, Ui.dp(this, 52), Ui.dp(this, 52), 0.22f, 0.42f, new Runnable() { public void run() { small = !small; size(); } });
         railBox = Ui.box(this, LinearLayout.VERTICAL); railBox.setBackground(Ui.round(this, Ui.BG, 8)); railBox.setContentDescription(Lang.tr("Adversaires")); railWin = new Floating(this, wm, prefs, railBox, Ui.dp(this, 42), Ui.dp(this, 46 * 7), -0.64f, 0.45f, new Runnable() { public void run() { tapRail(); } });
@@ -150,16 +150,16 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
     /** Sur telephone, la taverne n'est pas au meme endroit : pas d'etiquette tant que la position n'a pas ete reglee. */
     private boolean placed(String what) { return !phone() && !Ui.MAC || calibrate.equals(what) || prefs.getBoolean("set_" + what, false); }
     private DisplayMetrics screen() { DisplayMetrics m = new DisplayMetrics(); wm.getDefaultDisplay().getRealMetrics(m); return m; }
-    private void clamp() { DisplayMetrics m = screen(); wp.x = Math.max(0, Math.min(wp.x, m.widthPixels - Ui.dp(this, 120))); wp.y = Math.max(0, Math.min(wp.y, m.heightPixels - Ui.dp(this, 60))); }
+    private void clamp() { DisplayMetrics m = screen(); int k = Ui.dp(this, 120), w = root == null ? 0 : root.getWidth(); if (small && phone() && w > 0) k = Math.min(k, w); wp.x = Math.max(0, Math.min(wp.x, m.widthPixels - k)); wp.y = Math.max(0, Math.min(wp.y, m.heightPixels - Ui.dp(this, 60))); }
     private void measure() {
         DisplayMetrics m = screen(); boolean land = m.widthPixels > m.heightPixels; wp.width = small ? -2 : Math.min(Ui.dp(this, phone() ? 330 : 400), (int) (m.widthPixels * (land ? 0.6f : 0.94f))); head.setVisibility(small ? View.GONE : View.VISIBLE);
         scroll.max = phone() ? Math.max(Ui.dp(this, 150), m.heightPixels - Ui.dp(this, 104)) : (int) (m.heightPixels * 0.62f); int g = Ui.dp(this, phone() ? 5 : 10); tabs.setPadding(g, g / 2, g, g); head.setPadding(Ui.dp(this, 18), Ui.dp(this, phone() ? 6 : 8), Ui.dp(this, phone() ? 6 : 8), phone() ? Ui.dp(this, 2) : 0); if (phone() && !small) { wp.y = Math.min(wp.y, Ui.dp(this, 6)); wp.x = Math.max(0, Math.min(wp.x, m.widthPixels - wp.width)); }
         tabs.setVisibility(small ? View.GONE : View.VISIBLE); scroll.setVisibility(small ? View.GONE : View.VISIBLE);
     }
     void veil(boolean on) { int v = on ? View.GONE : View.VISIBLE; for (View x : new View[]{root, badge == null ? null : badge.v, railBox, upText, dots, heroDots, pickDots, boardDots}) if (x != null) x.setVisibility(v); if (on) { closePeek(); if (chart != null) chart.close(); } }
-    private void size() { prefs.edit().putBoolean("small", small).apply(); if (small) { wp.x = prefs.getInt("x", Ui.dp(this, 12)); wp.y = prefs.getInt("y", Ui.dp(this, 60)); clamp(); } measure(); update(); signature = ""; request(); }
+    private void size() { prefs.edit().putBoolean("small", small).apply(); if (small) { wp.gravity = Gravity.TOP | Gravity.LEFT; wp.x = prefs.getInt("x", Ui.dp(this, 12)); wp.y = prefs.getInt("y", Ui.dp(this, phone() ? 8 : 60)); clamp(); } measure(); anchor(); update(); signature = ""; request(); }
     private void update() { try { wm.updateViewLayout(root, wp); } catch (Throwable ignored) { } }
-    @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); if (root != null && instance != null) { clamp(); measure(); update(); shopKey = heroKey = pickKey = boardKey = upKey = ""; up.hide(); railWin.hide(); railKey = ""; closePeek(); badge.hide(); chart.close(); request(); } }
+    @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); if (root != null && instance != null) { clamp(); measure(); anchor(); signature = ""; update(); shopKey = heroKey = pickKey = boardKey = upKey = ""; up.hide(); railWin.hide(); railKey = ""; closePeek(); badge.hide(); chart.close(); request(); } }
 
     // ---- affichage
     private void draw() {
@@ -206,7 +206,7 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
     }
     /** Bandeau reduit : image de chaque carte citee, avec ce qu'il faut en faire. */
 private void pictures(GameTracker.State s) {
-        pics.removeAllViews(); boolean alert = false; if (small && phone()) { alert = slim(s); android.graphics.drawable.GradientDrawable g = Ui.glass(this, 22); if (alert) g.setStroke(Ui.dp(this, 1), Ui.RED); if (root != null) root.setBackground(g); pics.setVisibility(View.VISIBLE); return; } { int g = Ui.dp(this, 10); pics.setPadding(g, g, g, g); } if (small) {
+        pics.removeAllViews(); boolean alert = false; if (small && phone()) { alert = dock() > 0 ? column(s) : slim(s); Ui.MAIN.removeCallbacks(fit); Ui.MAIN.postDelayed(fit, 60); android.graphics.drawable.GradientDrawable g = Ui.glass(this, dock() > 0 ? 18 : 22); if (alert) g.setStroke(Ui.dp(this, 1), Ui.RED); if (root != null) root.setBackground(g); pics.setVisibility(View.VISIBLE); return; } { int g = Ui.dp(this, 10); pics.setPadding(g, g, g, g); } if (small) {
             GameTracker.Player next = null; for (GameTracker.Player p : s.players) if (p.next) next = p; String one = null;
             if (!live || !s.inGame || s.over || !s.battlegrounds) one = headline(s, next);
             else if (s.choosing) { GameTracker.HeroChoice b = null; double v = 9; for (GameTracker.HeroChoice h : s.choices) { Stats.Hero x = Stats.hero(h.cardId); if (x != null && x.avg < v) { v = x.avg; b = h; } } if (b == null) one = "Choix du héros"; else wide(tile(b.cardId, big(), Ui.GOLD), b.name, Ui.GOLD, String.format(Locale.FRANCE, "Place moyenne %.2f", v), Ui.DIM); }
@@ -216,6 +216,44 @@ private void pictures(GameTracker.State s) {
             if (one != null) { TextView t = Ui.text(this, one, 15, Ui.TXT, true); int g = Ui.dp(this, 6); t.setPadding(g, g, g, g); pics.addView(t, Ui.lp(-2, -2, 0)); }
         }
         android.graphics.drawable.GradientDrawable d = small ? Ui.glass(this, 18) : Ui.round(this, Ui.BG, 18); if (!small) d.setStroke(Math.max(1, Ui.dp(this, 1)), Ui.EDGE); if (alert) d.setStroke(Ui.dp(this, 2), Ui.RED); if (root != null) root.setBackground(d); pics.setVisibility(small ? View.VISIBLE : View.GONE);
+    }
+    // ---- telephone large : le conseil se range dans la bande libre a droite ou a gauche du plateau
+    /** 0 : libre, 1 : colonne a gauche, 2 : colonne a droite. */
+    private int dock() {
+        DisplayMetrics m = screen(); if (!phone() || m.widthPixels < 1.9f * m.heightPixels) return 0; String d = prefs.getString("side", ""); return d.equals("free") ? 0 : d.equals("L") ? 1 : d.equals("R") ? 2 : camera() == 2 ? 1 : 2; // au depart, du cote sans camera
+    }
+    /** Cote de la camera quand le telephone est couche : 1 gauche, 2 droite. */
+    private int camera() { return wm.getDefaultDisplay().getRotation() == 3 ? 2 : 1; }
+    /** Autorise la fenetre a occuper la zone de la camera, sinon Android la decale. Champ absent du SDK de compilation. */
+    private void cutout() { if (Build.VERSION.SDK_INT >= 28) try { WindowManager.LayoutParams.class.getField("layoutInDisplayCutoutMode").setInt(wp, Build.VERSION.SDK_INT >= 30 ? 3 : 1); } catch (Throwable ignored) { } }
+    private void anchor() {
+        int d = dock(); if (d == 0) { wp.gravity = Gravity.TOP | Gravity.LEFT; return; } DisplayMetrics m = screen();
+        if (small) { wp.gravity = Gravity.CENTER_VERTICAL | (d == 1 ? Gravity.LEFT : Gravity.RIGHT); wp.x = Ui.dp(this, d == camera() ? 32 : 6); wp.y = prefs.getInt("sy", 0); }
+        else { wp.gravity = Gravity.TOP | Gravity.LEFT; int e = Ui.dp(this, d == camera() ? 32 : 8); wp.x = d == 1 ? e : Math.max(0, m.widthPixels - wp.width - e); wp.y = Ui.dp(this, 6); }
+    }
+    /** Fin de glissement : pres d'un bord on se range en colonne, ailleurs on reste en ligne. */
+    private void dropped() {
+        DisplayMetrics m = screen(); int edge = Ui.dp(this, 36); if (small && phone() && m.widthPixels >= 1.9f * m.heightPixels) { boolean l = wp.x < edge, q = wp.x + root.getWidth() > m.widthPixels - edge; prefs.edit().putString("side", l ? "L" : q ? "R" : "free").apply(); if (l || q) { int h = root.getHeight(), top = (m.heightPixels - h) / 2; prefs.edit().putInt("sy", Math.max(-top, Math.min(top, wp.y - top))).apply(); anchor(); signature = ""; update(); request(); return; } signature = ""; request(); }
+        prefs.edit().putInt("x", wp.x).putInt("y", wp.y).apply();
+    }
+    /** La ligne libre s'allonge selon le conseil : elle ne doit jamais sortir de l'ecran. */
+    private final Runnable fit = new Runnable() { public void run() { if (root == null || instance == null || !small || !phone() || wp.gravity != (Gravity.TOP | Gravity.LEFT)) return; DisplayMetrics m = screen(); int x = Math.max(0, Math.min(wp.x, m.widthPixels - root.getWidth())), y = Math.max(0, Math.min(wp.y, m.heightPixels - root.getHeight())); if (x != wp.x || y != wp.y) { wp.x = x; wp.y = y; update(); } } };
+    private void put(LinearLayout c, View v, float top) { LinearLayout.LayoutParams p = v.getLayoutParams() instanceof LinearLayout.LayoutParams ? (LinearLayout.LayoutParams) v.getLayoutParams() : Ui.lp(-2, -2, 0); p.topMargin = Ui.dp(this, top); c.addView(v, p); }
+    private void label(LinearLayout c, String t, float sp, int color, float top) { TextView v = Ui.text(this, t, sp, color, true); v.setGravity(Gravity.CENTER); v.setMaxLines(1); put(c, v, top); }
+    private void sum(LinearLayout c, double won, float top) { put(c, Ui.num(this, String.format(Locale.FRANCE, "%.0f %%", won), 17, won >= 50 ? Ui.GREEN : won >= 35 ? Ui.TXT : Ui.RED), top); }
+    private boolean column(GameTracker.State s) {
+        int g = Ui.dp(this, 5); pics.setPadding(g, g, g, g); LinearLayout c = Ui.box(this, LinearLayout.VERTICAL); c.setGravity(Gravity.CENTER_HORIZONTAL); c.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 3)); pics.addView(c, Ui.lp(Ui.dp(this, 50), -2, 0)); GameTracker.Player next = null; for (GameTracker.Player p : s.players) if (p.next) next = p; boolean danger = false;
+        if (!live || !s.inGame || !s.battlegrounds) { put(c, Ui.icon(this, R.drawable.ic_stat, 32, 0x00FFFFFF, 16), 0); return false; }
+        if (s.over) { label(c, s.place > 0 ? place(s.place) : "Fin", 17, s.place > 0 && s.place <= 4 ? Ui.GREEN : Ui.RED, 2); label(c, "Bilan", 11, Ui.DIM, 1); return false; }
+        if (s.choosing) { GameTracker.HeroChoice b = null; double v = 9; for (GameTracker.HeroChoice h : s.choices) { Stats.Hero x = Stats.hero(h.cardId); if (x != null && x.avg < v) { v = x.avg; b = h; } } if (b == null) label(c, "Héros", 12, Ui.TXT, 4); else { put(c, dot(b.cardId, 42, Ui.GOLD), 0); label(c, String.format(Locale.FRANCE, "%.2f", v), 13, Ui.GOLD, 3); c.setContentDescription(b.name); } return false; }
+        if (s.discover) { Advisor.Tip t = plan == null || plan.options.isEmpty() ? null : plan.options.get(0); if (t == null || t.score <= 0.3) { label(c, "Choix", 12, Ui.TXT, 4); label(c, "libre", 12, Ui.TXT, 0); } else { put(c, dot(t.cardId, 42, Ui.GOLD), 0); label(c, "Prends", 12, Ui.GOLD, 3); c.setContentDescription(t.name); } return false; }
+        if (s.inCombat) { SimView.Odds o = fight(s); if (o == null) { label(c, "Combat", 12, Ui.TXT, 6); return false; } sum(c, o.won, 0); LinearLayout b = thin(o); b.setLayoutParams(Ui.lp(Ui.dp(this, 42), Ui.dp(this, 5), 0)); put(c, b, 3); label(c, o.lost >= 1 ? String.format(Locale.FRANCE, "−%.0f PV", o.taken) : String.format(Locale.FRANCE, "+%.0f", o.dealt), 12, o.die >= 1 ? Ui.RED : Ui.DIM, 4); return o.die >= 10; }
+        if (move == null || move.turn != s.turn || move.best == null) { label(c, "T" + Math.max(1, s.turn), 15, Ui.TXT, 4); return false; }
+        danger = move.danger.length() > 0; List<Engine.Step> l = move.best.steps; SimView.Odds o = families(s).spot;
+        if (l.isEmpty()) { boolean b = o != null && better(o); label(c, b ? "Ordre" : "Prêt", 12, b ? Ui.GOLD : Ui.TXT, 1); if (o != null) sum(c, b ? o.betterWon : o.won, 1); }
+        else { Engine.Step q = l.get(0); put(c, mark(q, 42), 0); label(c, verb(q.kind), 12, verbTint(q.kind), 3); c.setContentDescription(Lang.tr(title(q))); for (int i = 1; i < Math.min(4, l.size()); i++) { View m = mark(l.get(i), 28); m.setContentDescription(Lang.tr(title(l.get(i)))); put(c, m, i == 1 ? 7 : 5); } }
+        Tavern.Advice a = s.tier < 6 ? upAdvice(s) : null; if (a != null || danger) { View v = new View(this); v.setBackgroundColor(Ui.EDGE); v.setLayoutParams(Ui.lp(Ui.dp(this, 30), Math.max(1, Ui.dp(this, 1)), 0)); put(c, v, 7); }
+        if (a != null) label(c, String.format(Locale.FRANCE, "▲ %.0f %%", a.percent), 12, TavernPanel.tint(a), 5); if (danger) label(c, s.hp + " PV", 12, Ui.RED, 3); return danger;
     }
     // ---- telephone : une seule ligne fine, le prochain coup d'abord
     private TextView say(LinearLayout r, String t, float sp, int color, int max, float left) { TextView v = Ui.text(this, t, sp, color, true); v.setMaxLines(1); v.setEllipsize(android.text.TextUtils.TruncateAt.END); v.setMaxWidth(Ui.dp(this, max)); LinearLayout.LayoutParams p = Ui.lp(-2, -2, 0); p.leftMargin = Ui.dp(this, left); r.addView(v, p); return v; }

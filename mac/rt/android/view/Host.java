@@ -22,7 +22,7 @@ public class Host extends JComponent {
     if (lp == null) { int w = getWidth(), h = getHeight(); if (w <= 0 || h <= 0) return; root.measure(w, 1, h, 1); root.x = root.y = 0; root.layout(); repaint(); return; }
     if (root.getVisibility() != 0) { if (win.isVisible()) win.setVisible(false); return; }
     Dimension s = Toolkit.getDefaultToolkit().getScreenSize(); root.lp = root.lp == null ? new ViewGroup.LayoutParams(lp.width, lp.height) : root.lp; root.measure(lp.width >= 0 ? lp.width : s.width, lp.width >= 0 ? 1 : lp.width == -1 ? 1 : 0, lp.height >= 0 ? lp.height : s.height, lp.height >= 0 ? 1 : 0); root.x = root.y = 0; root.layout();
-    boolean mid = (lp.gravity & 7) == 1, vm = (lp.gravity & 112) == 16; Rectangle r = new Rectangle(mid ? (s.width - root.mw) / 2 + lp.x : lp.x, vm ? (s.height - root.mh) / 2 + lp.y : lp.y, Math.max(1, root.mw), Math.max(1, root.mh)); if (!r.equals(win.getBounds())) win.setBounds(r); if (!win.isVisible()) { win.setVisible(true); mac.Cocoa.floatAll(); } repaint();
+    boolean mid = (lp.gravity & 7) == 1, vm = (lp.gravity & 112) == 16; Rectangle r = new Rectangle(mid ? (s.width - root.mw) / 2 + lp.x : (lp.gravity & 7) == 5 ? s.width - root.mw - lp.x : lp.x, vm ? (s.height - root.mh) / 2 + lp.y : lp.y, Math.max(1, root.mw), Math.max(1, root.mh)); if (!r.equals(win.getBounds())) win.setBounds(r); if (!win.isVisible()) { win.setVisible(true); mac.Cocoa.floatAll(); } repaint();
   }
   public static void done() { if (!View.DIRTY) return; View.DIRTY = false; for (Host h : new ArrayList<>(ALL)) try { h.refresh(); } catch (Throwable t) { t.printStackTrace(); } View.DIRTY = false; }
   @Override public void doLayout() { if (lp == null) { if (resized != null) resized.run(); refresh(); } }

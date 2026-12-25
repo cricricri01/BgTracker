@@ -1,0 +1,3 @@
+- Première version Mac (puce M1 et suivantes), à essayer
+- L'appli prévient quand une nouvelle version est disponible
+- Synchro des parties entre téléphone, tablette et Mac

@@ -1,0 +1,1 @@
+package android.content.res; import java.io.*; public class AssetManager { public InputStream open(String n) throws IOException { return new BufferedInputStream(new FileInputStream(new File(System.getProperty("bg.assets"), n))); } }

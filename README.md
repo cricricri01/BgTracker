@@ -1,1 +1,37 @@
-# BgTracker
+# BG Tracker
+
+Assistant pour les **Champs de bataille** de Hearthstone : meilleur coup du tour, chances de victoire, ordre des serviteurs, compos jouables et relecture des parties.
+
+Projet personnel et gratuit. Appli non officielle, sans lien avec Blizzard. Tout est en français.
+
+## Télécharger
+
+Les fichiers sont sur la page [Releases](https://github.com/cricricri01/BgTracker/releases/latest).
+
+| Appareil | Fichier |
+|---|---|
+| Tablette ou téléphone Android 8 et plus | `BGTracker.apk` |
+| Mac avec puce Apple (M1 et suivantes), macOS 11 et plus | `BGTracker-Mac.pkg` |
+
+**Android** : ouvre l'apk et autorise l'installation. L'accueil de l'appli guide ensuite pour l'accès aux journaux du jeu, avec le débogage sans fil ou Shizuku.
+
+**Mac** : le paquet n'est pas signé par Apple. Ouvre-le une première fois, puis va dans Réglages Système → Confidentialité et sécurité → « Ouvrir quand même ». Lance l'appli, clique sur « Préparer », puis relance Hearthstone. La version Mac est toute nouvelle.
+
+L'appli prévient quand une nouvelle version est publiée ici. Elle n'installe rien toute seule.
+
+## Fonctionnement
+
+L'appli lit les journaux que Hearthstone écrit sur l'appareil. Elle ne modifie pas le jeu et ne joue pas à ta place ; elle ajoute seulement quelques lignes à `log.config` et `client.config` pour activer ces journaux. Les parties restent sur tes appareils ; la synchro se fait directement de l'un à l'autre, chiffrée.
+
+## Compiler
+
+- Android : `sh build.sh` (paquets Ubuntu en tête du fichier). Sans `perso.keystore`, une nouvelle clé est créée : l'apk ne pourra pas remplacer la version officielle.
+- Mac : `mac/pkg.py`, mode d'emploi en tête du fichier.
+- Simulateur : `sim/build.sh`
+
+## Licences et sources
+
+- Code sous licence GPL-3.0, voir `LICENSE`.
+- Simulateur de combat : BG Sim de JenyaYDN, GPL-3.0.
+- Statistiques : Firestone. Noms et images des cartes : HearthstoneJSON.
+- Police Barlow (OFL), API Shizuku et spake2-java : licences dans `assets/` et `lib/`.

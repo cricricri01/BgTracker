@@ -1,0 +1,16 @@
+package android.util;
+import java.io.*; import java.util.*;
+/** Lecteur JSON au fil de l'eau, sous-ensemble utilise par l'appli. */
+public class JsonReader implements Closeable {
+  private final Reader in; private int c = -2; private final ArrayDeque<Character> st = new ArrayDeque<>(); private boolean name, comma; public JsonReader(Reader r) { in = new BufferedReader(r, 65536); }
+  private int look() throws IOException { if (c == -2) c = in.read(); return c; } private int take() throws IOException { int k = look(); c = -2; return k; } private int skip() throws IOException { while (look() == ' ' || c == '\n' || c == '\r' || c == '\t') take(); return look(); }
+  private int next() throws IOException { int k = skip(); if (k == ',' ) { take(); if (!st.isEmpty() && st.peek() == '{') name = true; k = skip(); } if (k == ':') { take(); name = false; k = skip(); } return k; }
+  public JsonToken peek() throws IOException { int k = next(); if (k == '{') return JsonToken.BEGIN_OBJECT; if (k == '}') return JsonToken.END_OBJECT; if (k == '[') return JsonToken.BEGIN_ARRAY; if (k == ']') return JsonToken.END_ARRAY; if (k == '"') return name ? JsonToken.NAME : JsonToken.STRING; if (k == 't' || k == 'f') return JsonToken.BOOLEAN; if (k == 'n') return JsonToken.NULL; if (k < 0) return JsonToken.END_DOCUMENT; return JsonToken.NUMBER; }
+  private void want(char x) throws IOException { int k = next(); if (k != x) throw new IOException("JSON : " + x + " attendu, " + (char) k); take(); }
+  public void beginArray() throws IOException { want('['); st.push('['); name = false; } public void beginObject() throws IOException { want('{'); st.push('{'); name = true; } public void endArray() throws IOException { want(']'); st.pop(); name = false; } public void endObject() throws IOException { want('}'); st.pop(); name = false; }
+  public boolean hasNext() throws IOException { int k = next(); return k != ']' && k != '}' && k >= 0; } public String nextName() throws IOException { if (peek() != JsonToken.NAME) throw new IOException("JSON : nom attendu"); return str(); }
+  private String str() throws IOException { take(); StringBuilder b = new StringBuilder(); int k; while ((k = take()) != '"') { if (k < 0) throw new EOFException(); if (k == '\\') { k = take(); if (k == 'u') { int v = 0; for (int i = 0; i < 4; i++) v = v * 16 + Character.digit(take(), 16); b.append((char) v); } else b.append(k == 'n' ? '\n' : k == 't' ? '\t' : k == 'r' ? '\r' : k == 'b' ? '\b' : k == 'f' ? '\f' : (char) k); } else b.append((char) k); } name = false; return b.toString(); }
+  private String word() throws IOException { StringBuilder b = new StringBuilder(); while (look() >= 0 && ",]}: \n\r\t".indexOf(c) < 0) b.append((char) take()); return b.toString(); }
+  public String nextString() throws IOException { return peek() == JsonToken.STRING ? str() : word(); } public double nextDouble() throws IOException { return Double.parseDouble(nextString()); }
+  public void skipValue() throws IOException { JsonToken t = peek(); if (t == JsonToken.BEGIN_ARRAY) { beginArray(); while (hasNext()) skipValue(); endArray(); } else if (t == JsonToken.BEGIN_OBJECT) { beginObject(); while (hasNext()) { nextName(); skipValue(); } endObject(); } else nextString(); } public void close() throws IOException { in.close(); }
+}

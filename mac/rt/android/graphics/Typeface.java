@@ -1,0 +1,2 @@
+package android.graphics; import java.awt.Font;
+public class Typeface { public Font f; public static final Typeface DEFAULT = new Typeface(new Font("SansSerif", 0, 1)), DEFAULT_BOLD = new Typeface(new Font("SansSerif", Font.BOLD, 1)); Typeface(Font x) { f = x; } public static Typeface createFromAsset(android.content.res.AssetManager a, String n) { try (java.io.InputStream i = a.open(n)) { return new Typeface(Font.createFont(Font.TRUETYPE_FONT, i)); } catch (Exception e) { throw new RuntimeException(e); } } }

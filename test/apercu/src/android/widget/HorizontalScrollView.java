@@ -1,0 +1,1 @@
+package android.widget; import android.view.*; public class HorizontalScrollView extends FrameLayout { public HorizontalScrollView(android.content.Context c){super(c);} protected void content(int w,int wm,int h,int hm){int b=0;for(View v:ch){kid(v,0,-1,h,hm);b=Math.max(b,v.mh);}mw=w;mh=b;} public void measure(int w,int wm,int h,int hm){content(w,wm,h,hm);mw=w;} }

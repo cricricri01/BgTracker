@@ -1,0 +1,333 @@
+BG19_010	M	2	3	Bête	3	2	0	Râles d’agonie		0		Repop,Tempo	
+BG20_100	M	1	3	Huran	2	1	0	Cris de guerre,Sorts de taverne,Gemmes de sang		0		Boost	
+BG20_101	M	2	3	Huran	2	5	0	Sorts de taverne,Ralliement,Gemmes de sang		0		Boost	
+BG20_104	M	4	3	Huran	2	7	0	Ralliement,Gemmes de sang		0		Tempo	
+BG21_015	M	2	3	Dragon	4	4	0			0		Scaling	fight;one;8;0
+BG22_202	M	2	3	Murloc	2	2	1	Ventes	Murloc	1.5	à la vente, donne un Murloc au hasard	Éco,Pioche	
+BG22_402	M	6	3		5	5	0	Début de combat		0		Scam,Boost	
+BG22_403	M	6	3	Murloc	8	5	0	Fin de tour	Cris de guerre	0		Moteur	end;two;2;0
+BG23_016	M	4	3		3	3	1	Cris de guerre		0		Pioche	
+BG23_017	M	6	3	Huran	9	4	0	Cris de guerre,Râles d’agonie,Gemmes de sang	Gemmes de sang	0		Scaling,Boost	once;gems;2;0
+BG23_318	M	5	3		6	2	0	Râles d’agonie		0		Scam	
+BG24_003	M	5	3	Dragon	4	12	0	Fin de tour	Dragon	0		Scaling,Boost	end;fam:Dragon;3;1
+BG24_018	M	4	3		3	6	0			2.5	se revend 5 or après une défaite	Éco	
+BG24_500	M	3	3	Dragon	3	2	0	Bouclier divin,Début de combat	Dragon	0		Boost,Tempo	
+BG24_715	M	2	3		1	1	1	Ventes		2	à la vente, découvre un serviteur, meilleur à chaque tour	Éco,Pioche	
+BG25_001	M	1	3	Mort-vivant	2	1	0	Réincarnation		0		Repop,Tempo	
+BG25_010	M	3	3	Mort-vivant	2	1	0	Râles d’agonie,Réincarnation	Réincarnation	0		Repop	
+BG25_011	M	2	3	Mort-vivant	1	4	0	Cris de guerre	Mort-vivant	0		Scaling,Boost	once;fam:Mort-vivant;1;0
+BG25_013	M	1	3	Mort-vivant	1	4	0			0		Tempo	
+BG25_016	M	4	3		3	4	0	Ralliement,Bouclier divin,Réincarnation		0		Tempo	
+BG25_022	M	2	3	Mort-vivant	2	1	0	Râles d’agonie,Réincarnation	Mort-vivant	0		Repop,Boost	
+BG25_032	M	3	3	Pirate	2	2	0		Pirate	0		Scaling,Boost	hand;one;4;0
+BG25_034	M	7	3	Pirate	9	9	0	Cris de guerre		0		Tempo	
+BG25_354	M	5	3		1	7	0		Râles d’agonie	0		Moteur	
+BG26_137	M	4	3	Murloc	6	6	0		Murloc	0		Boost	play;one;12;0
+BG26_146	M	1	3	Méca	2	2	0	Fin de tour		0		Scaling,Boost	end;one;1;0
+BG26_147	M	3	3	Méca	3	3	0			3	+1 or à chaque début de tour	Éco	
+BG26_148	M	5	3	Méca	6	5	1	Râles d’agonie	Méca	0		Pioche	
+BG26_149	M	7	3	Méca	5	10	0			0		Moteur	
+BG26_159	M	2	3	Huran	2	3	0	Cris de guerre,Gemmes de sang	Gemmes de sang	0		Scaling,Boost	once;gems;1;0
+BG26_160	M	3	3	Huran	5	1	0	Râles d’agonie,Gemmes de sang	Gemmes de sang	0		Scaling,Boost	fight;gems;1;0
+BG26_174	M	2	3	Démon	4	2	0			0		Scaling,Boost	hurt;one;2;0
+BG26_354	M	6	3	Murloc	6	6	0	Début de combat		0		Tempo	
+BG26_523	M	6	3	Démon	4	8	0	Fin de tour	Démon	0		Scaling,Boost	hurt;fam:Démon;4;1
+BG26_524	M	3	3	Démon	4	3	0			2	deux actualisations par tour payées en PV	Éco	
+BG26_525	M	4	3	Démon	4	4	1	Cris de guerre		0		Pioche	
+BG26_800	M	1	3	Bête	4	1	0	Râles d’agonie		0		Repop,Tempo	
+BG26_802	M	4	3	Bête	3	6	0		Bête	0		Tempo	summon;one;2;0
+BG26_805	M	2	3	Bête	1	3	0	Début de combat		0		Boost	
+BG26_810	M	4	3	Pirate	2	5	0		Pirate	0		Scaling,Boost	gold;fam:Pirate;4;0
+BG26_814	M	4	3	Pirate	3	4	0	Cris de guerre	Pirate	0		Boost	
+BG26_817	M	4	3	Pirate	3	2	0			0		Cleave	
+BG26_867	M	5	3	Huran	3	3	0	Râles d’agonie,Gemmes de sang	Huran	0		Tempo	
+BG26_963	M	2	3	Dragon	3	4	0	Cris de guerre,Début de combat	Dragon	0		Boost	
+BG26_ICC_901	M	5	3		1	5	0		Fin de tour	0		Moteur	
+BG27_000	M	3	3		2	2	0	Cris de guerre		0		Pioche	
+BG27_005	M	3	3	Dragon/Pirate	1	4	0	Sorts de taverne	Sorts de taverne	0		Scaling,Boost	spell;all;1;0
+BG27_016	M	7	3	Démon	12	12	0	Cris de guerre,Râles d’agonie,Taverne renforcée	Taverne renforcée	0		Scaling,Boost	once;tavern;24;0
+BG27_017	M	7	3	Dragon	11	11	0	Ralliement		0		Scam,Cleave	
+BG27_084	M	3	3	Bête	3	1	0	Réincarnation	Bête	0		Boost,Tempo	
+BG27_556	M	3	3	Murloc	4	5	0		Murloc	0		Repop	
+BG28_168	S	3	2		0	0	0	Sorts de taverne		0		Boost	
+BG28_169	S	6	4		0	0	0	Sorts de taverne		0		Boost	
+BG28_300	M	1	3	Mort-vivant	1	1	0	Râles d’agonie		0		Repop	
+BG28_303	M	3	3		4	4	0	Cris de guerre	Mort-vivant	0		Pioche	
+BG28_309	M	3	3	Mort-vivant	5	2	0	Râles d’agonie,Réincarnation	Mort-vivant	0		Repop,Boost	
+BG28_500	S	5	3		0	0	0	Sorts de taverne		0		Utilitaire	
+BG28_503	S	1	1		0	0	0	Sorts de taverne		0		Boost	
+BG28_504	S	1	2		0	0	1	Sorts de taverne		0		Pioche	
+BG28_507	S	7	4		0	0	0	Sorts de taverne		0		Boost	
+BG28_512	S	1	2		0	0	0	Sorts de taverne		0		Pioche	
+BG28_518	S	2	2		0	0	0	Sorts de taverne		0		Pioche	
+BG28_520	S	3	1		0	0	0	Sorts de taverne		0		Boost	
+BG28_521	S	3	4		0	0	1	Sorts de taverne		0		Pioche	
+BG28_550	M	5	3		3	4	1	Cris de guerre,Sorts de taverne		0		Pioche	
+BG28_571	S	2	3		0	0	0	Sorts de taverne		1	donne 1 or contre des PV	Éco	
+BG28_573	S	5	3		0	0	0	Sorts de taverne		0		Scam	
+BG28_582	M	3	3	Huran	3	3	0	Gemmes de sang,Défausse		0		Tempo	
+BG28_583	M	4	3	Huran	4	6	0	Bouclier divin,Gemmes de sang	Gemmes de sang	0		Scaling,Tempo	
+BG28_590	M	1	3	Dragon	0	3	0	Fin de tour		0		Scaling,Boost	end;one;2;0
+BG28_595	M	5	3	Dragon	8	8	1	Fin de tour,Sorts de taverne	Sorts de taverne	0		Pioche	
+BG28_601	S	4	4	Murloc	0	0	1	Sorts de taverne		0		Pioche	
+BG28_606	S	4	2	Naga	0	0	1	Sorts de taverne		0		Pioche	
+BG28_607	S	5	4	Démon	0	0	0	Sorts de taverne	Démon	0		Boost	
+BG28_698	S	4	1	Huran	0	0	0	Sorts de taverne		0		Utilitaire	
+BG28_707	M	5	3	Élémentaire	6	6	0	Sorts de taverne,Taverne renforcée	Sorts de taverne,Taverne renforcée,Élémentaire	0		Scaling,Boost	spell;tavern;6;0
+BG28_800	S	3	1		0	0	0	Sorts de taverne		1	coûte 1 or, en rend 2 au tour suivant	Éco	
+BG28_805	S	2	3		0	0	0	Sorts de taverne		3	+1 or maximum pour le reste de la partie	Éco	
+BG28_810	S	1	1		0	0	0	Sorts de taverne		0.2	1 or à garder pour un tour clé	Utilitaire	
+BG28_814	S	3	2		0	0	0	Sorts de taverne		0		Scaling,Boost	
+BG28_825	S	4	2		0	0	0	Sorts de taverne		0		Boost	
+BG28_827	S	2	1		0	0	0	Sorts de taverne		1	2 actualisations pour 1 or	Éco	
+BG28_830	S	5	5		0	0	0	Sorts de taverne		0		Utilitaire	
+BG28_838	S	6	1		0	0	0	Sorts de taverne		0		Utilitaire	
+BG28_845	S	4	2		0	0	0	Sorts de taverne		0		Boost	
+BG28_849	S	5	2		0	0	0	Sorts de taverne	Sorts de taverne	0		Utilitaire	
+BG28_882	S	5	3		0	0	1	Sorts de taverne	Râles d’agonie	0		Pioche	
+BG28_884	S	3	1		0	0	0	Sorts de taverne		1.2	coûte 1 or, en rend 3 si tu gagnes le combat	Éco	
+BG28_886	S	3	2		0	0	0	Sorts de taverne	Taverne renforcée	0		Scaling,Boost	
+BG28_888	S	4	2		0	0	0	Sorts de taverne		0		Boost	
+BG28_897	S	1	1		0	0	0	Sorts de taverne		0		Boost	
+BG28_966	S	1	1		0	0	0	Sorts de taverne	Taverne renforcée	0		Boost	
+BG28_GIL_836	S	5	3		0	0	1	Sorts de taverne	Cris de guerre	0		Pioche	
+BG29_300	M	2	3	Murloc	2	6	0			0		Boost,Tempo	
+BG29_503	M	4	3	Méca	3	4	1	Cris de guerre	Méca	0		Pioche	
+BG29_611	M	1	3	Méca	1	1	0	Râles d’agonie,Bouclier divin		0		Repop,Tempo	
+BG29_813	M	4	3	Dragon	2	3	0	Bouclier divin	Dragon	0		Scaling,Tempo	fight;two;8;0
+BG30_103	M	2	3		2	2	1			2.5	donne une récompense de triple après un combat survécu	Éco,Pioche	
+BG30_123	M	3	3	Huran	2	4	0	Gemmes de sang	Gemmes de sang	0		Scaling,Boost	fight;gems;2;0
+BG30_124	M	5	3	Mort-vivant	2	6	0		Mort-vivant	0		Scaling,Boost	summon;one;6;0
+BG30_129	M	6	3	Mort-vivant	4	10	0			0		Scaling,Boost	summon;all;5;0
+BG30_804	S	3	1		0	0	0	Sorts de taverne		0		Utilitaire	
+BG31_148	M	5	3	Murloc	5	3	0	Cris de guerre		0		Boost	
+BG31_149	M	1	3	Murloc	2	2	0	Cris de guerre		0		Tempo	
+BG31_177	M	2	3	Méca	3	1	0		Méca	0		Scaling,Boost	
+BG31_243	S	3	3		0	0	0	Sorts de taverne		0		Utilitaire	
+BG31_244	S	5	2		0	0	0	Sorts de taverne		0		Utilitaire	
+BG31_300	M	3	3	Dragon	2	2	0	Cris de guerre		0		Tempo	
+BG31_301	M	5	3	Dragon	5	6	0		Fin de tour	0		Moteur	
+BG31_330	M	1	3	Démon/Naga	2	1	0	Cris de guerre,Sorts de taverne	Sorts de taverne	1	ton prochain sort coûte 1 or de moins	Éco	
+BG31_815	M	1	3	Élémentaire	3	3	0	Cris de guerre,Taverne renforcée	Taverne renforcée,Élémentaire	0		Scaling,Boost	once;tavern;2;0
+BG31_816	M	2	3	Élémentaire	4	3	0	Ventes		0		Boost	
+BG31_818	M	2	3	Élémentaire	3	4	0	Ventes		0		Boost	
+BG31_819	S	4	4	Élémentaire	0	0	0	Sorts de taverne		0		Pioche	
+BG31_835	M	6	3	Mort-vivant	8	8	1	Râles d’agonie,Vengeance		0		Repop,Pioche	
+BG31_871	M	6	3	Démon	6	2	0	Sorts de taverne	Sorts de taverne,Démon	0		Scaling,Boost	spell;one;T;0
+BG31_881	S	3	4		0	0	0	Sorts de taverne		0		Boost	
+BG31_886	S	5	2		0	0	0	Sorts de taverne		0		Boost	
+BG31_889	S	7	2		0	0	0	Sorts de taverne		0		Scam	
+BG31_896	S	7	5		0	0	1	Sorts de taverne		0		Pioche	
+BG31_999	M	7	3	Mort-vivant	16	4	0	Râles d’agonie,Début de combat		0		Repop	
+BG32_172	M	3	3	Méca	2	2	0	Râles d’agonie		0		Repop	
+BG32_235	M	3	3	Pirate	3	5	0	Fin de tour		0		Scaling,Boost	end;two;2;0
+BG32_236	M	1	3	Pirate	2	2	1	Bouclier divin		0		Tempo	
+BG32_237	M	3	3		4	5	0	Sorts de taverne	Sorts de taverne	0		Scaling,Boost	once;spells;4;0
+BG32_330	M	1	3	Murloc	3	3	0	Début de combat		0		Repop	
+BG32_332	M	4	3	Murloc	4	4	0	Fin de tour		0		Scaling,Boost	end;one;4;0
+BG32_336	M	3	3	Murloc	3	3	0	Cris de guerre,Râles d’agonie,Sorts de taverne		0		Pioche,Tempo	
+BG32_337	S	3	2	Murloc	0	0	0	Sorts de taverne		0		Boost	
+BG32_340	M	4	3	Mort-vivant	4	5	1	Cris de guerre	Mort-vivant	0		Pioche	
+BG32_815	S	4	1	Naga	0	0	0	Sorts de taverne	Naga	0		Boost	
+BG32_820	M	5	3	Naga/Dragon	5	5	0	Cris de guerre,Râles d’agonie,Sorts de taverne		0		Pioche	
+BG32_821	M	6	3	Démon/Dragon	8	7	0	Fin de tour,Sorts de taverne	Sorts de taverne	0		Scaling,Boost	end;spells;2;0
+BG32_822	M	6	3	Dragon	8	6	0	Sorts de taverne,Début de combat	Sorts de taverne,Dragon	0		Scaling,Boost	spell;fam:Dragon;4;1
+BG32_860	M	2	3	Murloc	3	3	0	Sorts de taverne,Ventes	Sorts de taverne	0		Scaling,Boost	fight;spells;2;0
+BG32_873	M	4	3	Démon	8	8	0	Taverne renforcée	Taverne renforcée	0		Scaling,Boost	hurt;tavern;2;0
+BG32_891	M	4	3	Démon	4	3	0	Râles d’agonie,Sorts de taverne		0		Pioche,Tempo	
+BG32_892	M	5	3	Démon	5	5	0	Sorts de taverne	Sorts de taverne,Démon	0		Scaling,Boost	spell;fam:Démon;2;0
+BG33_101	S	1	3		0	0	1	Sorts de taverne		0		Pioche	
+BG33_809	M	4	3	Méca	4	1	0	Râles d’agonie,Sorts de taverne,Bouclier divin		0		Pioche,Tempo	
+BG33_811	S	3	2	Pirate	0	0	0	Sorts de taverne		0		Boost	
+BG33_812	S	3	2	Pirate	0	0	0	Sorts de taverne		0		Boost	
+BG33_813	S	3	2	Pirate	0	0	0	Sorts de taverne		0		Boost	
+BG33_814	S	3	2	Pirate	0	0	1	Sorts de taverne		0		Pioche	
+BG33_815	S	3	2	Pirate	0	0	0	Sorts de taverne		0.2	rend ses 2 or : gratuit, à garder pour un tour clé	Utilitaire	
+BG33_817	S	4	1	Méca	0	0	0	Sorts de taverne	Bouclier divin	0		Boost	
+BG33_821	M	5	3	Pirate	5	4	1	Cris de guerre,Râles d’agonie		0		Pioche	
+BG33_822	M	4	3	Pirate	4	6	1	Ralliement		0		Pioche	
+BG33_823	M	6	3	Pirate	6	10	1			0		Pioche	
+BG33_825	M	5	3	Pirate	8	8	0			0		Moteur	
+BG33_826	M	6	3	Pirate	6	6	0	Sorts de taverne	Sorts de taverne,Pirate	0		Scaling,Boost	spell;fam:Pirate;5;0
+BG33_883	M	5	3	Huran	4	4	0	Ralliement		0		Scaling	fight;one;4;0
+BG33_884	M	6	3	Huran	5	5	0	Gemmes de sang	Ralliement	0		Scaling	
+BG33_885	M	5	3	Huran	4	9	0	Ralliement,Gemmes de sang	Gemmes de sang	0		Scaling,Boost	fight;gems;2;0
+BG33_886	M	1	3	Huran	2	3	0	Ralliement,Gemmes de sang		0		Tempo	fight;one;2;0
+BG33_888	M	5	3		5	5	0	Cris de guerre,Sorts de taverne,Bouclier divin,Gemmes de sang	Huran	0		Boost,Tempo	
+BG33_893	M	6	3	Murloc	3	7	0		Murloc	0		Scaling,Boost	play;fam:Murloc;4;0
+BG33_924	M	3	3	Dragon	1	5	0	Sorts de taverne,Ralliement	Sorts de taverne	0		Scaling,Boost	fight;spells;1;0
+BG34_142	M	5	3	Murloc	4	5	0	Bouclier divin,Début de combat		0		Tempo	
+BG34_145	M	7	3	Murloc	17	23	0	Fin de tour		0		Scaling	end;one;2;0
+BG34_175	M	5	3	Méca	5	5	0			0		Scaling,Boost	
+BG34_272	S	7	4		0	0	0	Sorts de taverne		0		Boost	
+BG34_319	M	7	3		6	6	1	Cris de guerre,Râles d’agonie,Ralliement		0		Pioche	
+BG34_320	M	7	3	Tous types	8	8	0	Ralliement		0		Scaling,Boost	fight;type;16;1
+BG34_322	M	7	3	Bête	15	30	0			0		Scaling	
+BG34_330	S	2	2		0	0	1	Sorts de taverne		0		Pioche	
+BG34_444	S	4	1	Élémentaire	0	0	0	Sorts de taverne	Taverne renforcée	0		Scaling,Boost	
+BG34_500	M	4	3	Élémentaire/Démon	4	5	0	Fin de tour		0		Scaling	end;one;T;0
+BG34_604	M	4	3		1	10	0	Ralliement		0		Tempo	
+BG34_633	M	5	3	Dragon	7	4	1	Cris de guerre,Râles d’agonie		0		Pioche	
+BG34_690	M	4	3	Mort-vivant	6	3	0	Râles d’agonie	Mort-vivant	0		Scaling,Boost	fight;fam:Mort-vivant;9;0
+BG34_692	M	6	3	Mort-vivant	3	8	0	Sorts de taverne	Sorts de taverne,Mort-vivant	0		Scaling,Boost	spell;fam:Mort-vivant;3;0
+BG34_694	M	5	3	Mort-vivant	5	3	0	Râles d’agonie,Sorts de taverne		0		Pioche	
+BG34_856	M	3	3	Élémentaire	3	1	0	Râles d’agonie,Taverne renforcée	Taverne renforcée	0		Scaling,Boost	fight;tavern;12;0
+BG34_858	M	5	3	Élémentaire	3	6	0			0		Tempo	
+BG34_865	M	4	3	Élémentaire	5	5	0	Cris de guerre,Taverne renforcée	Taverne renforcée	0		Scaling,Boost	once;tavern;20;0
+BG34_888	S	4	2	Mort-vivant	0	0	1	Sorts de taverne		0		Pioche	
+BG34_889	S	5	2	Dragon	0	0	0	Sorts de taverne		0		Utilitaire	
+BG34_950	M	7	3	Élémentaire	10	10	0			0		Boost	
+BG34_990	S	5	2	Pirate	0	0	0	Sorts de taverne		0		Boost	
+BG35_143	M	4	3	Murloc	3	2	0	Cris de guerre,Râles d’agonie,Sorts de taverne		0		Pioche	
+BG35_149	S	4	2	Murloc	0	0	0	Sorts de taverne	Murloc	0		Boost	
+BG35_150	M	2	3	Démon	3	4	0	Cris de guerre		0		Tempo	
+BG35_152	M	5	3	Démon	5	5	0	Cris de guerre		0		Scaling,Boost	once;tavern;10;0
+BG35_155	M	6	3	Démon	8	8	0		Ventes	0		Tempo	
+BG35_341	M	4	3	Méca	3	5	0	Sorts de taverne	Sorts de taverne	0		Boost	
+BG35_431	M	6	3	Huran	4	8	0	Fin de tour,Gemmes de sang		0		Scaling,Tempo	end;all;2;0
+BG35_432	M	2	3	Huran	4	3	0	Râles d’agonie,Sorts de taverne,Gemmes de sang	Huran	0		Boost,Tempo	
+BG35_433	M	4	3	Huran	3	7	0	Fin de tour,Gemmes de sang,Réincarnation	Huran	0		Tempo	
+BG35_602	M	5	3	Bête	3	9	0		Bête	0		Scaling,Boost	summon;one;3;1
+BG35_604	M	5	3	Bête	4	6	0	Râles d’agonie		0		Repop,Tempo	
+BG35_814	M	1	3	Dragon	3	3	0	Bouclier divin		0		Scaling,Tempo	
+BG35_881	M	4	3	Élémentaire	4	6	0	Cris de guerre,Râles d’agonie,Sorts de taverne		0		Pioche	
+BG35_883	M	6	3		6	6	0			0		Moteur	
+BG35_911	S	4	1	Élémentaire	0	0	0	Sorts de taverne	Élémentaire	0		Utilitaire	
+BG35_912	S	4	2		0	0	0	Sorts de taverne	Taverne renforcée	0		Scaling,Boost	
+BG35_922	S	5	2	Naga	0	0	0	Sorts de taverne	Naga	0		Boost	
+BG35_951	S	2	2		0	0	0	Sorts de taverne		0		Boost	
+BG36_097	M	5	3	Aberration	3	9	0	Défausse	Défausse	0		Scaling,Boost	discard;all;8;0
+BG36_098	M	1	3	Aberration	3	2	0	Ventes		1	à la vente, donne une Tentacule à revendre 1 or	Éco,Jeton	
+BG36_099	M	2	3	Aberration	3	4	0	Défausse		0		Boost	
+BG36_100	M	2	3	Aberration	1	3	1	Sorts de taverne,Ventes,Défausse	Sorts de taverne	1.5	à la vente, donne un sort de taverne au choix	Éco,Pioche	
+BG36_106	M	4	3	Aberration	4	4	0	Défausse	Défausse	0		Scaling,Boost	discard;one;8;0
+BG36_109	M	6	3	Aberration	10	10	0			0		Scaling,Boost	hand;one;10;0
+BG36_110	M	1	3	Aberration	2	3	0	Cris de guerre		0		Boost	
+BG36_111	M	7	3	Aberration	10	13	0	Sorts de taverne	Sorts de taverne	0		Scaling,Boost	spell;all;6;0
+BG36_113	M	3	3	Aberration	2	1	0	Râles d’agonie,Réincarnation		0		Repop,Boost,Tempo	fight;one;3;0
+BG36_116	M	2	3	Aberration	2	1	0	Râles d’agonie		0		Repop,Boost	
+BG36_181	M	4	3	Élémentaire	6	6	0	Ventes		0		Boost	
+BG36_204	M	4	3	Bête	3	5	1	Ralliement		0		Pioche	
+BG36_245	M	4	3	Dragon	2	4	0	Début de combat		0		Tempo	
+BG36_303	S	5	2		0	0	0	Sorts de taverne		0.4	rend ses 2 or, ou +2 or maximum si tu la défausses	Utilitaire	
+BG36_308	M	4	3	Aberration	4	2	1	Ventes,Défausse	Aberration	1.5	à la vente, donne une Aberration au choix	Éco,Pioche	
+BG36_311	M	3	3	Aberration	2	2	1	Sorts de taverne,Défausse		0		Pioche	
+BG36_312	M	4	3	Aberration	6	2	1	Défausse	Aberration	0		Pioche	
+BG36_333	M	7	3	Huran	13	17	0	Ralliement		0		Tempo	
+BG36_344	M	6	3	Pirate	8	8	1		Pirate	0		Scaling,Boost	find;fam:Pirate;4;1
+BG36_352	M	6	3	Élémentaire	3	9	0		Élémentaire	0		Scaling	play;one;T;0
+BG36_354	M	2	3		3	4	0			0		Pioche	
+BG36_520	M	2	3	Pirate	3	2	0	Cris de guerre,Sorts de taverne		1.2	prépare un coffre qui s'ouvre plus tard	Éco,Pioche	
+BG36_521	M	3	3	Pirate	6	3	0	Râles d’agonie,Sorts de taverne		0		Pioche	
+BG36_620	M	4	3		5	10	0	Début de combat		0		Scam,Tempo	
+BG36_624	S	3	2		0	0	0	Sorts de taverne		0		Boost	
+BG36_640	M	6	3	Tous types	6	6	0		Sorts de taverne	0		Tempo	aim;one;2;0
+BG36_704	M	5	3	Murloc	6	9	0		Sorts de taverne,Murloc	0		Scaling,Boost	aim;one;7;0
+BG36_730	M	3	3	Démon	2	2	0	Râles d’agonie		0		Tempo	
+BG36_731	M	4	3	Démon	4	2	0	Râles d’agonie,Sorts de taverne		0		Pioche	
+BG36_762	M	5	3	Démon	4	8	0	Taverne renforcée	Sorts de taverne,Taverne renforcée	0		Scaling,Boost	aim;tavern;3;0
+BG36_763	M	3	3	Bête/Pirate	5	5	0			0		Pioche	
+BG36_854	M	4	3	Méca	4	1	0	Cris de guerre,Râles d’agonie,Sorts de taverne		0		Pioche,Tempo	
+BG36_880	S	4	3	Démon	0	0	0	Sorts de taverne	Démon	0		Boost	
+BG36_883	S	2	2		0	0	0	Sorts de taverne		0		Boost	
+BG36_884	S	4	2		0	0	0	Sorts de taverne		0		Pioche	
+BG37_001	M	2	3		3	3	1			2	découvre un serviteur ★4 après quelques achats	Éco,Pioche	
+BG37_005	M	2	3	Démon	2	4	0			0		Tempo	
+BG37_006	M	5	3	Démon	6	5	1	Sorts de taverne		0		Pioche,Tempo	
+BG37_007	M	4	3	Démon	6	3	0			0		Scaling	
+BG37_008	M	3	3	Démon	3	5	1		Démon	0		Pioche,Tempo	
+BG37_009	M	2	3	Dragon	2	2	0	Fin de tour	Cris de guerre	1.5	baisse le prix de ton prochain Cri de guerre à chaque tour	Éco	end;one;2;0
+BG37_011	M	6	3	Dragon	5	7	0		Dragon	0		Tempo	play;one;2;0
+BG37_012	M	4	3	Dragon	3	5	1	Fin de tour		0		Pioche	
+BG37_013	M	5	3	Élémentaire	5	5	0	Ventes		0		Pioche	
+BG37_014	M	6	3	Élémentaire	9	3	0	Râles d’agonie	Élémentaire	0		Scaling,Boost	fight;fam:Élémentaire;5;1
+BG37_015	M	3	3	Élémentaire	3	3	1	Fin de tour	Élémentaire	0		Pioche	
+BG37_016	M	4	3	Élémentaire	4	4	1	Cris de guerre,Râles d’agonie		0		Pioche	
+BG37_018	M	4	3	Méca	2	6	0			0		Repop	
+BG37_019	M	4	3	Méca	4	4	0	Bouclier divin	Bouclier divin	0		Scaling,Boost,Tempo	key;all;2;1
+BG37_022	M	5	3	Murloc	4	6	1	Sorts de taverne		0		Pioche	play;one;3;0
+BG37_023	M	5	3	Murloc	6	8	0	Fin de tour,Sorts de taverne		0		Tempo	end;one;2;0
+BG37_031	M	2	3	Pirate	3	4	0			2	baisse le prix de deux cartes à chaque tour	Éco	
+BG37_033	M	5	3	Pirate	6	6	0		Pirate	0		Scaling,Boost	cheap;fam:Pirate;10;0
+BG37_034	M	5	3	Huran	6	7	0	Gemmes de sang		0		Scaling	key;all;2;0
+BG37_035	M	4	3	Huran	5	5	0	Gemmes de sang		0		Tempo	
+BG37_037	M	3	3	Huran	5	6	0	Gemmes de sang	Gemmes de sang	0		Scaling,Boost	
+BG37_038	M	4	3	Huran	4	7	0			0		Scaling	
+BG37_039	M	4	3	Mort-vivant	4	6	0			0		Scaling,Boost	summon;one;24;0
+BG37_041	M	2	3	Mort-vivant	3	3	0	Cris de guerre,Sorts de taverne		0		Pioche	
+BG37_042	M	3	3	Mort-vivant	5	6	0		Vengeance,Mort-vivant	0		Scaling,Boost	
+BG37_049	M	5	3	Aberration	4	9	0	Défausse	Défausse,Aberration	0		Scaling,Boost	summon;one;3;1
+BG37_050	M	3	3	Aberration	1	6	0		Aberration	0		Scaling,Boost	summon;one;3;0
+BG37_051	M	4	3	Aberration	6	4	0	Râles d’agonie		0		Repop	
+BG37_052	M	5	3	Aberration	4	8	0	Défausse		1	donne 1 or par carte défaussée	Éco	
+BG37_054	M	4	3	Aberration	2	7	0	Vengeance		0		Boost	fight;one;7;0
+BG37_110	M	4	3	Mort-vivant	4	4	0		Sorts de taverne	0		Repop	aim;one;2;0
+BG37_173	M	6	3	Méca	4	8	0	Bouclier divin	Sorts de taverne	0		Tempo	aim;one;2;0
+BG37_178	M	6	3	Méca	6	6	0	Sorts de taverne,Bouclier divin	Sorts de taverne,Bouclier divin	0		Scaling,Boost,Tempo	key;spells;2;0
+BG37_180	M	3	3	Méca	3	1	0	Bouclier divin	Bouclier divin,Méca	0		Pioche,Tempo	
+BG37_182	M	5	3	Méca	3	10	0	Bouclier divin		0		Boost,Tempo	
+BG37_231	M	4	3	Pirate	5	6	0			1.5	baisse le prix des cartes en taverne	Éco	
+BG37_232	M	3	3	Pirate	4	3	0	Ventes		1	à la vente, actualise et propose des primes à 1 or	Éco	
+BG37_238	M	1	2	Pirate	2	2	0			1	coûte 2 or au lieu de 3	Éco,Tempo	
+BG37_304	M	4	3	Dragon	4	6	0	Râles d’agonie,Sorts de taverne,Ralliement		0		Pioche	
+BG37_311	S	6	3	Dragon	0	0	0	Sorts de taverne	Dragon	0		Scaling,Boost	
+BG37_312	M	5	3		6	8	0			0		Tempo	
+BG37_314	M	2	3	Pirate	1	7	0			2	augmente ton or maximum une fois sa mission réussie	Éco	
+BG37_318	M	5	3		8	6	0	Fin de tour		0		Scaling,Boost	end;type;7;1
+BG37_320	S	4	1	Bête	0	0	0	Sorts de taverne	Bête	0		Scaling,Boost	
+BG37_321	M	4	3	Bête	9	3	1		Râles d’agonie	0		Pioche	
+BG37_322	M	3	3	Bête	4	5	0	Cris de guerre,Sorts de taverne		0		Pioche	
+BG37_323	M	5	3	Bête	3	9	0	Sorts de taverne,Vengeance	Sorts de taverne	0		Scaling,Boost	fight;spells;2;0
+BG37_324	M	5	3	Bête	10	10	1			0		Pioche	
+BG37_325	M	2	3	Bête	1	1	0	Cris de guerre		0		Pioche	
+BG37_326	M	3	3	Bête	4	4	0	Râles d’agonie		0		Pioche	
+BG37_327	M	4	3	Bête	6	6	0	Sorts de taverne,Ralliement		0		Pioche	
+BG37_328	M	6	3	Bête	12	8	0		Sorts de taverne,Bête	0		Scaling,Boost	aim;fam:Bête;6;0
+BG37_330	M	4	3	Bête	4	4	0	Râles d’agonie,Sorts de taverne	Sorts de taverne	0		Repop,Scaling	fight;one;4;1
+BG37_400	M	1	3		2	3	0			0		Scaling,Boost	
+BG37_510	M	6	3	Aberration	5	11	0	Vengeance		0		Scam	
+BG37_512	M	3	3	Aberration	5	1	0	Réincarnation,Défausse	Aberration	0		Repop,Boost	
+BG37_514	M	5	3	Aberration	5	3	0	Cris de guerre,Râles d’agonie,Sorts de taverne		0		Pioche	
+BG37_521	M	4	3	Aberration	4	6	0	Sorts de taverne,Ralliement		0		Pioche	
+BG37_862	M	3	3	Murloc	4	3	0	Sorts de taverne		0		Tempo	
+BG37_863	M	4	3	Murloc	5	6	0			0		Pioche	
+BG37_864	M	4	3	Murloc	6	6	0	Cris de guerre,Sorts de taverne	Sorts de taverne	0		Boost	
+BG37_870	M	3	3	Mort-vivant	5	5	0		Mort-vivant	1	détruit un Mort-vivant contre de l'or	Éco	
+BG37_871	M	4	3	Mort-vivant	5	4	0		Mort-vivant	0		Tempo	
+BG37_876	M	5	3	Mort-vivant	4	8	0		Râles d’agonie,Vengeance,Mort-vivant	0		Scaling,Boost	fight;fam:Mort-vivant;3;0
+BG37_883	M	5	3	Élémentaire	4	9	0	Fin de tour	Élémentaire	0		Scaling,Boost	end;fam:Élémentaire;7;0
+BG37_886	M	4	3	Élémentaire	7	7	0		Élémentaire	0		Pioche	
+BG37_887	M	3	3	Élémentaire	6	5	0			0		Scaling,Boost	key;one;7;0
+BG37_888	M	6	3	Élémentaire	6	6	0			0		Scaling,Boost	key;all;12;0
+BG37_890	S	5	1	Élémentaire	0	0	0	Sorts de taverne	Élémentaire	0		Boost	
+BG37_891	S	2	1	Élémentaire	0	0	0	Sorts de taverne	Élémentaire	0		Boost	
+BG37_892	S	3	1	Élémentaire	0	0	0	Sorts de taverne	Élémentaire	0		Boost	
+BG37_893	S	4	1	Élémentaire	0	0	0	Sorts de taverne	Élémentaire	0		Boost	
+BG37_894	S	5	3	Élémentaire	0	0	0	Sorts de taverne	Élémentaire	0		Pioche	
+BG37_900	S	3	1	Mort-vivant	0	0	0	Sorts de taverne	Mort-vivant	0		Utilitaire	
+BG37_901	S	4	2		0	0	0	Sorts de taverne	Sorts de taverne	0		Utilitaire	
+BGFYM_005	M	5	3	Aberration	3	6	0	Défausse	Défausse	0		Scaling,Boost	discard;one;2;1
+BGS_004	M	1	3	Démon	1	3	0		Démon	0		Scaling,Boost	play;one;4;0
+BGS_008	M	5	3	Bête	7	7	0	Râles d’agonie	Râles d’agonie	0		Repop	
+BGS_012	M	5	3		3	6	0	Râles d’agonie	Méca	0		Repop	
+BGS_018	M	6	3	Bête	6	6	0	Râles d’agonie	Bête	0		Scaling,Boost	fight;fam:Bête;12;0
+BGS_020	M	5	3	Murloc	3	2	1	Cris de guerre	Murloc	0		Pioche	
+BGS_041	M	5	3	Dragon	4	12	0	Cris de guerre	Dragon	0		Scaling,Boost	cry;fam:Dragon;6;0
+BGS_071	M	3	3	Méca	3	2	0	Bouclier divin	Méca	0		Scaling,Boost,Tempo	summon;one;2;0
+BGS_078	M	4	3	Bête	4	3	0	Ralliement		0		Moteur	
+BGS_115	M	2	3	Élémentaire	3	3	0	Ventes	Élémentaire	1.5	à la vente, donne un 3/3 à jouer ou à revendre	Éco,Jeton	
+BGS_119	M	1	3	Élémentaire	2	1	0	Bouclier divin		0		Tempo	
+BGS_121	M	5	3	Élémentaire	5	6	1	Râles d’agonie		0		Pioche,Tempo	
+BGS_123	M	4	3	Élémentaire	2	2	1	Cris de guerre		0		Pioche	
+BGS_126	M	3	3	Élémentaire	6	3	0			0		Cleave	
+BGS_131	M	3	3		1	1	0			0		Scam	
+BG_BOT_911	M	2	3	Méca	2	4	0	Bouclier divin		0		Tempo	
+BG_CFM_315	M	1	3	Bête	1	1	0	Cris de guerre		0		Jeton	
+BG_DEEP_015	M	3	3	Mort-vivant/Méca	3	1	0	Réincarnation	Méca,Mort-vivant	0		Repop	
+BG_LOE_077	M	5	3		2	4	0		Cris de guerre	0		Moteur	
+BG_TTN_401	M	2	3	Méca	3	4	0			0		Scaling	
+EBG_Spell_014	S	1	1		0	0	0	Sorts de taverne		0		Boost	
+EBG_Spell_017	S	6	5		0	0	0	Sorts de taverne		0		Utilitaire	
+EBG_Spell_032	S	5	4		0	0	0	Sorts de taverne		0		Utilitaire	
+EBG_Spell_037	S	5	3		0	0	1	Sorts de taverne		0		Pioche	
+EBG_Spell_038	S	6	2		0	0	0	Sorts de taverne		0		Utilitaire	

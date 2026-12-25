@@ -1,0 +1,3 @@
+unset _JAVA_OPTIONS JAVA_TOOL_OPTIONS; cd /home/claude/bgtracker; AJ=/usr/lib/android-sdk/platforms/android-23/android.jar; JS=$(dpkg -L libandroid-json-org-java | grep '\.jar$' | tail -1); B=/tmp/shim/gen; mkdir -p $B; aapt package -f -m -J $B -M AndroidManifest.xml -S res -A assets -I /usr/share/android-framework-res/framework-res.apk -F /tmp/shim/x.apk
+javac -encoding UTF-8 -nowarn -d /tmp/shim/out -cp $JS:$AJ $(find /tmp/shim/src src lib/src lib/gen $B -name '*.java') 2>&1 | grep -A2 'rror' | head -40
+timeout 90 java -Djava.awt.headless=true -Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8 --add-opens java.base/java.lang=ALL-UNNAMED -cp /tmp/shim/out:$JS:$AJ fr.perso.bgtracker.Shot journaux/Power.txt journaux/Power.txt /tmp/state.json /tmp/tavern.json 2>&1 | head -60

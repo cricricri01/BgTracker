@@ -1,0 +1,1 @@
+package android.os; public class Build { public static final String MODEL="SM-X510"; public static class VERSION { public static final int SDK_INT=Integer.parseInt("37"); public static final String RELEASE="17"; } public static class VERSION_CODES { public static final int M=23,N=24,O=26; } }

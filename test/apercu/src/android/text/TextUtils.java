@@ -1,0 +1,1 @@
+package android.text; public class TextUtils { public static boolean isDigitsOnly(CharSequence s){return true;} public enum TruncateAt{START,MIDDLE,END,MARQUEE} public static String join(CharSequence d,Iterable l){StringBuilder b=new StringBuilder();for(Object o:l){if(b.length()>0)b.append(d);b.append(o);}return b.toString();} }

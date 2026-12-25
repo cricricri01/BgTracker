@@ -1,0 +1,8 @@
+*.keystore
+*.jks
+dist/
+test/parties/
+*Power.txt
+Power.log
+__pycache__/
+.DS_Store

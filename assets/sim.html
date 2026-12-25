@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="sim.js"></script><script>
+let ok = false;
+function pump() { if (!ok) return; let t, n = 0; while (n++ < 12 && (t = B.take())) Sim.feed(t); B.state(Sim.tick()); }
+(async () => { try {
+  const s = atob(B.engine()), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  await Sim.init(JSON.parse(B.cards()), b); ok = true; B.ready();
+} catch (e) { B.failed(String((e && e.stack) || e)); } })();
+</script>

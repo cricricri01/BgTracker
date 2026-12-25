@@ -1,0 +1,1 @@
+package android.net; public class Uri { private final String s; private Uri(String x) { s = x; } public static Uri parse(String x) { return new Uri(x); } @Override public String toString() { return s; } }

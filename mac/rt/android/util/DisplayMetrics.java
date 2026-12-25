@@ -1,0 +1,1 @@
+package android.util; public class DisplayMetrics { /** points Mac par dp */ public static final float D = Float.parseFloat(System.getProperty("bg.scale", "1")); public int widthPixels, heightPixels; public float density = D, scaledDensity = D; }

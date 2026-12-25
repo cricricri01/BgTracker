@@ -1,0 +1,8 @@
+package android.widget; import android.view.*;
+public class FrameLayout extends ViewGroup {
+  public static class LayoutParams extends MarginLayoutParams { public int gravity = -1; public LayoutParams(int w, int h) { super(w, h); } public LayoutParams(int w, int h, int g) { super(w, h); gravity = g; } }
+  public FrameLayout(android.content.Context c) { super(c); } @Override protected ViewGroup.LayoutParams def() { return new LayoutParams(-1, -1); }
+  @Override protected void content(int w, int wm, int h, int hm) { int a = 0, b = 0; for (View v : ch) { if (v.getVisibility() == 8) continue; MarginLayoutParams p = m(v); kid(v, w - pl - pr - p.leftMargin - p.rightMargin, wm, h - pt - pb - p.topMargin - p.bottomMargin, hm); a = Math.max(a, v.mw + p.leftMargin + p.rightMargin); b = Math.max(b, v.mh + p.topMargin + p.bottomMargin); } mw = a + pl + pr; mh = b + pt + pb; }
+  @Override public void measure(int w, int wm, int h, int hm) { super.measure(w, wm, h, hm); for (View v : ch) if (v.getVisibility() != 8 && (v.lp.width == -1 || v.lp.height == -1)) kid(v, mw - pl - pr, 1, mh - pt - pb, hm == -1 && v.lp.height != -1 ? -1 : 1); }
+  @Override protected void place() { for (View v : ch) { MarginLayoutParams p = m(v); int g = v.lp instanceof LayoutParams ? ((LayoutParams) v.lp).gravity : -1; if (g < 0) g = 51; int hg = g & 7, vg = g & 112; v.x = hg == 1 ? pl + (mw - pl - pr - v.mw) / 2 : hg == 5 ? mw - pr - v.mw - p.rightMargin : pl + p.leftMargin; v.y = vg == 80 ? mh - pb - v.mh - p.bottomMargin : vg == 16 ? pt + (mh - pt - pb - v.mh) / 2 : pt + p.topMargin; v.x -= sx; v.y -= sy; } }
+}

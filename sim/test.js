@@ -1,0 +1,9 @@
+const fs=require('fs'),vm=require('vm');const c={console,TextDecoder,TextEncoder,WebAssembly,performance,Date,Promise,setTimeout};vm.createContext(c);vm.runInContext(fs.readFileSync('sim.js','utf8')+';this.Sim=Sim',c);
+(async()=>{const S=c.Sim;await S.init(JSON.parse(fs.readFileSync('cards.json')),new Uint8Array(fs.readFileSync('bgsim.wasm')));
+ for(const f of process.argv.slice(2)){let t=Date.now();const L=fs.readFileSync(f,'utf8').split('\n').filter(l=>l.includes('GameState.')&&!l.includes('DebugPrintOptions'));for(let i=0;i<L.length;i+=2000)S.feed(L.slice(i,i+2000).join('\n'));console.log(f.slice(-20),L.length,'lignes',Date.now()-t,'ms');
+ t=Date.now();let o;for(let i=0;i<900;i++){o=JSON.parse(S.tick());await new Promise(r=>setTimeout(r,20));if(i>6&&!o.waiting)break}
+ console.log('calcul',Date.now()-t,'ms familles',o.tribes.join(' '),'erreurs',o.errors);const p=x=>`G ${x.won.toFixed(1)} E ${x.tied.toFixed(1)} P ${x.lost.toFixed(1)} | inflige ${x.dealt.toFixed(1)} subit ${x.taken.toFixed(1)} [${x.dealtRange}] [${x.takenRange}] mort ${x.die.toFixed(1)} sims ${x.sims} manquants ${x.missing}`;
+ {const q=JSON.parse(S.report());const e=Object.entries(q.expected);console.log(' proposees',q.slots,'cartes differentes',Object.keys(q.offers).length,'esperance totale',e.reduce((a,b)=>a+b[1],0).toFixed(1),'hors reserve',Object.keys(q.offers).filter(k=>!(k in q.expected)),'decouvertes',JSON.stringify(q.finds))}
+ if(o.buys)console.log(' achats T'+o.buys.turn,'contre j'+o.buys.foe,'base',o.buys.base.won.toFixed(0),Object.entries(o.buys.cards).map(([k,v])=>k+' '+v.won.toFixed(0)).join(', '));
+ for(const x of o.fights)console.log(' combat tour',x.turn,'j'+x.opp,p(x),x.better?'AUTRE PLACEMENT +'+x.better.gain.toFixed(1)+' '+x.better.order:'');for(const k in o.preds)console.log(' prevision j'+k,'(vu tour',o.preds[k].turn+')',o.foe[k],p(o.preds[k]));}
+})();

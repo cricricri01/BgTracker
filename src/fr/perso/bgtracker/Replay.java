@@ -1,0 +1,98 @@
+package fr.perso.bgtracker;
+
+import java.util.*;
+import org.json.*;
+
+/** Rejoue une partie enregistree et juge chaque coup avec ce que le joueur savait a ce moment-la. */
+class Replay {
+    static class Card { String id, name; int atk, hp, cost = -1; boolean golden, spell; }
+    static class Frame { int turn, index; String kind = "", id = "", name = "", to = ""; JSONObject raw, snap; List<Card> top = new ArrayList<Card>(), mine = new ArrayList<Card>(); int gold, maxGold, tier, hp; String foe = "", foeCard = ""; JSONObject fight; }
+    static class Verdict { String label = "", text = "", lesson = ""; List<String> why = new ArrayList<String>(), plan = new ArrayList<String>(); int level; double loss = -1; Engine.Line best; Engine.Scale scale; } // level : 0 neutre, 1 bon, 2 correct, 3 discutable, 4 a revoir
+    static final int VERSION = 1;
+    final JSONObject game; final List<Frame> frames = new ArrayList<Frame>(); private final JSONObject names; private final Map<Frame, Verdict> done = new HashMap<Frame, Verdict>();
+
+    Replay(JSONObject g) {
+        game = g; JSONObject n = g.optJSONObject("names"); names = n == null ? new JSONObject() : n;
+        repair(g);
+        for (int t : Coach.turns(g)) {
+            JSONObject o = g.optJSONObject("turns").optJSONObject("" + t); JSONArray l = o.optJSONArray("steps");
+            for (int i = 0; l != null && i < l.length(); i++) { JSONObject x = l.optJSONObject(i); Frame f = new Frame(); f.turn = t; f.index = i; f.raw = x; f.kind = x.optString("k"); f.id = x.optString("id"); f.name = x.optString("n"); f.to = x.optString("to"); f.snap = x.optJSONObject("s"); shop(f, f.snap.optJSONArray("sh")); board(f.mine, f.snap.optJSONArray("b")); f.gold = f.snap.optInt("g"); f.maxGold = f.snap.optInt("mg"); f.tier = f.snap.optInt("t"); f.hp = f.snap.optInt("hp"); frames.add(f); }
+            if (o.has("fight") && (l != null || o.has("foe"))) {
+                Frame f = new Frame(); f.turn = t; f.kind = "fight"; f.fight = o.optJSONObject("fight"); f.tier = o.optInt("tier1"); f.hp = o.optInt("hp"); f.gold = o.optInt("gold"); JSONObject foe = o.optJSONObject("foe"); f.foe = foe == null ? f.fight.optString("opp") : foe.optString("name"); if (foe != null) { f.foeCard = foe.optString("card"); board(f.top, foe.optJSONArray("b")); }
+                JSONArray b = o.optJSONArray("board"); for (int i = 0; b != null && i < b.length(); i++) { String[] p = b.optString(i).split("[ /]"); if (p.length < 3) continue; Card c = new Card(); c.golden = p[0].endsWith("*"); c.id = c.golden ? p[0].substring(0, p[0].length() - 1) : p[0]; c.name = name(c.id); c.atk = Integer.parseInt(p[1]); c.hp = Integer.parseInt(p[2]); f.mine.add(c); } frames.add(f);
+            }
+        }
+    }
+    /** Avant la 1.23, le tout dernier combat n'etait pas enregistre : le resultat se deduit de la place finale. */
+    static void repair(JSONObject g) { try { purse(g); List<Integer> l = Coach.turns(g); if (l.isEmpty() || !g.optBoolean("over") || g.optInt("place") < 1) return; JSONObject o = g.optJSONObject("turns").optJSONObject("" + l.get(l.size() - 1)), e = o.optJSONObject("foe"); if (e == null || o.has("fight")) return; o.put("fight", new JSONObject().put("opp", e.optString("name")).put("result", g.optInt("place") == 1 ? 1 : -1).put("damage", 0).put("guess", true)); } catch (JSONException ignored) { } }
+    /** Parties ou l'or est reste bloque (pseudo non reconnu apres une reconnexion) : on le recalcule d'apres les achats. */
+    static void purse(JSONObject g) throws JSONException {
+        List<Integer> l = Coach.turns(g); int stuck = 0; for (int t : l) { JSONArray a = g.optJSONObject("turns").optJSONObject("" + t).optJSONArray("steps"); if (t < 4 || a == null || a.length() < 3) continue; Set<Integer> v = new HashSet<Integer>(); for (int i = 0; i < a.length(); i++) { int x = a.optJSONObject(i).optJSONObject("s").optInt("g"); if (x > 0) v.add(x); } if (v.size() == 1 && v.iterator().next() < t + 1) stuck++; }
+        if (stuck < 2 || g.optBoolean("purse")) return; int bonus = 0, next = 0;
+        for (int t : l) { JSONObject o = g.optJSONObject("turns").optJSONObject("" + t); JSONArray a = o.optJSONArray("steps"); if (a == null || t < 2) continue; int max = Math.min(10, t + 2) + bonus, cur = max + next; next = 0; int[] cost = new int[a.length()];
+            for (int i = 0; i < a.length(); i++) { JSONObject x = a.optJSONObject(i), s = x.optJSONObject("s"); String k = x.optString("k"), id = x.optString("id"); int c = 0; if (k.equals("buy")) { c = 3; JSONArray sh = s.optJSONArray("sh"); for (int j = 0; sh != null && j < sh.length(); j++) { String[] p = sh.optString(j).split("\\|", -1); if (p[0].equals(id) && Integer.parseInt(p[1]) >= 0) c = Integer.parseInt(p[1]); } } else if (k.equals("roll")) c = Math.max(0, s.optInt("ro", 1)); else if (k.equals("up")) c = Math.max(0, s.optInt("up")); else if (k.equals("power") && id.equals(s.optString("pw"))) c = Math.max(0, s.optInt("po")); else if (k.equals("sell")) c = -1; cost[i] = c; }
+            for (int i = 0; i < a.length(); i++) { JSONObject x = a.optJSONObject(i), s = x.optJSONObject("s"); if (s.optInt("mg") == 0) continue; cur = Math.max(cur, Math.max(0, cost[i])); s.put("g", cur).put("mg", max); cur -= cost[i]; if (x.optString("k").equals("play")) { String id = x.optString("id"); if (id.equals("BG28_805")) { bonus++; } if (id.equals("BG28_800")) next += 2; if (id.equals("BG28_810")) cur++; } } o.put("gold", Math.max(0, cur)); }
+        g.put("purse", true);
+    }
+    String name(String id) { String n = Stats.name(Engine.base(id)); return n != null ? n : names.optString(id, id); }
+    private void board(List<Card> to, JSONArray a) { for (int i = 0; a != null && i < a.length(); i++) { String[] p = a.optString(i).split("\\|", -1); Card c = new Card(); c.id = p[0]; c.name = name(c.id); c.atk = Integer.parseInt(p[1]); c.hp = Integer.parseInt(p[2]); c.golden = p[3].equals("1"); to.add(c); } }
+    private void shop(Frame f, JSONArray a) { for (int i = 0; a != null && i < a.length(); i++) { String[] p = a.optString(i).split("\\|", -1); Card c = new Card(); c.id = p[0]; c.name = name(c.id); c.cost = Integer.parseInt(p[1]); c.spell = p[2].equals("1"); Stats.Info x = Stats.info.get(Engine.base(c.id)); if (x != null) { c.atk = x.atk; c.hp = x.hp; } if (p.length > 4) { c.atk = Integer.parseInt(p[3]); c.hp = Integer.parseInt(p[4]); } f.top.add(c); } }
+
+    String caption(Frame f) {
+        if (f.kind.equals("fight")) { int d = f.fight.optInt("damage"), r = f.fight.optInt("result"); return "Combat contre " + f.foe + " : " + (r > 0 ? "gagné" + (d > 0 ? ", +" + d : "") : r < 0 ? "perdu" + (d > 0 ? ", −" + d + " PV" : "") : "égalité"); }
+        String n = f.id.length() > 0 ? name(f.id) : f.name; if (n.equals(f.id) && f.name.length() > 0) n = f.name; String on = f.to.length() > 0 ? " sur " + f.to : "";
+        return f.kind.equals("buy") ? "Tu achètes " + n : f.kind.equals("sell") ? "Tu vends " + n : f.kind.equals("up") ? "Tu montes en taverne ★" + f.name : f.kind.equals("roll") ? "Tu actualises" : f.kind.equals("freeze") ? "Tu gèles la taverne" : f.kind.equals("play") ? "Tu joues " + n + on : f.kind.equals("act") ? "Tu actives " + n + on : f.kind.equals("pick") ? "Tu choisis " + n : "Tu utilises ton pouvoir" + on;
+    }
+    private static String act(Engine.Step q) { return q.kind.equals("sell") ? "Vendre " + q.text : q.kind.equals("buy") ? "Acheter " + q.text : q.kind.equals("up") ? "Monter en ★" + q.text : q.kind.equals("power") ? "Utiliser ton pouvoir" : q.kind.equals("freeze") ? "Geler pour " + q.text : "Actualiser"; }
+    GameTracker.State state(Frame f) {
+        GameTracker.State s = new GameTracker.State(); JSONObject x = f.snap; s.inGame = s.battlegrounds = true; s.turn = f.turn; s.gold = f.gold; s.maxGold = f.maxGold; s.tier = f.tier; s.hp = f.hp; s.tierTurn = x.optInt("tt", -1); s.upCost = x.optInt("up", -1); s.rollCost = x.optInt("ro", 1); s.powerCost = x.optInt("po", -1); s.power = x.optString("pw"); s.powerName = x.optString("pn"); s.handMinions = x.optInt("hm"); s.myHeroCard = game.optString("card"); s.seed = game.optString("seed");
+        JSONObject m = x.optJSONObject("m"); for (Iterator<String> i = m.keys(); i.hasNext();) { String k = i.next(); s.mine.put(k, m.optInt(k)); } JSONArray g = x.optJSONArray("gd"); for (int i = 0; g != null && i < g.length(); i++) s.golden.add(g.optString(i));
+        for (int t = Math.max(1, f.turn - 3); t < f.turn; t++) { JSONObject o = game.optJSONObject("turns").optJSONObject("" + t), e = o == null ? null : o.optJSONObject("foe"); if (e == null) continue; List<Card> l = new ArrayList<Card>(); board(l, e.optJSONArray("b")); GameTracker.Player p = new GameTracker.Player(); p.playerId = 100 + t; p.name = e.optString("name"); p.hp = e.optInt("hp"); p.tier = e.optInt("t"); p.board = new GameTracker.Board(); p.board.turn = t; for (Card c : l) { GameTracker.Minion y = new GameTracker.Minion(); y.cardId = c.id; y.atk = c.atk; y.health = c.hp; y.golden = c.golden; p.board.minions.add(y); } s.players.add(p); }
+        JSONObject bt = game.optJSONObject("turns").optJSONObject("" + (f.turn - 1)); JSONArray bb = bt == null ? null : bt.optJSONArray("board"); for (int i = 0; bb != null && i < bb.length(); i++) { String[] p = bb.optString(i).split("[ /]"); if (p.length < 3) continue; GameTracker.Minion y = new GameTracker.Minion(); y.golden = p[0].endsWith("*"); y.cardId = y.golden ? p[0].substring(0, p[0].length() - 1) : p[0]; y.atk = Integer.parseInt(p[1]); y.health = Integer.parseInt(p[2]); s.before.add(y); }
+        for (Card c : f.top) { GameTracker.ShopCard q = new GameTracker.ShopCard(); q.cardId = c.id; q.name = c.name; q.cost = c.cost; q.spell = c.spell; q.atk = c.atk; q.hp = c.hp; s.shop.add(q); } for (Card c : f.mine) { GameTracker.Minion q = new GameTracker.Minion(); q.cardId = c.id; q.name = c.name; q.atk = c.atk; q.health = c.hp; q.golden = c.golden; s.board.add(q); } return s;
+    }
+    static String word(int level) { return level == 1 ? "Bon coup" : level == 2 ? "Correct" : level == 3 ? "Discutable" : level == 4 ? "À revoir" : ""; }
+    synchronized Verdict judge(Frame f) {
+        Verdict v = done.get(f); if (v != null) return v; v = new Verdict(); try { compute(f, v); } catch (Throwable t) { v.text = "Pas d'avis sur ce coup."; } v.label = word(v.level); if (f.raw != null && v.loss >= 0) try { f.raw.put("loss", Math.round(v.loss * 100) / 100.0); } catch (JSONException ignored) { } done.put(f, v); return v;
+    }
+    private void compute(Frame f, Verdict v) {
+        if (f.kind.equals("fight")) { fight(f, v); return; }
+        if (f.kind.equals("pick")) { pick(f, v); return; }
+        if (f.kind.equals("play") || f.kind.equals("act")) { v.text = f.kind.equals("play") ? "Poser une carte ne coûte pas d'or." : "Effet activé : le moteur ne juge pas ce type de coup."; return; }
+        GameTracker.State s = state(f); SimView.Data d = new SimView.Data(); JSONArray t = game.optJSONArray("tribes"); for (int i = 0; t != null && i < t.length(); i++) d.tribes.add(t.optString(i)); d.complete = d.tribes.size() >= 5; d.light = true; for (int i = f.turn - 3; i < f.turn; i++) { JSONObject o = i < 1 ? null : game.optJSONObject("turns").optJSONObject("" + i), x = o == null ? null : o.optJSONObject("fight"); if (x == null || !x.has("won")) continue; SimView.Odds q = new SimView.Odds(); q.turn = i; q.won = x.optDouble("won"); q.tied = x.optDouble("tied"); q.lost = x.optDouble("lost"); q.gain = x.optDouble("gain", 0); q.betterWon = x.optDouble("betterWon", 0); d.fights.put(i, q); }
+        Tavern.Advice a = s.tierTurn == s.turn ? null : Tavern.advise(s.myHeroCard, s.turn, s.tier, s.hp, s.tierTurn); if (a != null) Lobby.adjust(a, s, null);
+        Engine.Result e = Engine.solve(s, d, Advisor.plan(s, d, new ArrayList<String>(), ""), a); if (e == null || e.best == null) { v.text = "Pas assez de données pour juger ce coup."; return; }
+        v.scale = e.scale; v.best = e.best; for (Engine.Step q : e.best.steps) { v.plan.add(act(q)); if (q.why.length() > 0) v.why.add(act(q) + " : " + q.why); }
+        if (f.kind.equals("power") && !f.id.equals(s.power)) { v.text = "Effet activé : le moteur ne juge pas ce type de coup."; return; }
+        String key = f.kind + (f.kind.equals("buy") || f.kind.equals("sell") ? Engine.base(f.id) : ""); Double mine = e.tried.get(key);
+        if (f.kind.equals("sell")) { Double k = e.kept.get(Engine.base(f.id)); if (k == null) { v.text = "Pas d'avis sur cette vente."; return; } int at = frames.indexOf(f); Frame pr = at > 0 ? frames.get(at - 1) : null; if (pr != null && pr.turn == f.turn && pr.kind.equals("play") && Engine.base(pr.id).equals(Engine.base(f.id))) { v.loss = 0; v.level = 1; v.text = "Posée puis revendue : tu gardes l'effet et tu récupères 1 or."; return; }
+            double low = 99; for (Double q : e.kept.values()) low = Math.min(low, q); boolean place = s.handMinions > 0 && f.mine.size() >= 6; boolean full = f.mine.size() + s.handMinions >= 7; double x = e.best.value - Math.max(0, place ? k - low - 0.2 : k - (full ? 1.2 : 0.4) - e.gold1); /* faire de la place pour la main : seul compte l'ecart avec la piece la moins utile */ if (mine == null || x > mine) mine = x; }
+        if (mine == null) { v.text = "Pas d'avis sur ce coup."; return; }
+        v.loss = Math.max(0, e.best.value - mine); if (f.kind.equals("up") && a != null && a.percent >= 55 && f.hp > 1.5 * Engine.hit(f.turn)) v.loss = Math.min(v.loss, 1.2); // la plupart des joueurs montent ici : au pire discutable
+        v.level = v.loss <= 0.45 ? 1 : v.loss <= 1.3 ? 2 : v.loss <= 2.6 ? 3 : 4; String first = lower(main(v));
+        v.text = v.level == 1 ? "C'est dans le meilleur plan trouvé, ou tout près." : v.level == 2 ? "Ça se défend. Le moteur préférait " + first + "." : v.level == 3 ? "Le moteur voyait mieux : " + first + "." : "Gros écart : le moteur aurait choisi de " + first + "."; if (f.kind.equals("sell") && e.guard.containsKey(Engine.base(f.id))) { v.level = Math.max(3, v.level); v.text = "À garder : " + e.guard.get(Engine.base(f.id)) + "."; } if (f.kind.equals("sell") && f.turn >= 8 && v.level > 1) { double all = 0, one = 0; for (Card c : f.mine) { all += c.atk + c.hp; if (c.id.equals(f.id)) one = Math.max(one, c.atk + c.hp); } if (one > 0.18 * all && one > 1.3 * all / Math.max(1, f.mine.size())) { v.level = Math.max(3, v.level); v.text = String.format(Locale.FRANCE, "C'était %.0f %% des stats de ton plateau. Vendre un si gros serviteur se paie au combat suivant.", 100 * one / all); } } v.lesson = lesson(f, e, s);
+    }
+    /** Action principale du plan : une vente ne fait que preparer la suite. */
+    String main(Verdict v) { if (v.best == null) return "Garder ton plateau"; for (Engine.Step q : v.best.steps) if (!q.kind.equals("sell")) return act(q); return v.plan.isEmpty() ? "Garder ton plateau" : v.plan.get(0); }
+    String did(Frame f) { return f.kind.equals("buy") ? "Acheter " + name(f.id) : f.kind.equals("up") ? "Monter en ★" + f.name : f.kind.equals("roll") ? "Actualiser" : f.kind.equals("freeze") ? "Geler la taverne" : f.kind.equals("power") ? "Utiliser ton pouvoir" : caption(f); }
+    private static String lower(String s) { return s.substring(0, 1).toLowerCase(Locale.FRANCE) + s.substring(1); }
+    private static String lesson(Frame f, Engine.Result e, GameTracker.State s) {
+        boolean up = e.best.up, trip = false, eco = false, ice = false, roll = false; for (Engine.Step q : e.best.steps) { Integer n = s.mine.get(q.id); if (q.kind.equals("buy") && n != null && n >= 1) trip = true; if (q.kind.equals("buy") && Engine.tags(q.id).contains("Éco")) eco = true; if (q.kind.equals("freeze")) ice = true; if (q.kind.equals("roll")) roll = true; }
+        if (f.kind.equals("up") || up) return "montee"; if (trip) return "triple"; if (s.turn >= 6 && e.scale != null && e.scale.level >= 3) return "grossir"; if (ice) return "geler"; if (f.kind.equals("sell")) return "vendre"; if (eco && s.turn <= 7) return "eco"; if (f.kind.equals("roll") || roll) return "actualiser"; return "or";
+    }
+    private void pick(Frame f, Verdict v) {
+        JSONArray o = f.raw.optJSONArray("options"); double best = -99, mine = Double.NaN; JSONObject top = null; for (int i = 0; o != null && i < o.length(); i++) { JSONObject x = o.optJSONObject(i); if (!x.has("score")) continue; double q = x.optDouble("score"); if (q > best) { best = q; top = x; } if (x.optString("id").equals(f.id)) mine = q; }
+        v.lesson = "choix"; if (top == null || Double.isNaN(mine)) { v.text = "Pas d'avis sur ce choix."; return; } v.loss = best - mine; v.level = v.loss <= 0.3 ? 1 : v.loss <= 0.8 ? 2 : v.loss <= 1.6 ? 3 : 4; v.text = v.level == 1 ? "Meilleure option selon les données, ou tout près." : name(top.optString("id")) + " semblait meilleur."; JSONArray w = top.optJSONArray("why"); if (v.level > 1 && w != null) for (int i = 0; i < Math.min(3, w.length()); i++) v.why.add(w.optString(i));
+    }
+    private void fight(Frame f, Verdict v) {
+        v.lesson = "placement"; JSONObject x = f.fight; if (!x.has("won")) { v.text = x.optBoolean("guess") ? "Dernier combat : les anciennes versions n'enregistraient pas ses chances." : "Pas de chances calculées pour ce combat."; return; } v.text = String.format(Locale.FRANCE, "Chances avant le combat : %.0f %% de victoire, %.0f %% d'égalité, %.0f %% de défaite.", x.optDouble("won"), x.optDouble("tied"), x.optDouble("lost"));
+        double p = x.optDouble("won") / 100; int r = x.optInt("result"); if (r < 0 && p >= 0.6) v.why.add("Tu étais favori : c'est surtout de la malchance."); if (r > 0 && p <= 0.4) v.why.add("Tu n'étais pas favori : belle victoire chanceuse.");
+        if (x.optDouble("gain", 0) >= 3) { StringBuilder b = new StringBuilder(); JSONArray q = x.optJSONArray("order"); for (int i = 0; q != null && i < q.length(); i++) b.append(i > 0 ? ", " : "").append(name(q.optString(i))); v.why.add(String.format(Locale.FRANCE, "Un autre ordre montait à %.0f %% de victoire : %s. Ça se voit surtout après coup, une fois le plateau adverse connu.", x.optDouble("betterWon"), b)); }
+        if (f.gold >= 2 && f.turn >= 3) v.why.add("Tu avais encore " + f.gold + " or non dépensés.");
+    }
+    /** {bons, corrects, discutables, a revoir} */
+    int[] totals() { int[] n = new int[4]; for (Frame f : frames) { Verdict v = done.get(f); if (v != null && v.level > 0) n[v.level - 1]++; } return n; }
+    int worst(int turn) { int w = 0; for (Frame f : frames) if (f.turn == turn) { Verdict v = done.get(f); if (v != null) w = Math.max(w, v.level); } return w; }
+    /** Positions utiles a rejouer : un vrai choix, avec une reponse nette. */
+    List<Frame> puzzles() { List<Frame> r = new ArrayList<Frame>(); for (Frame f : frames) { Verdict v = done.get(f); if (v != null && v.level >= 3 && !v.plan.isEmpty() && !f.kind.equals("sell") && !f.kind.equals("pick")) r.add(f); } return r; }
+}

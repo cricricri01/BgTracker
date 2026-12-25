@@ -1,0 +1,1 @@
+package android.content.res; public class Resources { public static android.util.DisplayMetrics M=new android.util.DisplayMetrics(); public android.util.DisplayMetrics getDisplayMetrics(){return M;} }

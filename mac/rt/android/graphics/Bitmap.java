@@ -1,0 +1,2 @@
+package android.graphics; import java.awt.image.BufferedImage;
+public class Bitmap { public final BufferedImage i; public Bitmap(BufferedImage b) { i = b; } public int getWidth() { return i.getWidth(); } public int getHeight() { return i.getHeight(); } public void getPixels(int[] p, int off, int stride, int x, int y, int w, int h) { i.getRGB(x, y, w, h, p, off, stride); } public static Bitmap createBitmap(Bitmap b, int x, int y, int w, int h) { return new Bitmap(b.i.getSubimage(x, y, w, h)); } }

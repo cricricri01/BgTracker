@@ -1,0 +1,1 @@
+package android.widget; public class EditText extends TextView { public EditText(android.content.Context c){super(c);} public void setHint(CharSequence s){setText(s);} public void setInputType(int i){} public void setHintTextColor(int c){setTextColor(c);} public android.text.Editable getText(){return null;} }

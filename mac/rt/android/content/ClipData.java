@@ -1,0 +1,1 @@
+package android.content; public class ClipData { final String t; ClipData(String s) { t = s; } public static ClipData newPlainText(CharSequence l, CharSequence s) { return new ClipData("" + s); } public static ClipData newRawUri(CharSequence l, android.net.Uri u) { return new ClipData("" + u); } }

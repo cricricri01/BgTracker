@@ -1,0 +1,4 @@
+Version Mac (Apple Silicon) : meme code que l'appli Android.
+rt/      bibliotheque android.* reecrite pour macOS (Java2D)      src/  fichiers Android remplaces (journaux, accueil, icones)
+app/     lanceur C, pont Node du simulateur                       pkg.py  fabrique le .pkg depuis Linux, mode d'emploi en tete
+essais/  pilotage a la souris sous Xvfb, faux dns-sd et lsappinfo

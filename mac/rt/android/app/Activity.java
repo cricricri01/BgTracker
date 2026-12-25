@@ -1,0 +1,17 @@
+package android.app;
+import android.content.Intent; import android.os.Bundle; import android.view.*; import java.awt.*; import java.awt.event.*; import javax.swing.*;
+/** Un ecran = une fenetre Mac. */
+public class Activity extends android.content.Context {
+  public static final int RESULT_OK = -1; private Intent in; private Host host; private JFrame frame; private boolean gone; private final Window win = new Window(); private String title = "BG Tracker";
+  public final void launch(Intent i, Dimension size, boolean main) {
+    in = i; frame = new JFrame(title); frame.getContentPane().setBackground(new Color(0x12151A)); frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); frame.setMinimumSize(new Dimension(420, 420)); Rectangle s = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds(); frame.setSize(Math.min(size.width, s.width), Math.min(size.height, s.height)); frame.setLocationRelativeTo(null);
+    host = new Host(new android.widget.FrameLayout(this), frame); frame.setContentPane(host); frame.addWindowListener(new WindowAdapter() { @Override public void windowClosing(WindowEvent e) { if (!mac.Main.closing(Activity.this)) finish(); } }); host.registerKeyboardAction(new ActionListener() { public void actionPerformed(ActionEvent e) { onBackPressed(); Host.done(); } }, KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_IN_FOCUSED_WINDOW);
+    onCreate(null); host.resized = new Runnable() { int w = -1, h; public void run() { if (w == host.getWidth() && h == host.getHeight()) return; w = host.getWidth(); h = host.getHeight(); if (content != null) onConfigurationChanged(null); } }; if (gone) return; onStart(); onResume(); frame.setVisible(true); onWindowFocusChanged(true); Host.done();
+  }
+  public void front() { frame.setVisible(true); frame.setState(Frame.NORMAL); frame.toFront(); onResume(); Host.done(); } public void hide() { frame.setVisible(false); onPause(); onStop(); } public Component window() { return frame; } public View content;
+  public void setContentView(View v) { content = v; ViewGroup r = (ViewGroup) host.root; r.removeAllViews(); r.addView(v, new android.widget.FrameLayout.LayoutParams(-1, -1)); } @Override public android.content.res.Resources getResources() { return new android.content.res.Resources(host); } public android.view.Window getWindow() { return win; } public Intent getIntent() { return in; } public boolean isFinishing() { return gone; } public void onWindowFocusChanged(boolean b) { }
+  private static class Window extends android.view.Window { }
+  protected void onCreate(Bundle b) { } protected void onStart() { } protected void onResume() { } protected void onPause() { } protected void onStop() { } protected void onDestroy() { } protected void onSaveInstanceState(Bundle b) { } public void onConfigurationChanged(android.content.res.Configuration c) { } public void onBackPressed() { finish(); } protected void onActivityResult(int a, int b, Intent d) { }
+  public void finish() { if (gone) return; gone = true; if (content != null) { onPause(); onStop(); } onDestroy(); if (host != null) host.close(); mac.Main.closed(this); }
+  public void startActivityForResult(Intent i, final int code) { FileDialog d = new FileDialog(frame, "Importer un fichier", FileDialog.LOAD); d.setVisible(true); if (d.getFile() == null) return; Intent r = new Intent(); r.data = android.net.Uri.parse(d.getDirectory() + d.getFile()); onActivityResult(code, RESULT_OK, r); }
+}

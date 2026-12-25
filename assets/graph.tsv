@@ -1,0 +1,482 @@
+BG19_010	P	2	Bête	3	2	death1>summon:1:fam=Bête	
+BG20_100	P	1	Huran	2	1	cry1>gem:2:-;cry1>hand:2:-;cry1>caston:2:-	
+BG20_101	P	2	Huran	2	5	rally1>gem:1:-;rally1>hand:1:-;rally1>caston:1:-	
+BG20_104	P	4	Huran	2	7	rally1>gem:4:-	
+BG21_015	P	2	Dragon	4	4		keep=1
+BG22_202	P	2	Murloc	2	2	sold>hand:1:-;sold>play=Murloc:1:-;sold>sell:0.6:-;sold>gold:0.8:-	
+BG22_402	P	6		5	5	start>stat:10:one:c;start>bonus:1:-	
+BG22_403	P	6	Murloc	8	5	end1>recry:2:-	
+BG23_016	P	4		3	3	cry1>discover:1:-;cry1>hand:1:-;cry1>gold:0.8:-;cry1>play:1:-	
+BG23_017	P	6	Huran	9	4	cry1>gems:2:-;death1>gems:2:-	
+BG23_318	P	5		6	2	death1>death:0.01:-	
+BG24_003	P	5	Dragon	4	12	end1>stat:3:fam=Dragon	
+BG24_018	P	4		3	6		
+BG24_500	P	3	Dragon	3	2	start>stat:4:one:c;start>bonus:1:-;start>shield:1:-	
+BG24_715	P	2		1	1	sold>discover:1:-;sold>hand:1:-;sold>gold:0.8:-;sold>play:1:-	
+BG25_001	P	1	Mort-vivant	2	1	start>reborn:1:-;start>redeath:1:-	
+BG25_010	P	3	Mort-vivant	2	1	death1>summon:1:fam=Mort-vivant;death1>reborn:1:-	
+BG25_011	P	2	Mort-vivant	1	4	cry1>stat:1:fam=Mort-vivant	
+BG25_013	P	1	Mort-vivant	1	4	static>stat:1:one:c	
+BG25_016	P	4		3	4	start>shield:1:-;start>reborn:1:-;start>redeath:1:-	
+BG25_022	P	2	Mort-vivant	2	1	death1>stat:3:one:c;start>reborn:1:-;start>redeath:1:-	
+BG25_032	P	3	Pirate	2	2	hand>stat:4:one	
+BG25_034	P	7	Pirate	9	9		
+BG25_354	P	5		1	7		death=2
+BG26_137	P	4	Murloc	6	6	play=Murloc>stat:12:hand	
+BG26_146	P	1	Méca	2	2	end1>stat:1:one;turn>magnet:0.5:-	
+BG26_147	P	3	Méca	3	3	turn>gold:1:-;turn>magnet:0.5:-	
+BG26_148	P	5	Méca	6	5	death1>hand:1:-;death1>play=Méca:1:-;death1>sell:0.6:-;death1>gold:0.8:-;death1>magnet:1:-	
+BG26_149	P	7	Méca	5	10	magnet>magnet:1:-;magnet>stat:6:one	
+BG26_159	P	2	Huran	2	3	cry1>gems:1:-	
+BG26_160	P	3	Huran	5	1	death1>gems:1:-	
+BG26_174	P	2	Démon	4	2	hurt>stat:2:one	guard=1
+BG26_354	P	6	Murloc	6	6	start>stat:12:one:c	
+BG26_523	P	6	Démon	4	8	hurt>stat:4:fam=Démon	
+BG26_524	P	3	Démon	4	3	static>hurt:2:-	
+BG26_525	P	4	Démon	4	4	cry1>discover:1:-;cry1>hand:1:-;cry1>gold:0.8:-;cry1>play=Démon:1:-	
+BG26_800	P	1	Bête	4	1	death1>summon:2:fam=Bête	
+BG26_802	P	4	Bête	3	6	summon=Bête>stat:12:one:c	
+BG26_805	P	2	Bête	1	3	start>stat:1:all:c	
+BG26_810	P	4	Pirate	2	5	spend>stat:0.8:fam=Pirate	
+BG26_814	P	4	Pirate	3	4	cry1>stat:2:one	
+BG26_817	P	4	Pirate	3	2		
+BG26_867	P	5	Huran	3	3	death1>gem:12:-	
+BG26_963	P	2	Dragon	3	4	cry1>stat:2:fam=Dragon:c;start>stat:2:fam=Dragon:c	
+BG26_ICC_901	P	5		1	5		end=2
+BG27_000	P	3		2	2	cry1>hand:2:-;cry1>cast:2:-;cry1>caston:2:-;cry1>stat:6:one	
+BG27_005	P	3	Dragon/Pirate	1	4	cast>stat:1:all	
+BG27_016	P	7	Démon	12	12	cry1>stat:24:tavern;cry1>tavern:1:-;death1>stat:24:tavern;death1>tavern:1:-	
+BG27_017	P	7	Dragon	11	11		
+BG27_084	P	3	Bête	3	1	cry1>stat:2:one;cry1>bonus:1:-;cry1>death:1:-;cry1>reborn:1:-	
+BG27_556	P	3	Murloc	4	5	start>summon:1:fam=Murloc	
+BG28_300	P	1	Mort-vivant	1	1	death1>summon:2:fam=Mort-vivant	
+BG28_303	P	3		4	4	cry1>redeath:1:-;cry1>death:1:-	
+BG28_309	P	3	Mort-vivant	5	2	death1>bonus:1:-;death1>death:1:-;death1>reborn:1:-	
+BG28_550	P	5		3	4	cry1>discover:1:-;cry1>hand:1:-;cry1>gold:0.8:-;cry1>cast:1:-	
+BG28_582	P	3	Huran	3	3	turn>discard:1:-;turn>gem:3:-;turn>hand:3:-;turn>caston:3:-	
+BG28_583	P	4	Huran	4	6	gem>gem:0.3:-;start>shield:1:-	
+BG28_590	P	1	Dragon	0	3	end1>stat:2:one	
+BG28_595	P	5	Dragon	8	8	end1>hand:2:-;end1>cast:2:-;end1>caston:1:-;end1>stat:8:one	
+BG28_707	P	5	Élémentaire	6	6	cast>stat:6:tavern;cast>tavern:1:-	
+BG29_300	P	2	Murloc	2	6	attacked>stat:3:hand:c	
+BG29_503	P	4	Méca	3	4		
+BG29_611	P	1	Méca	1	1	death1>summon:1:fam=Méca;start>shield:1:-	
+BG29_813	P	4	Dragon	2	3		keep=1
+BG30_103	P	2		2	2	mission>hand:1:-;mission>play:1:-;mission>sell:0.6:-;mission>gold:0.8:-	
+BG30_123	P	3	Huran	2	4	cry1>gems:2:-;cry1>gem:4:-;cry1>hand:4:-;cry1>caston:4:-	
+BG30_124	P	5	Mort-vivant	2	6	summon=Mort-vivant>stat:6:one	
+BG30_129	P	6	Mort-vivant	4	10	over>stat:5:all	
+BG31_148	P	5	Murloc	5	3	cry1>stat:5:all	
+BG31_149	P	1	Murloc	2	2		
+BG31_177	P	2	Méca	3	1	magnet>stat:4:one	
+BG31_300	P	3	Dragon	2	2	cry1>cast:1:-;cry1>stat:6:one	
+BG31_301	P	5	Dragon	5	6	turn>reend:1:-	
+BG31_330	P	1	Démon/Naga	2	1		
+BG31_815	P	1	Élémentaire	3	3	cry1>stat:2:tavern;cry1>tavern:1:-	
+BG31_816	P	2	Élémentaire	4	3	sold>stat:1:all	
+BG31_818	P	2	Élémentaire	3	4	sold>stat:1:all	
+BG31_835	P	6	Mort-vivant	8	8	avenge>hand:1:-;avenge>play=Mort-vivant:1:-;avenge>sell:0.6:-;avenge>gold:0.8:-;death1>summon:1:-	
+BG31_871	P	6	Démon	6	2	cast>consume:1:-;cast>stat:14:one	
+BG31_999	P	7	Mort-vivant	16	4	start>redeath:1:-;start>death:1:-;death1>summon:1:-	
+BG32_172	P	3	Méca	2	2	death1>summon:1:fam=Méca;turn>magnet:0.5:-	
+BG32_235	P	3	Pirate	3	5	end1>stat:2:two	
+BG32_236	P	1	Pirate	2	2	start>shield:1:-	
+BG32_237	P	3		4	5	cry1>spells:2:-	
+BG32_330	P	1	Murloc	3	3	start>summon:1:-	
+BG32_332	P	4	Murloc	4	4	end1>stat:4:one;end1>bonus:1:-	
+BG32_336	P	3	Murloc	3	3	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:1:-;cry1>stat:4:one;death1>hand:1:-;death1>cast:1:-;death1>caston:1:-;death1>stat:4:one	
+BG32_340	P	4	Mort-vivant	4	5	cry1>discover:1:-;cry1>hand:1:-;cry1>gold:0.8:-;cry1>play=Mort-vivant:1:-;cry1>redeath:1:-;cry1>death:1:-	
+BG32_820	P	5	Naga/Dragon	5	5	cry1>hand:1:-;cry1>cast:1:-;cry1>stat:2:all;death1>hand:1:-;death1>cast:1:-;death1>stat:2:all	
+BG32_821	P	6	Démon/Dragon	8	7	end1>spells:2:-	
+BG32_822	P	6	Dragon	8	6	start>stat:4:fam=Dragon:c	
+BG32_860	P	2	Murloc	3	3	sold>spells:2:-	
+BG32_873	P	4	Démon	8	8	hurt>stat:2:tavern;hurt>tavern:1:-	guard=1
+BG32_891	P	4	Démon	4	3	death1>hand:1:-;death1>cast:1:-;death1>stat:4:tavern;death1>tavern:1:-	
+BG32_892	P	5	Démon	5	5	cast>stat:2:fam=Démon;cast>hurt:1:-	
+BG33_809	P	4	Méca	4	1	death1>hand:1:-;death1>cast:1:-;death1>stat:6:all;start>shield:1:-	
+BG33_821	P	5	Pirate	5	4	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:0.5:-;cry1>stat:4:one;death1>hand:1:-;death1>cast:1:-;death1>caston:0.5:-;death1>stat:4:one	
+BG33_822	P	4	Pirate	4	6	rally1>hand:1:-;rally1>cast:1:-;rally1>caston:0.5:-;rally1>stat:4:one	
+BG33_823	P	6	Pirate	6	10	spend>hand:0.1:-;spend>cast:0.1:-;spend>caston:0.05:-;spend>stat:0.4:one	
+BG33_825	P	5	Pirate	8	8		cast=1.6
+BG33_826	P	6	Pirate	6	6	cast>stat:5:fam=Pirate	
+BG33_883	P	5	Huran	4	4	rally1>gem:4:-	
+BG33_884	P	6	Huran	5	5	rally>gem:12:-	
+BG33_885	P	5	Huran	4	9	rally1>gems:2:-	
+BG33_886	P	1	Huran	2	3	rally1>gem:1:-	
+BG33_888	P	5		5	5	cry1>gem:1:-;cry1>hand:1:-;cry1>caston:1:-;cry1>bonus:1:-;cry1>shield:1:-	
+BG33_893	P	6	Murloc	3	7	play>stat:8:fam=Murloc	
+BG33_924	P	3	Dragon	1	5	rally1>spells:1:-	
+BG34_142	P	5	Murloc	4	5	start>shield:1:-	
+BG34_145	P	7	Murloc	17	23		
+BG34_175	P	5	Méca	5	5	magnet>stat:10:all	
+BG34_319	P	7		6	6	cry1>hand:1:-;cry1>play:1:-;cry1>sell:0.6:-;cry1>gold:0.8:-;death1>hand:1:-;death1>play:1:-;death1>sell:0.6:-;death1>gold:0.8:-;rally1>hand:1:-;rally1>play:1:-;rally1>sell:0.6:-;rally1>gold:0.8:-	
+BG34_320	P	7	Tous types	8	8	rally1>stat:16:type	
+BG34_322	P	7	Bête	15	30		
+BG34_500	P	4	Élémentaire/Démon	4	5	end1>consume:1:-;end1>stat:14:one	
+BG34_604	P	4		1	10		
+BG34_633	P	5	Dragon	7	4	cry1>hand:1:-;cry1>play=Dragon:1:-;cry1>sell:0.6:-;cry1>gold:0.8:-;death1>hand:1:-;death1>play=Dragon:1:-;death1>sell:0.6:-;death1>gold:0.8:-	
+BG34_690	P	4	Mort-vivant	6	3	death1>stat:3:fam=Mort-vivant	
+BG34_692	P	6	Mort-vivant	3	8	cast>stat:3:fam=Mort-vivant	
+BG34_694	P	5	Mort-vivant	5	3	death1>hand:1:-;death1>cast:1:-;death1>discover:1:-;death1>play=Mort-vivant:1:-;death1>death:1:-;death1>redeath:0.5:-	
+BG34_856	P	3	Élémentaire	3	1	refresh>stat:12:tavern;refresh>tavern:1:-;death1>death:0.01:-	
+BG34_858	P	5	Élémentaire	3	6	spend>cast:0.14:-;refresh>stat:6:tavern	
+BG34_865	P	4	Élémentaire	5	5	refresh>stat:20:tavern;refresh>tavern:1:-	
+BG34_950	P	7	Élémentaire	10	10	turn>stat:12:one	
+BG34_Giant_001	C	3	Pirate	6	4	cry1>gold:1:-;death1>gold:1:-	
+BG34_Giant_002	C	3	Huran	3	4	sell>gem:4:-	
+BG34_Giant_006	C	5	Élémentaire	7	7	play=Élémentaire>stat:2:one	
+BG34_Giant_007	C	3	Méca	6	6	start>shield:1:-	
+BG34_Giant_008	C	3	Démon/Naga	8	8	turn>cast:1:-;turn>gold:3:-	
+BG34_Giant_009	C	3	Bête	7	7	end1>summon:1:-	
+BG34_Giant_010	C	5	Démon	8	8	death1>death:0.01:-	
+BG34_Giant_012	C	3	Élémentaire	6	1	start>shield:1:-	
+BG34_Giant_015	C	5	Dragon/Pirate	6	12	cast>stat:6:all	
+BG34_Giant_017	C	3	Murloc	5	5	death1>stat:20:hand:c;death1>summon:1:-	
+BG34_Giant_021	C	5	Pirate	7	10	end1>stat:16:two	
+BG34_Giant_024	C	3	Mort-vivant	5	6	reborn>stat:4:all	
+BG34_Giant_027	C	3		8	8	attacked>stat:8:one	
+BG34_Giant_029	C	3	Dragon	3	3		
+BG34_Giant_031	C	3	Bête	3	3	death1>stat:2:one:c;start>reborn:1:-;start>redeath:1:-	
+BG34_Giant_032	C	5	Élémentaire	9	9	play=Élémentaire>stat:12:tavern;play=Élémentaire>tavern:1:-	
+BG34_Giant_034	C	5	Mort-vivant	10	6	death1>spells:4:-	
+BG34_Giant_035	C	5	Naga	6	12	turn>bonus:1:-;turn>shield:1:-	
+BG34_Giant_038	C	3		6	7		
+BG34_Giant_039	C	3		6	6	turn>hand:1:-;turn>play:1:-;turn>sell:0.6:-;turn>gold:0.8:-	
+BG34_Giant_040	C	5	Élémentaire	7	4	play>bonus:1:-;play>shield:1:-;start>shield:1:-	
+BG34_Giant_041	C	3	Dragon	5	9	rally1>redeath:1:-;rally1>death:1:-;rally1>recry:1:-	
+BG34_Giant_042	C	5	Bête	6	15		
+BG34_Giant_064	C	3	Dragon	3	8	bonus>stat:3:one	
+BG34_Giant_065	C	3	Dragon	10	10	end1>stat:2:all	
+BG34_Giant_066	C	3	Élémentaire/Pirate	5	7	static>spells:4:-	
+BG34_Giant_067	C	3	Élémentaire	8	8	end1>hand:1:-;end1>play:1:-;end1>sell:0.6:-;end1>gold:0.8:-	
+BG34_Giant_068	C	3	Méca	5	10	rally1>bonus:1:-;rally1>shield:1:-;start>shield:1:-	
+BG34_Giant_069	C	3	Huran	2	10	attacked>gems:1:-	
+BG34_Giant_071	C	3	Murloc	7	4	death1>summon:1:-;death1>bonus:1:-;death1>shield:1:-	
+BG34_Giant_072	C	3	Murloc	5	6	sell>hand:1:-;sell>play:1:-;sell>sell:0.6:-;sell>gold:0.8:-	
+BG34_Giant_074t	C	3	Bête/Pirate	8	4	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>play=Pirate:1:-;death1>summon:1:fam=Pirate	
+BG34_Giant_078	C	3	Huran	5	3	cry1>gem:4:-;cry1>hand:1:-;cry1>gem:1:-;death1>gem:4:-;death1>hand:1:-;death1>gem:1:-	
+BG34_Giant_081	C	3	Mort-vivant	1	9	attacked>stat:1:fam=Mort-vivant	
+BG34_Giant_082	C	3	Mort-vivant	2	7	avenge>gold:2:-	
+BG34_Giant_088	C	5	Dragon	6	6	start>stat:10:all:c	
+BG34_Giant_091	C	3	Dragon	4	6		
+BG34_Giant_102	C	5	Huran	7	14	rally1>gem:8:-	
+BG34_Giant_104	C	5	Huran	6	6	death1>death:0.01:-	
+BG34_Giant_105	C	5	Huran	7	5	gem>gem:0.7:-	
+BG34_Giant_110	C	5	Élémentaire	10	8	rally1>stat:12:one:c	
+BG34_Giant_120	C	5	Méca	6	6	magnet>stat:12:fam=Méca	
+BG34_Giant_121	C	5	Méca	12	7	turn>magnet:0.5:-	
+BG34_Giant_201	C	3	Bête	1	1	death>hand:0.333:-;death>play=Bête:0.333:-;death>sell:0.2:-;death>gold:0.267:-	
+BG34_Giant_202	C	3	Bête	5	4	rattle>stat:9:one;death1>death:0.01:-	
+BG34_Giant_204	C	3	Mort-vivant	4	3	death1>gold:1:-;death1>hand:1:-;death1>cast:1:-;start>reborn:1:-;start>redeath:1:-	
+BG34_Giant_205	C	5	Tous types	13	13	end1>stat:6:type	
+BG34_Giant_206	C	5	Murloc	5	5	end1>stat:4:one	
+BG34_Giant_207	C	3	Murloc	9	5	start>shield:1:-	
+BG34_Giant_208	C	3	Pirate	8	6		
+BG34_Giant_209	C	3	Méca	6	6	end1>cast:1:-;end1>stat:12:one	
+BG34_Giant_210	C	3	Naga	5	5	turn>stat:4:one	
+BG34_Giant_211	C	3	Naga	9	10	avenge>hand:1:-;avenge>cast:1:-;avenge>caston:0.5:-;avenge>stat:4:one;turn>hand:1:-;turn>cast:1:-;turn>caston:0.5:-;turn>stat:4:one	
+BG34_Giant_212	C	3	Naga	4	9	turn>stat:12:one	
+BG34_Giant_300	C	3	Démon	6	7	hurt>stat:1:fam=Démon	guard=1
+BG34_Giant_302	C	3	Méca	4	6	avenge>hand:1:-;avenge>play=Méca:1:-;avenge>sell:0.6:-;avenge>gold:0.8:-;start>shield:1:-	
+BG34_Giant_304	C	3	Naga	10	6	death1>hand:1:-;death1>cast:1:-;death1>stat:12:one	
+BG34_Giant_305	C	3	Huran	2	9	avenge>gem:1:-;avenge>hand:1:-;avenge>caston:1:-;static>gems:2:-	
+BG34_Giant_306	C	3	Huran	6	3	death1>gems:3:-	
+BG34_Giant_309	C	5	Bête	12	12	buy>hand:1:-;buy>cast:1:-;buy>caston:0.5:-;buy>stat:4:one	
+BG34_Giant_310	C	3	Murloc	3	5	end1>stat:3:hand	
+BG34_Giant_311	C	5	Démon	4	2	consume>stat:14:one	
+BG34_Giant_313	C	5	Démon	11	11	refresh>stat:22:tavern	
+BG34_Giant_314	C	5	Dragon	6	7		keep=1
+BG34_Giant_317	C	5	Murloc	6	12	start>shield:1:-	
+BG34_Giant_318	C	5	Murloc	12	5	end1>recry:2:-	
+BG34_Giant_319	C	5	Murloc	4	9	end1>stat:2:all	
+BG34_Giant_320	C	5	Murloc	6	6	sell>spells:1:-	
+BG34_Giant_321	C	5	Murloc	8	8		
+BG34_Giant_322	C	5	Naga	4	13	refresh>hand:0.333:-;refresh>cast:0.333:-;refresh>caston:0.167:-;refresh>stat:1.333:one	
+BG34_Giant_323	C	5	Naga	5	11	cast>hand:0.5:-;cast>cast:0.5:-;cast>caston:0.25:-;cast>stat:2:one	
+BG34_Giant_324	C	5	Élémentaire/Naga	6	9		
+BG34_Giant_325	C	5	Naga	13	5	death1>cast:1:-;death1>hand:1:-;death1>stat:4:one	
+BG34_Giant_326	C	5	Pirate	12	6	death1>hand:1:-;death1>cast:1:-;death1>caston:1:-	
+BG34_Giant_327	C	5	Pirate	8	4	hand>stat:5:fam=Pirate	
+BG34_Giant_328	C	5		12	8	death1>hand:4:-;death1>play=Pirate:4:-;death1>sell:2.4:-;death1>gold:3.2:-;death1>summon:4:fam=Pirate	
+BG34_Giant_330	C	3	Mort-vivant	1	1	death1>death:0.01:-	
+BG34_Giant_331	C	5	Mort-vivant	9	3	death1>redeath:1:-;death1>death:1:-	
+BG34_Giant_332	C	3	Mort-vivant	10	10		
+BG34_Giant_333	C	5		7	7		
+BG34_Giant_335	C	5	Tous types	8	8	play>stat:2.4:type	
+BG34_Giant_336	C	5	Tous types	7	9	play>stat:8:tavern;play>tavern:1:-	
+BG34_Giant_342	C	5	Mort-vivant	6	8	start>bonus:1:-;start>death:1:-;start>reborn:1:-	
+BG34_Giant_360	C	3	Démon	6	5	end1>cast:1:-;end1>stat:4:tavern	
+BG34_Giant_361	C	3	Élémentaire	4	7	refresh>stat:12:one	
+BG34_Giant_362	C	5	Bête	12	12	death1>cast:1:-;death1>stat:4:fam=Bête	
+BG34_Giant_370	C	5	Bête	8	4	start>redeath:1:-;start>death:1:-	
+BG34_Giant_376	C	5		6	10		death=2,cry=2,rally=2
+BG34_Giant_580	C	3	Élémentaire	8	8		
+BG34_Giant_581	C	3	Bête	3	4	death>stat:7:one	
+BG34_Giant_582	C	3	Bête	9	2	death1>hand:1:-;death1>cast:1:-;death1>caston:0.5:-;death1>stat:4:one	
+BG34_Giant_583	C	3	Démon	5	5	turn>stat:12:one	
+BG34_Giant_584	C	3	Démon	4	7	death1>hand:1:-;death1>play=Démon:1:-;death1>sell:0.6:-;death1>gold:0.8:-	
+BG34_Giant_585	C	3	Dragon	6	6	rally1>hand:1:-;rally1>play=Dragon:1:-;rally1>sell:0.6:-;rally1>gold:0.8:-	
+BG34_Giant_586	C	3	Élémentaire	6	5	refresh>play=Élémentaire:0.3:-	
+BG34_Giant_588	C	3	Méca	8	5	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:1:-;cry1>stat:4:one;death1>hand:1:-;death1>cast:1:-;death1>caston:1:-;death1>stat:4:one	
+BG34_Giant_589	C	3	Pirate	5	4	refresh>play=Pirate:0.3:-;start>shield:1:-	
+BG34_Giant_590	C	3	Mort-vivant	7	3	death1>hand:1:-;death1>play=Mort-vivant:1:-;death1>sell:0.6:-;death1>gold:0.8:-;death1>summon:1:fam=Mort-vivant	
+BG34_Giant_591	C	3	Murloc	4	6		
+BG34_Giant_592	C	3	Élémentaire	5	3	death1>bonus:1:-;death1>shield:1:-	
+BG34_Giant_593	C	3		5	7		
+BG34_Giant_594	C	3		8	6	end1>hand:1:-;end1>play:1:-;end1>sell:0.6:-;end1>gold:0.8:-	
+BG34_Giant_595	C	5	Bête	5	5	summon>stat:12:one:c	
+BG34_Giant_596	C	5	Démon	5	5		guard=1
+BG34_Giant_597	C	5	Méca	8	8	start>stat:12:one:c	
+BG34_Giant_598	C	3	Méca	5	7	avenge>hand:1:-;avenge>play:1:-;avenge>sell:0.6:-;avenge>gold:0.8:-	
+BG34_Giant_599	C	5	Méca	7	5	start>redeath:2:-	
+BG34_Giant_601	C	5		4	8		rally=2
+BG34_Giant_602	C	3		5	7		
+BG34_Giant_603	C	3		7	5	end1>hand:2:-;end1>cast:2:-;end1>caston:1:-;end1>stat:8:one	
+BG34_Giant_604	C	3		6	8	turn>gold:2:-	
+BG34_Giant_605	C	3		3	8		
+BG34_Giant_608	C	5	Huran	5	5	death1>gem:12:-;start>reborn:1:-;start>redeath:1:-	
+BG34_Giant_609	C	5	Mort-vivant/Bête	6	14	rattle>stat:7:all;death1>death:0.01:-	
+BG34_Giant_610	C	5	Méca	9	9	cast>magnet:0.5:-;cast>stat:4:fam=Méca	
+BG34_Giant_618	C	5	Mort-vivant	5	5	death1>summon:5:fam=Mort-vivant	
+BG34_Giant_619	C	5	Bête	8	2	death1>summon:1:-	
+BG34_Giant_644	C	5	Huran	5	10	shield>gems:1:-;start>shield:1:-	
+BG34_Giant_654	C	5	Mort-vivant/Bête	6	12	summon>stat:4:all	
+BG34_Giant_656	C	5	Méca	6	12	shield>stat:6:all;start>shield:1:-	
+BG34_Giant_670	C	3		5	6	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>cast:1:-;death1>death:0.01:-	
+BG34_Giant_671	C	3		6	6		
+BG34_Giant_674	C	5	Démon	12	12	death1>summon:2:fam=Démon	
+BG34_Giant_675	C	5	Élémentaire/Dragon	6	6	start>stat:12:one:c	
+BG34_Giant_676	C	5	Élémentaire	7	8	sell>hand:0.2:-;sell>play=Élémentaire:0.2:-;sell>sell:0.12:-;sell>gold:0.16:-	
+BG34_Giant_677	C	5	Méca	5	5	magnet>stat:12:one;turn>magnet:0.5:-	
+BG34_Giant_678	C	5	Naga	8	9		
+BG34_Giant_679	C	3	Tous types	1	8	attacked>stat:3:type	
+BG34_Giant_680	C	5	Pirate	12	12	rally1>bonus:1:-;rally1>shield:1:-	
+BG34_Giant_681	C	5	Huran	7	11	end1>stat:12:one	
+BG34_Giant_683	C	5		2	2		
+BG34_Giant_684	C	5	Tous types	8	9	start>stat:12:one:c	
+BG34_Giant_686	C	5	Élémentaire	9	9	play=Élémentaire>stat:3:fam=Élémentaire	
+BG34_Giant_687	C	5	Bête	7	7	cry1>stat:4:one;death1>stat:4:one;rally1>stat:4:one	
+BG34_Giant_777	C	5	Élémentaire	9	11	buy>stat:12:one	
+BG34_Giant_801	C	5	Murloc	5	5	bonus>stat:5:hand	
+BG34_PreMadeChamp_002	C	5	Bête	12	8	cast>stat:4:fam=Bête	
+BG34_PreMadeChamp_004	C	5	Bête	8	11	summon=Bête>stat:8:one	
+BG34_PreMadeChamp_011	C	5	Démon	5	13	buy>stat:10:fam=Démon	
+BG34_PreMadeChamp_013	C	5	Démon	13	8	spend>stat:1.143:tavern;spend>tavern:0.143:-	
+BG34_PreMadeChamp_020	C	5	Dragon	6	14	avenge>stat:10:fam=Dragon:c	
+BG34_PreMadeChamp_022	C	5	Dragon	8	12	end1>cast:1:-;end1>stat:8:all	
+BG34_PreMadeChamp_031	C	5	Élémentaire	11	9	death1>play=Élémentaire:1:-;death1>hand:1:-;avenge>play=Élémentaire:1:-;avenge>hand:1:-	
+BG34_PreMadeChamp_032	C	5	Élémentaire	8	8	end1>hand:1:-;end1>cast:1:-;end1>bonus:1:-;end1>shield:1:-;start>shield:1:-	
+BG34_PreMadeChamp_038	C	5	Méca	13	7	end1>magnet:2:-;end1>hand:2:-;end1>stat:8:one	
+BG34_PreMadeChamp_047	C	5	Murloc	2	18	end1>hand:1:-;end1>cast:1:-	
+BG34_PreMadeChamp_049	C	5	Murloc	5	14	play=Murloc>stat:5:hand	
+BG34_PreMadeChamp_056	C	5	Naga	14	6	summon>cast:1:-;summon>hand:1:-	
+BG34_PreMadeChamp_058	C	5	Naga	6	14	play=Naga>stat:16:fam=Naga	
+BG34_PreMadeChamp_065	C	5	Pirate	13	6	play>stat:9:fam=Pirate	
+BG34_PreMadeChamp_067	C	5	Pirate	15	5	death1>gold:2:-	
+BG34_PreMadeChamp_076	C	5	Huran	12	8	turn>gem:5:-;turn>hand:5:-;turn>caston:5:-	
+BG34_PreMadeChamp_078	C	5	Huran	8	14	turn>discard:3:-;turn>gem:4:-	
+BG34_PreMadeChamp_083	C	5	Mort-vivant	10	8	play=Mort-vivant>stat:5:fam=Mort-vivant	
+BG34_PreMadeChamp_090	C	5	Bête	1	10	end1>stat:4:fam=Bête	
+BG34_PreMadeChamp_091	C	5	Démon	12	14	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:0.5:-;cry1>stat:4:one;death1>hand:1:-;death1>cast:1:-;death1>caston:0.5:-;death1>stat:4:one;rally1>hand:1:-;rally1>cast:1:-;rally1>caston:0.5:-;rally1>stat:4:one	
+BG34_PreMadeChamp_200	C	5	Dragon	8	8		caston=2
+BG34_Treasure_990	C	5		8	8		
+BG34_Treasure_994	C	5		8	8	start>stat:12:one:c	
+BG35_143	P	4	Murloc	3	2	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:1:-;cry1>stat:4:fam=Murloc;death1>hand:1:-;death1>cast:1:-;death1>caston:1:-;death1>stat:4:fam=Murloc	
+BG35_150	P	2	Démon	3	4	cry1>tavern:1:-;cry1>stat:18:tavern	
+BG35_152	P	5	Démon	5	5	cry1>stat:10:tavern;cry1>tavern:1:-	
+BG35_155	P	6	Démon	8	8	sell>tavern:1:-;sell>stat:6:tavern	
+BG35_341	P	4	Méca	3	5	static>spells:2:-;turn>magnet:0.5:-	
+BG35_431	P	6	Huran	4	8	end1>gem:4:-	
+BG35_432	P	2	Huran	4	3	death1>gem:1:-;death1>hand:1:-;death1>caston:1:-;death1>bonus:1:-	
+BG35_433	P	4	Huran	3	7	end1>gem:1:-;end1>hand:1:-;end1>caston:1:-;end1>bonus:1:-;end1>death:1:-;end1>reborn:1:-	
+BG35_602	P	5	Bête	3	9	summon=Bête>stat:6:one	
+BG35_604	P	5	Bête	4	6	death1>summon:2:fam=Bête	
+BG35_814	P	1	Dragon	3	3	mission>bonus:1:-;mission>shield:1:-	
+BG35_881	P	4	Élémentaire	4	6	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:1:-;death1>hand:1:-;death1>cast:1:-;death1>caston:1:-	
+BG35_883	P	6		6	6		caston=2
+BG36_097	P	5	Aberration	3	9	discard>stat:8:all	
+BG36_098	P	1	Aberration	3	2	sold>hand:1:-;sold>play:1:-;sold>sell:0.6:-;sold>gold:0.8:-	
+BG36_099	P	2	Aberration	3	4	turn>stat:4:deity;turn>discard:1:-	
+BG36_100	P	2	Aberration	1	3	sold>hand:2:-;sold>cast:2:-;sold>caston:1:-;sold>stat:8:one	
+BG36_106	P	4	Aberration	4	4	discard>stat:8:deity	
+BG36_109	P	6	Aberration	10	10	hand>stat:10:deity	
+BG36_110	P	1	Aberration	2	3	cry1>stat:3:deity	
+BG36_111	P	7	Aberration	10	13	cast>stat:6:all;cast>stat:6:deity	
+BG36_113	P	3	Aberration	2	1	death1>stat:3:deity;start>reborn:1:-;start>redeath:1:-	
+BG36_116	P	2	Aberration	2	1	death1>summon:1:fam=Aberration	
+BG36_181	P	4	Élémentaire	6	6	sold>stat:4:all	
+BG36_204	P	4	Bête	3	5	rally1>hand:1:-;rally1>play=Bête:1:-;rally1>sell:0.6:-;rally1>gold:0.8:-	
+BG36_245	P	4	Dragon	2	4	start>cast:1:-;start>stat:2:all	
+BG36_308	P	4	Aberration	4	2	sold>hand:2:-;sold>play=Aberration:2:-;sold>sell:1.2:-;sold>gold:1.6:-	
+BG36_311	P	3	Aberration	2	2	turn>discard:1:-;turn>hand:1:-;turn>cast:1:-;turn>caston:0.5:-;turn>stat:4:one	
+BG36_312	P	4	Aberration	6	2	turn>discard:1:-;turn>hand:1:-;turn>play=Aberration:1:-;turn>sell:0.6:-;turn>gold:0.8:-	
+BG36_333	P	7	Huran	13	17	rally1>summon:1:-	
+BG36_344	P	6	Pirate	8	8	discover>stat:4:fam=Pirate	
+BG36_352	P	6	Élémentaire	3	9	play=Élémentaire>stat:4:one	
+BG36_354	P	2		3	4	turn>hand:0.7:-;turn>play:0.7:-;turn>gold:1.2:-	
+BG36_520	P	2	Pirate	3	2	cry1>gold:1:-;cry1>hand:1:-	
+BG36_521	P	3	Pirate	6	3	death1>gold:1:-;death1>hand:1:-	
+BG36_620	P	4		5	10		
+BG36_640	P	6	Tous types	6	6	caston>cast:1:-;caston>stat:6:type	
+BG36_704	P	5	Murloc	6	9	caston>stat:7:hand	
+BG36_730	P	3	Démon	2	2	death1>tavern:1:-;death1>stat:18:tavern	
+BG36_731	P	4	Démon	4	2	death1>hand:1:-;death1>cast:1:-;death1>caston:1:-;death1>consume:1:-;death1>stat:14:one	
+BG36_762	P	5	Démon	4	8	caston>stat:3:tavern;caston>tavern:1:-	
+BG36_763	P	3	Bête/Pirate	5	5	mission>hand:1:-;mission>cast:1:-	
+BG36_854	P	4	Méca	4	1	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:1:-;cry1>stat:12:one;death1>hand:1:-;death1>cast:1:-;death1>caston:1:-;death1>stat:12:one	
+BG37_001	P	2		3	3	buy>discover:0.2:-;buy>hand:0.2:-;buy>gold:0.16:-;buy>play:0.2:-	
+BG37_005	P	2	Démon	2	4		
+BG37_006	P	5	Démon	6	5	attacked>hand:1:-;attacked>cast:1:-;attacked>caston:0.5:-;attacked>stat:4:one	
+BG37_007	P	4	Démon	6	3	hurt>stat:3:one	
+BG37_008	P	3	Démon	3	5	attacked>hand:0.2:-;attacked>play=Démon:0.2:-;attacked>sell:0.12:-;attacked>gold:0.16:-	
+BG37_009	P	2	Dragon	2	2		
+BG37_011	P	6	Dragon	5	7	turn>cast:1:-;turn>stat:4:fam=Dragon	
+BG37_012	P	4	Dragon	3	5	end1>hand:1:-;end1>play=Dragon:1:-;end1>sell:0.6:-;end1>gold:0.8:-	
+BG37_013	P	5	Élémentaire	5	5	sold>hand:1:-;sold>cast:1:-	
+BG37_014	P	6	Élémentaire	9	3	death1>stat:5:fam=Élémentaire:c	
+BG37_015	P	3	Élémentaire	3	3	end1>hand:1:-;end1>cast:1:-;end1>caston:0.5:-;end1>stat:4:one	
+BG37_016	P	4	Élémentaire	4	4	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:0.5:-;cry1>stat:4:one;death1>hand:1:-;death1>cast:1:-;death1>caston:0.5:-;death1>stat:4:one	
+BG37_018	P	4	Méca	2	6	start>summon:1:fam=Méca	
+BG37_019	P	4	Méca	4	4	shield>stat:2:all	
+BG37_022	P	5	Murloc	4	6	play>hand:0.333:-;play>cast:0.333:-;play>caston:0.167:-;play>stat:1.333:one	
+BG37_023	P	5	Murloc	6	8	end1>cast:1:-	
+BG37_031	P	2	Pirate	3	4	turn>gold:2:-;turn>cheap:1:-	
+BG37_033	P	5	Pirate	6	6	cheap>stat:10:fam=Pirate	
+BG37_034	P	5	Huran	6	7	bonus>gem:8:-	
+BG37_035	P	4	Huran	5	5	turn>gem:2:-	
+BG37_037	P	3	Huran	5	6	caston>gems:0.5:-	
+BG37_038	P	4	Huran	4	7	spend>bonus:0.2:-	
+BG37_039	P	4	Mort-vivant	4	6	over>stat:24:one	
+BG37_041	P	2	Mort-vivant	3	3	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:1:-;cry1>summon:2:fam=Mort-vivant;cry1>death:1:-	
+BG37_042	P	3	Mort-vivant	5	6	death>stat:0.667:fam=Mort-vivant	
+BG37_049	P	5	Aberration	4	9	summon=Aberration>stat:3:one	
+BG37_050	P	3	Aberration	1	6	summon=Aberration>stat:3:deity	
+BG37_051	P	4	Aberration	6	4	death1>summon:2:fam=Aberration	
+BG37_052	P	5	Aberration	4	8	turn>discard:3:-;turn>gold:3:-	
+BG37_054	P	4	Aberration	2	7	avenge>stat:14:deity	
+BG37_110	P	4	Mort-vivant	4	4	caston>summon:1:fam=Mort-vivant	
+BG37_170	C	3	Méca	6	6		
+BG37_173	P	6	Méca	4	8	caston>cast:1:-;caston>stat:6:all;start>shield:1:-	
+BG37_176	C	5	Méca	7	7	start>shield:1:-	
+BG37_178	P	6	Méca	6	6	shield>spells:2:-	
+BG37_180	P	3	Méca	3	1	shield>hand:0.4:-;shield>play=Méca:0.4:-;shield>sell:0.24:-;shield>gold:0.32:-;shield>magnet:0.4:-;start>shield:1:-	
+BG37_181	C	5	Méca/Murloc	12	5	shield>bonus:1:-;shield>shield:1:-;start>shield:1:-	
+BG37_182	P	5	Méca	3	10	attacked>bonus:1:-;attacked>shield:1:-	
+BG37_231	P	4	Pirate	5	6	turn>gold:3:-;turn>cheap:1:-	
+BG37_232	P	3	Pirate	4	3	sold>cast:2:-;sold>stat:8:one	
+BG37_238	P	1	Pirate	2	2	start>cheap:0:-	
+BG37_304	P	4	Dragon	4	6	death1>hand:1:-;death1>cast:1:-;death1>caston:1:-;death1>stat:2:one;rally1>hand:1:-;rally1>cast:1:-;rally1>caston:1:-;rally1>stat:2:one	
+BG37_312	P	5		6	8	turn>bonus:2:-	
+BG37_314	P	2	Pirate	1	7		
+BG37_318	P	5		8	6	end1>stat:7:type	
+BG37_321	P	4	Bête	9	3	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>play:1:-	
+BG37_322	P	3	Bête	4	5	cry1>hand:1:-;cry1>cast:1:-;cry1>stat:4:fam=Bête	
+BG37_323	P	5	Bête	3	9	avenge>spells:3:-	
+BG37_324	P	5	Bête	10	10	mission>hand:1:-;mission>play:1:-;mission>sell:0.6:-;mission>gold:0.8:-	
+BG37_325	P	2	Bête	1	1	cry1>hand:2:-;cry1>cast:2:-;cry1>caston:2:-;cry1>stat:8:one	
+BG37_326	P	3	Bête	4	4	death1>hand:2:-;death1>cast:2:-;death1>caston:2:-;death1>stat:8:one	
+BG37_327	P	4	Bête	6	6	rally1>hand:1:-;rally1>cast:1:-;rally1>stat:4:fam=Bête	
+BG37_328	P	6	Bête	12	8	caston>stat:6:fam=Bête	
+BG37_330	P	4	Bête	4	4	death1>summon:1:fam=Bête	
+BG37_400	P	1		2	3	mission>stat:3:all	
+BG37_510	P	6	Aberration	5	11		
+BG37_512	P	3	Aberration	5	1	turn>discard:1:-;turn>bonus:1:-;turn>death:1:-;turn>reborn:1:-;start>reborn:1:-;start>redeath:1:-	
+BG37_514	P	5	Aberration	5	3	cry1>hand:1:-;death1>hand:1:-	
+BG37_515	C	5	Aberration	12	4	death1>discard:3:-;death1>summon:1:-	
+BG37_516	C	3	Pirate	6	5	hand>stat:0.667:one	
+BG37_521	P	4	Aberration	4	6	rally1>hand:1:-	
+BG37_862	P	3	Murloc	4	3	cast>stat:6:one	
+BG37_863	P	4	Murloc	5	6	mission>cast:1:-;mission>hand:1:-	
+BG37_864	P	4	Murloc	6	6	cry1>stat:12:hand	
+BG37_870	P	3	Mort-vivant	5	5	turn>gold:2:-;turn>redeath:1:-;turn>death:1:-	
+BG37_871	P	4	Mort-vivant	5	4	turn>cast:1:-;turn>summon:2:fam=Mort-vivant	
+BG37_876	P	5	Mort-vivant	4	8	rattle>stat:3:fam=Mort-vivant	
+BG37_883	P	5	Élémentaire	4	9	end1>stat:7:fam=Élémentaire	
+BG37_886	P	4	Élémentaire	7	7	bonus>hand:0.125:-;bonus>bonus:0.25:-	
+BG37_887	P	3	Élémentaire	6	5	bonus>stat:7:one	
+BG37_888	P	6	Élémentaire	6	6	bonus>stat:12:all	
+BG37_Giant_170	C	3	Méca	6	8	sold>hand:2:-;sold>play=Méca:2:-;sold>sell:1.2:-;sold>gold:1.6:-;sold>magnet:2:-	
+BG37_Giant_171	C	5	Méca	7	4	end1>cast:1:-;end1>stat:6:all	
+BG37_Giant_172	C	5	Méca	3	8	start>bonus:1:-;start>shield:1:-	
+BG37_Giant_230	C	3	Pirate	5	4	cry1>gold:1:-;cry1>hand:1:-;death1>gold:1:-;death1>hand:1:-;rally1>gold:1:-;rally1>hand:1:-	
+BG37_Giant_231	C	5	Pirate	5	7	turn>gold:2:-	
+BG37_Giant_232	C	5	Pirate	4	9	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>play:1:-	
+BG37_Giant_233	C	5	Pirate	6	10		
+BG37_Giant_300	C	3	Bête	6	4	death1>recry:2:-	
+BG37_Giant_301	C	3	Bête	6	6	turn>hand:3:-;turn>cast:3:-;turn>caston:3:-;turn>stat:12:one	
+BG37_Giant_302	C	3	Bête	8	5	death1>hand:1:-;death1>cast:1:-;death1>stat:4:fam=Bête	
+BG37_Giant_303	C	5	Bête	3	12	avenge>cast:1:-;avenge>stat:4:fam=Bête	
+BG37_Giant_304	C	3	Démon	5	6	cry1>tavern:1:-;cry1>stat:18:tavern;rally1>tavern:1:-;rally1>stat:18:tavern	
+BG37_Giant_305	C	3	Démon	3	3	turn>consume:1:-;turn>stat:14:one	
+BG37_Giant_306	C	3	Dragon	4	4	turn>cast:1:-;turn>stat:6:one	
+BG37_Giant_307	C	3	Dragon	6	8	end1>hand:1:-;end1>play=Dragon:1:-;end1>sell:0.6:-;end1>gold:0.8:-;end1>recry:1:-	
+BG37_Giant_400	C	5	Dragon	5	7	cry1>hand:1:-;cry1>cast:1:-;cry1>stat:2:one;death1>hand:1:-;death1>cast:1:-;death1>stat:2:one;rally1>hand:1:-;rally1>cast:1:-;rally1>stat:2:one	
+BG37_Giant_401	C	5	Dragon	8	10	turn>reend:1:-	
+BG37_Giant_402	C	5	Dragon	6	6		
+BG37_Giant_500	C	5	Mort-vivant/Bête	8	9	play>redeath:1:-;play>death:1:-	
+BG37_Giant_502	C	5	Démon	10	12	turn>stat:30:fam=Démon	
+BG37_Giant_503	C	5	Démon	7	8	cast>tavern:1:-;cast>stat:6:tavern	
+BG37_Giant_520	C	3	Aberration	4	2	turn>discard:1:-;turn>bonus:1:-;turn>death:1:-;turn>reborn:1:-;start>reborn:1:-;start>redeath:1:-	
+BG37_Giant_521	C	3	Aberration	5	7		
+BG37_Giant_522	C	3	Aberration	3	5	turn>hand:3:-;turn>cast:3:-;turn>caston:1.5:-;turn>stat:12:one	
+BG37_Giant_523	C	3	Aberration	3	3	discard>stat:6:one	
+BG37_Giant_524	C	3	Aberration	3	4	caston>hand:1:-	
+BG37_Giant_525	C	3	Aberration	2	8	discard>stat:12:one;discard>bonus:2:-	
+BG37_Giant_526	C	5	Aberration	7	8	turn>discard:3:-	
+BG37_Giant_528	C	5	Aberration	8	6	death1>stat:6:deity	
+BG37_Giant_529	C	5	Aberration	4	8	discard>hand:1:-	
+BG37_Giant_531	C	5	Aberration	8	8	death1>death:0.01:-	
+BG37_Giant_532	C	5	Méca	1	20	turn>magnet:0.5:-	
+BG37_Giant_533	C	5	Méca	6	8	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>play:1:-	
+BG37_Giant_534	C	5	Aberration	1	1	start>stat:12:one:c	
+BG37_Giant_535	C	5	Aberration	8	3	cry1>hand:1:-;cry1>cast:1:-;death1>hand:1:-;death1>cast:1:-	
+BG37_Giant_801	C	5	Murloc	5	5		
+BG37_Giant_805	C	3	Murloc	5	7	turn>hand:1:-;turn>play:1:-;turn>sell:0.6:-;turn>gold:0.8:-;turn>discover:1:-;turn>cast:1:-	
+BG37_Giant_806	C	3	Murloc	4	8	rally1>spells:2:-	
+BG37_Giant_810	C	5	Huran	9	6	spend>gem:0.8:-	
+BG37_Giant_811	C	5	Huran	6	13		
+BG37_Giant_812	C	5	Huran	6	6	cry1>gem:8:-;turn>gem:8:-	
+BG37_Giant_815	C	3	Huran	4	8	play=Huran>gem:1:-;play=Huran>hand:1:-;play=Huran>caston:1:-	
+BG37_Giant_816	C	3	Huran	7	3	cry1>gem:1:-;cry1>hand:1:-;cry1>caston:1:-;cry1>bonus:1:-;cry1>shield:1:-;cry1>death:1:-;cry1>reborn:1:-;death1>gem:1:-;death1>hand:1:-;death1>caston:1:-;death1>bonus:1:-;death1>shield:1:-;death1>death:1:-;death1>reborn:1:-	
+BG37_Giant_820	C	5	Mort-vivant	8	5	death1>stat:3:all:c	
+BG37_Giant_822	C	5	Mort-vivant	8	5	death1>summon:1:fam=Mort-vivant	
+BG37_Giant_823	C	5	Bête	10	7	rattle>spells:2:-	
+BG37_Giant_825	C	3		4	6	turn>summon:1:-;turn>redeath:1:-;turn>death:1:-;death1>death:0.01:-	
+BG37_Giant_826	C	5		9	9		
+BG37_Giant_830	C	5	Élémentaire	5	5	cry1>hand:1:-;cry1>cast:1:-;death1>hand:1:-;death1>cast:1:-	
+BG37_Giant_831	C	5	Élémentaire/Démon	8	8	turn>stat:20:tavern	
+BG37_Giant_835	C	3	Élémentaire	6	6	play=Élémentaire>cast:1:-;play=Élémentaire>caston:1:-;play=Élémentaire>stat:4:one	
+BG37_Giant_836	C	3	Élémentaire	4	6	turn>stat:12:one;turn>bonus:2:-	
+BG37_Giant_891	C	3		4	4		
+BG37_Giant_892	C	5		10	10	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>play:1:-	
+BG37_Giant_893	C	5	Dragon	8	8	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>play:1:-	
+BG37_Giant_894	C	5	Tous types	5	5	death1>stat:4:type	
+BG37_Giant_895	C	3		7	7	sold>discover:1:-;sold>hand:1:-;sold>gold:0.8:-;sold>play:1:-	
+BG37_Giant_896	C	3		7	7		
+BG37_Giant_897	C	5	Démon/Aberration	6	8	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>play:1:-	
+BG37_Giant_899	C	3		3	6	turn>discover:1:-;turn>hand:1:-;turn>gold:0.8:-;turn>play:1:-	
+BG37_Giant_900	C	5	Tous types	8	8	death1>summon:2:-;start>shield:1:-	
+BG37_Giant_901	C	5	Tous types	10	10		
+BG37_Giant_902	C	5	Tous types	6	7	play>stat:4:one	
+BG37_Giant_910	C	3	Murloc	4	4		
+BG37_Giant_911	C	3	Tous types	5	6		
+BGFYM_005	P	5	Aberration	3	6	discard>stat:2:deity	
+BGS_004	P	1	Démon	1	3	play=Démon>stat:4:one;play=Démon>hurt:1:-	
+BGS_008	P	5	Bête	7	7	death1>summon:2:-	
+BGS_012	P	5		3	6	death1>summon:1:fam=Méca	
+BGS_018	P	6	Bête	6	6	death1>stat:12:fam=Bête	
+BGS_020	P	5	Murloc	3	2	cry1>discover:1:-;cry1>hand:1:-;cry1>gold:0.8:-;cry1>play:1:-	
+BGS_041	P	5	Dragon	4	12	cry>stat:6:fam=Dragon	
+BGS_071	P	3	Méca	3	2	summon=Méca>stat:2:one;summon=Méca>bonus:1:-;summon=Méca>shield:1:-;start>shield:1:-	
+BGS_078	P	4	Bête	4	3	rally1>redeath:1:-;rally1>death:1:-	
+BGS_115	P	2	Élémentaire	3	3	sold>hand:1:-;sold>play:1:-;sold>sell:0.6:-;sold>gold:0.8:-	
+BGS_119	P	1	Élémentaire	2	1	start>shield:1:-	
+BGS_121	P	5	Élémentaire	5	6	death1>hand:1:-;death1>play=Élémentaire:1:-;death1>sell:0.6:-;death1>gold:0.8:-	
+BGS_123	P	4	Élémentaire	2	2	cry1>hand:1:-;cry1>play=Élémentaire:1:-;cry1>sell:0.6:-;cry1>gold:0.8:-	
+BGS_126	P	3	Élémentaire	6	3		
+BGS_131	P	3		1	1		
+BG_BOT_911	P	2	Méca	2	4	turn>magnet:0.5:-	
+BG_CFM_315	P	1	Bête	1	1	cry1>summon:1:fam=Bête	
+BG_DEEP_015	P	3	Mort-vivant/Méca	3	1	start>reborn:1:-;start>redeath:1:-	
+BG_LOE_077	P	5		2	4		cry=2
+BG_TTN_401	P	2	Méca	3	4	summon=Méca>stat:6:one	

@@ -1,2 +1,2 @@
-- Mise à jour depuis l'appli : un bouton télécharge la nouvelle version et ouvre l'installation
-- Le fichier téléchargé est contrôlé avant d'être ouvert
+- Un engrenage dans le panneau regroupe les réglages : étiquettes, colonne des adversaires, position des pastilles
+- Version de l'appli, vérification et mise à jour directement depuis le panneau

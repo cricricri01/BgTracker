@@ -41,7 +41,7 @@ public class OverlayService extends Service implements Hs.Sink {
         prefs = getSharedPreferences("ui", 0);
         for (String s : prefs.getString("pins", "").split(",")) pins.add(s);
         while (pins.size() < 3) pins.add(""); roles = prefs.getBoolean("roles", true);
-        try { startForeground(1, notification()); window(); } catch (Throwable t) { Hs.lastError = "démarrage : " + t; stopSelf(); return; }
+        try { startForeground(1, notification()); window(); Update.check(new Runnable() { public void run() { if (instance != null) request(); } }); } catch (Throwable t) { Hs.lastError = "démarrage : " + t; stopSelf(); return; }
         instance = this;
         recorder = new Recorder(new Recorder.Store() {
             public org.json.JSONObject load(String seed) { return History.game(OverlayService.this, seed); }
@@ -100,13 +100,14 @@ public class OverlayService extends Service implements Hs.Sink {
     private void request() { if (!queued) { queued = true; Ui.MAIN.postDelayed(render, 150); } }
 
     // ---- fenetre
+    private View fresh;
     private void window() {
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         root = Ui.box(this, LinearLayout.VERTICAL); root.setBackground(Ui.round(this, Ui.BG, 18));
         head = Ui.box(this, LinearLayout.HORIZONTAL); head.setGravity(Gravity.CENTER_VERTICAL); head.setPadding(Ui.dp(this, 18), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 2));
         title = Ui.text(this, "BG Tracker", 15, Ui.TXT, true); title.setMaxLines(2); title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         head.addView(title, Ui.lp(0, -2, 1));
-        ImageView less = Ui.icon(this, R.drawable.ic_minus, 44, Ui.HI, 22); less.setContentDescription("Réduire"); less.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { small = !small; size(); } }); head.addView(less);
+        ImageView less = Ui.icon(this, R.drawable.ic_minus, 44, Ui.HI, 22); less.setContentDescription("Réduire"); less.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { small = !small; size(); } }); { FrameLayout g = new FrameLayout(this); ImageView gear = Ui.icon(this, R.drawable.ic_gear, 44, Ui.HI, 22); gear.setContentDescription("Réglages"); gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { tab = tab == 5 ? 3 : 5; if (tab != 5) calibrate = ""; scroll.scrollTo(0, 0); request(); } }); g.addView(gear, new FrameLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44))); fresh = new View(this); fresh.setBackground(Ui.round(this, Ui.GOLD, 6)); fresh.setVisibility(View.GONE); FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(Ui.dp(this, 12), Ui.dp(this, 12), Gravity.TOP | Gravity.RIGHT); g.addView(fresh, q); LinearLayout.LayoutParams gp = Ui.lp(-2, -2, 0); gp.rightMargin = Ui.dp(this, 6); head.addView(g, gp); } head.addView(less);
         head.setMinimumHeight(Ui.dp(this, 44)); root.addView(head, Ui.lp(-1, -2, 0)); pics = Ui.box(this, LinearLayout.VERTICAL); { int g = Ui.dp(this, 10); pics.setPadding(g, g, g, g); } pics.setVisibility(View.GONE); root.addView(pics, Ui.lp(-1, -2, 0));
         scroll = new MaxScroll(this); body = Ui.box(this, LinearLayout.VERTICAL); int p = Ui.dp(this, 14); body.setPadding(p, 0, p, p); scroll.addView(body); root.addView(scroll, Ui.lp(-1, -2, 0));
         tabs = Ui.box(this, LinearLayout.HORIZONTAL); { int g = Ui.dp(this, 10); tabs.setPadding(g, Ui.dp(this, 6), g, g); } root.addView(tabs, Ui.lp(-1, -2, 0));
@@ -162,15 +163,15 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
         boolean menu = scene.length() == 0 ? !s.inGame || s.over : scene.equals("HUB") || scene.equals("BACON");
         badge.show(menu && live && focused ? scene.length() == 0 ? "HUB" : scene : "");
         if (!s.seed.equals(openSeed)) { openSeed = s.seed; open = -1; }
-        StringBuilder k = new StringBuilder().append(tab).append(small).append(live).append(open).append(openComp).append(openCard).append(pins).append(calibrate).append(sim.version).append(reviewKey).append(picked).append(spotted).append(filterFam).append(filterLevel).append(sort).append(filters).append(planKey).append(folds).append(cardTier).append(cardFam).append(cardTag).append(rail).append(moveKey).append(openTag).append(roles).append(s.gold).append(s.hp).append(sim.data.spot == null ? 0 : Math.round(sim.data.spot.betterWon + sim.data.spot.won)).append(openTip).append(s.tier).append(s.tierTurn).append(s.mine).append(s.golden).append(s.inCombat).append(Stats.version).append(s.inGame).append(s.over).append(s.turn).append(s.choosing).append(s.combats.size()).append(Hs.lastError).append(tracker.truncated);
+        StringBuilder k = new StringBuilder().append(tab).append(small).append(live).append(open).append(openComp).append(openCard).append(pins).append(calibrate).append(sim.version).append(reviewKey).append(picked).append(spotted).append(filterFam).append(filterLevel).append(sort).append(filters).append(planKey).append(folds).append(cardTier).append(cardFam).append(cardTag).append(rail).append(moveKey).append(openTag).append(roles).append(s.gold).append(s.hp).append(sim.data.spot == null ? 0 : Math.round(sim.data.spot.betterWon + sim.data.spot.won)).append(openTip).append(s.tier).append(s.tierTurn).append(s.mine).append(s.golden).append(s.inCombat).append(Stats.version).append(s.inGame).append(s.over).append(s.turn).append(s.choosing).append(s.combats.size()).append(Hs.lastError).append(tracker.truncated).append(Update.stamp());
         for (GameTracker.HeroChoice h : s.choices) k.append(h.cardId);
         for (GameTracker.Player p : s.players) k.append('|').append(p.playerId).append(p.name).append(p.place).append(',').append(p.tier).append(',').append(p.hp).append(p.next).append(p.board == null ? -1 : p.board.turn).append(p.board == null ? "" : names(p.board));
         if (k.toString().equals(signature)) return;
         signature = k.toString();
         GameTracker.Player next = null; for (GameTracker.Player p : s.players) if (p.next) next = p;
-        int ph = !s.inGame ? 0 : s.over ? 4 : s.choosing ? 1 : s.inCombat && s.options.isEmpty() ? 3 : 2; if (ph != phase) { phase = ph; tab = 3; folds.clear(); if (scroll != null) scroll.scrollTo(0, 0); }
+        int ph = !s.inGame ? 0 : s.over ? 4 : s.choosing ? 1 : s.inCombat && s.options.isEmpty() ? 3 : 2; if (ph != phase) { phase = ph; if (tab != 5) tab = 3; folds.clear(); if (scroll != null) scroll.scrollTo(0, 0); }
         title.setText(status(s, next)); pictures(s);
-        if (small) return;
+        fresh.setVisibility(Update.url.length() > 0 ? View.VISIBLE : View.GONE); if (small) return;
         tabs.removeAllViews(); String[] n = {"Jouer", "Adversaires", "Compos"}; int[] ids = {3, 0, 1};
         for (int i = 0; i < 3; i++) {
             final int j = ids[i]; boolean on = tab == j || j == 1 && tab == 4; TextView t = Ui.text(this, n[i], 15, on ? 0xFF12151A : Ui.DIM, true); t.setGravity(Gravity.CENTER);
@@ -181,7 +182,7 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
         body.removeAllViews();
         if (Hs.lastError.length() > 0) note(Hs.lastError, Ui.RED);
         if (tracker.truncated) note("Journal plein : le jeu a cessé d'écrire. Ferme et relance Hearthstone, la partie reprendra et les plateaux vus seront gardés.", Ui.RED);
-        if (tab == 3) advice(s); else if (tab == 4) cardsTab(s); else if (tab == 1) comps(); else game(s);
+        if (tab == 3) advice(s); else if (tab == 5) settings(s); else if (tab == 4) cardsTab(s); else if (tab == 1) comps(); else game(s);
     }
     /** "Vendre X, monter en ★3, acheter Y et Z" */
     private static String shortPlan(Engine.Line l) {
@@ -213,6 +214,7 @@ private void pictures(GameTracker.State s) {
     private static String first(String t) { int i = t.indexOf(". "); return i > 0 ? t.substring(0, i + 1) : t; }
     /** En-tete du panneau ouvert. */
     private String status(GameTracker.State s, GameTracker.Player next) {
+        if (tab == 5 && !small) return "Réglages";
         if (!live || !s.inGame || s.over || !s.battlegrounds || s.choosing || s.turn == 0) return s.choosing ? "Choix du héros" : headline(s, next); if (tab == 1) return "Compos jouables ici"; if (tab == 4) return "Toutes les cartes";
         int n = 0; for (GameTracker.Player p : s.players) if (!p.dead) n++; return "Tour " + s.turn + (tab == 0 ? ", " + n + " joueurs en vie" : ", " + s.gold + " or, " + s.hp + " PV");
     }
@@ -327,12 +329,10 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
         }
         if (!s.over && s.tier < 6) { LinearLayout c = fold("Monter la taverne", "rythme et conseil"); if (c != null) upCard(s); }
         if (!s.over && !s.combats.isEmpty()) { LinearLayout c = fold("Combats passés", s.combats.size() + ""); if (c != null) combats(s); }
-        if (!s.over && !s.duos) railSwitch();
     }
     private static String about(GameTracker.Player p, SimView.Data d) { String f = d.foe.get(p.playerId); return (f != null && f.length() > 0 ? f + ", " : "") + "★" + p.tier + ", " + Math.max(0, p.hp) + " PV"; }
     /** Interrupteur : ligne entiere touchable. */
     private void toggle(LinearLayout to, String t, boolean on, View.OnClickListener l) { LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL); r.setGravity(Gravity.CENTER_VERTICAL); r.setMinimumHeight(Ui.dp(this, 48)); r.addView(Ui.text(this, t, 14, Ui.TXT, true), Ui.lp(0, -2, 1)); TextView v = Ui.text(this, on ? "Oui" : "Non", 13, on ? 0xFF12151A : Ui.DIM, true); v.setGravity(Gravity.CENTER); v.setMinWidth(Ui.dp(this, 52)); v.setMinHeight(Ui.dp(this, 30)); v.setBackground(Ui.round(this, on ? Ui.GREEN : Ui.HI, 15)); r.addView(v); r.setOnClickListener(l); to.addView(r, Ui.lp(-1, -2, 0)); }
-    private void railSwitch() { LinearLayout c = card(Ui.CARD); c.setPadding(Ui.dp(this, 14), Ui.dp(this, 2), Ui.dp(this, 14), Ui.dp(this, 2)); toggle(c, "Colonne des adversaires sur le jeu", rail, new View.OnClickListener() { public void onClick(View v) { rail = !rail; prefs.edit().putBoolean("rail", rail).apply(); request(); } }); }
     private void board(LinearLayout to, GameTracker.Board b) {
         if (b.minions.isEmpty()) { to.addView(Ui.text(this, "Plateau vide", 12, Ui.DIM, false), Ui.row(this, 6)); return; }
         LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL);
@@ -476,6 +476,24 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
         TextView b = Ui.button(this, t, new View.OnClickListener() { public void onClick(View v) { dots.move(dx, dy, sc); } }, false); b.setPadding(0, 0, 0, 0); b.setContentDescription(desc);
         LinearLayout.LayoutParams p = Ui.lp(0, -2, 1); p.rightMargin = Ui.dp(this, 4); to.addView(b, p);
     }
+    private void heading(String t) { TextView v = Ui.text(this, t, 13, Ui.DIM, true); v.setPadding(Ui.dp(this, 4), Ui.dp(this, 14), 0, 0); body.addView(v); }
+    /** L'engrenage : tout ce qui se regle une fois, la version et la mise a jour. */
+    private void settings(GameTracker.State s) {
+        final Runnable again = new Runnable() { public void run() { request(); } };
+        LinearLayout a = card(Ui.CARD); a.addView(Ui.text(this, Update.url.length() > 0 ? "Version " + Update.version + " disponible" : "BG Tracker " + Update.VERSION, 16, Ui.TXT, true));
+        if (Update.url.length() > 0) { if (s.inGame && !s.over) a.addView(Ui.text(this, "Une partie est en cours : attends plutôt la fin, la mise à jour ferme le tracker.", 13, Ui.GOLD, false), Ui.row(this, 4)); Update.card(this, a, new Runnable() { public void run() { if (instance == null) return; request(); if (Update.ready() && !small) { small = true; size(); } } }); }
+        else { if (Update.answer().length() > 0) a.addView(Ui.text(this, Update.answer(), 13, Ui.DIM, false), Ui.row(this, 4)); if (!Update.asking()) a.addView(Ui.button(this, "Vérifier les mises à jour", new View.OnClickListener() { public void onClick(View v) { Update.check(again, true); } }, false), Ui.row(this, 10)); }
+        heading("Sur le jeu"); LinearLayout x = card(Ui.CARD); x.setPadding(Ui.dp(this, 14), Ui.dp(this, 2), Ui.dp(this, 14), Ui.dp(this, 2));
+        toggle(x, "Étiquettes sur les cartes", roles, new View.OnClickListener() { public void onClick(View v) { roles = !roles; prefs.edit().putBoolean("roles", roles).apply(); request(); } });
+        toggle(x, "Colonne des adversaires", rail, new View.OnClickListener() { public void onClick(View v) { rail = !rail; prefs.edit().putBoolean("rail", rail).apply(); request(); } });
+        heading("Position des pastilles");
+        calibration(dots, "shop", "Taverne", "7 pastilles blanches sont affichées. Place-les au-dessus d'une taverne de 7 cartes. − et + changent l'écart.");
+        calibration(boardDots, "board", "« Vends » sur ton plateau", "7 pastilles blanches sont affichées. Place-les au-dessus d'un plateau de 7 serviteurs. − et + changent l'écart.");
+        calibration(pickDots, "pick", "Découvertes", "3 pastilles blanches sont affichées. Place-les au-dessus des 3 cartes d'une découverte.");
+        calibration(heroDots, "hero", "Notes des héros", "4 pastilles blanches sont affichées. Place-les au-dessus des 4 héros.");
+        LinearLayout l = fold("Que veulent dire les étiquettes ?", ""); if (l != null) for (String[] t : Engine.TAGS) l.addView(Ui.text(this, t[0] + " : " + t[1], 13, tagTint(t[0]), false), Ui.row(this, 4));
+        body.addView(Ui.button(this, "Ouvrir l'accueil", new View.OnClickListener() { public void onClick(View v) { open(MainActivity.class, null); } }, false), Ui.row(this, 10));
+    }
     private void calibration(final Dots d, final String what, String label, String help) {
         final boolean on = calibrate.equals(what); LinearLayout c = card(Ui.CARD);
         c.addView(Ui.button(this, on ? "Terminer le réglage" : label, new View.OnClickListener() { public void onClick(View v) { calibrate = on ? "" : what; if (on) prefs.edit().putBoolean("set_" + what, true).apply(); request(); } }, on));
@@ -607,6 +625,7 @@ private void engine(GameTracker.State s) {
         for (Engine.Idea i : e.ideas) { c.addView(Ui.text(this, i.name + (i.have > 0 ? "  · tu en as " + i.have : ""), 13, i.have > 0 ? Ui.GREEN : Ui.TXT, true), Ui.row(this, 8)); grid(c, "", i.cards); }
     }
     private void advice(GameTracker.State s) {
+        if ((!s.inGame || s.over) && Update.url.length() > 0) { LinearLayout l = card(Ui.CARD); l.addView(Ui.text(this, "Version " + Update.version + " disponible", 14, Ui.GOLD, true)); l.addView(Ui.text(this, "Touche pour mettre à jour", 13, Ui.DIM, false)); l.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { tab = 5; scroll.scrollTo(0, 0); request(); } }); }
         if (!s.inGame) { today(); game(s); LinearLayout l = card(Ui.CARD); l.addView(Ui.text(this, "Apprendre : tutos et exercices", 14, Ui.GOLD, true)); l.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { open(LearnActivity.class, null); } }); return; }
         if (s.over && s.battlegrounds && !s.duos) { today(); final String sd = s.seed; body.addView(Ui.button(this, "Revoir la partie", new View.OnClickListener() { public void onClick(View v) { open(ReplayActivity.class, sd); } }, true), Ui.row(this, 8)); bilan(s); combats(s); return; }
         if (!s.battlegrounds || s.choosing || s.duos) { game(s); return; }
@@ -761,14 +780,6 @@ private void engine(GameTracker.State s) {
         }
         if (play) { LinearLayout x = fold("Pistes du moteur", "combos et croisements"); if (x != null) { combos(4); ideas(); } }
         if (play && d.complete) { LinearLayout x = fold("Familles de la partie", android.text.TextUtils.join(", ", d.tribes)); if (x != null) familyPicker(g); }
-        LinearLayout x = fold("Réglages de l'affichage", ""); if (x != null) {
-            toggle(x, "Étiquettes sur les cartes", roles, new View.OnClickListener() { public void onClick(View v) { roles = !roles; prefs.edit().putBoolean("roles", roles).apply(); request(); } });
-            toggle(x, "Colonne des adversaires", rail, new View.OnClickListener() { public void onClick(View v) { rail = !rail; prefs.edit().putBoolean("rail", rail).apply(); request(); } });
-            for (String[] t : Engine.TAGS) x.addView(Ui.text(this, t[0] + " : " + t[1], 12, tagTint(t[0]), false), Ui.row(this, 2));
-            calibration(dots, "shop", "Régler les étiquettes de la taverne", "7 pastilles blanches sont affichées. Place-les au-dessus d'une taverne de 7 cartes. − et + changent l'écart.");
-            calibration(boardDots, "board", "Régler « Vends » sur ton plateau", "7 pastilles blanches sont affichées. Place-les au-dessus d'un plateau de 7 serviteurs. − et + changent l'écart.");
-            calibration(pickDots, "pick", "Régler les choix de cartes", "3 pastilles blanches sont affichées. Place-les au-dessus des 3 cartes d'une découverte.");
-        }
         note("Le chiffre est la place moyenne : plus bas, c'est mieux. Touche le rond d'une compo (3 au maximum) pour repérer ses cartes en taverne. Stats Firestone.", Ui.DIM);
     }
     private void combats(GameTracker.State s) {

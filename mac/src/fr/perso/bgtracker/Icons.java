@@ -2,7 +2,7 @@ package fr.perso.bgtracker;
 import java.awt.*; import java.awt.geom.*; import java.util.*; import java.util.regex.*;
 /** Dessine les icones de l'appli Android (fichiers vectoriels) dans un carre de 24. */
 public class Icons {
-  private static final String[] N = {"", "ic_back", "ic_fg", "ic_minus", "ic_next", "ic_power", "ic_roll", "ic_stat"}; private static class One { Shape s; Color fill, line; float w; } private static class Icon { double size = 24; java.util.List<One> l = new ArrayList<>(); } private static final Map<Integer, Icon> MEM = new HashMap<>();
+  private static final String[] N = {"", "ic_back", "ic_fg", "ic_minus", "ic_next", "ic_power", "ic_roll", "ic_stat", "ic_gear"}; private static class One { Shape s; Color fill, line; float w; } private static class Icon { double size = 24; java.util.List<One> l = new ArrayList<>(); } private static final Map<Integer, Icon> MEM = new HashMap<>();
   public static void draw(Graphics2D g, int res) {
     if (res == R.mipmap.ic_launcher) { g.setColor(new Color(0x12151A)); g.fill(new RoundRectangle2D.Double(0, 0, 24, 24, 11, 11)); g = (Graphics2D) g.create(); g.translate(-8, -8); g.scale(40 / 24.0, 40 / 24.0); res = R.drawable.ic_fg; }
     Icon i = MEM.get(res); if (i == null) MEM.put(res, i = read(N[res])); AffineTransform t = g.getTransform(); g.scale(24 / i.size, 24 / i.size); for (One o : i.l) { if (o.fill != null) { g.setColor(o.fill); g.fill(o.s); } if (o.line != null) { g.setColor(o.line); g.setStroke(new BasicStroke(o.w, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); g.draw(o.s); } } g.setTransform(t);

@@ -63,7 +63,7 @@ public class GameTracker {
     private Entity current;
     private int lastTier = 1; private String upSeed = ""; private final Map<Integer, Map<Integer, Integer>> ups = new HashMap<Integer, Map<Integer, Integer>>();
     private int gameId, meEnt, bobEnt, meId, bobId;
-    private boolean discover;
+    private boolean discover, waiting; // waiting : choix annonce par le jeu mais pas encore a l'ecran (combat en cours)
     private boolean started, over, bg, duos, choosing, readingChoices, inCombat, setupDone;
     private int tierTurn = -1; private String tierSeed = "";
     private int combatOpp, myStart, oppStart, myMin, oppMin, oppHero;
@@ -78,7 +78,7 @@ public class GameTracker {
         boards = new HashMap<Integer, Board>(); combats = new ArrayList<Combat>();
         ents.clear(); playerNames.clear(); choiceIds.clear(); findIds.clear(); current = null;
         gameId = meEnt = bobEnt = meId = bobId = 0;
-        started = true; truncated = discover = false; over = bg = duos = choosing = readingChoices = inCombat = setupDone = false;
+        started = true; truncated = discover = waiting = false; over = bg = duos = choosing = readingChoices = inCombat = setupDone = false;
         combatOpp = oppHero = 0;
     }
     private String seed() { Entity g = ents.get(gameId); return g == null ? "" : g.str("GAME_SEED"); }
@@ -120,6 +120,7 @@ public class GameTracker {
         if (p >= 0) { if (started) power(raw.substring(p + PT.length()).trim()); return; }
         p = raw.indexOf(GS);
         if (p >= 0) { gameState(raw.substring(p + GS.length())); return; }
+        if (raw.contains("ChoiceCardMgr.WaitThenShowChoices()")) { boolean w = raw.contains(" WAIT "); if (w || raw.contains(" BEGIN")) { waiting = w; version++; } return; }
         if (raw.contains("Truncating log")) { truncated = true; version++; }
     }
 
@@ -135,7 +136,7 @@ public class GameTracker {
             String b = s.substring(28).trim();
             if (b.startsWith("id=")) {
                 readingChoices = b.contains("ChoiceType=MULLIGAN");
-                if (readingChoices) { choiceIds.clear(); choosing = true; } else { discover = true; source = ""; findIds.clear(); }
+                if (readingChoices) { choiceIds.clear(); choosing = true; } else { discover = true; waiting = false; source = ""; findIds.clear(); }
                 version++;
             } else if (b.startsWith("Source=") && !readingChoices) {
                 Matcher m = REF.matcher(b); if (m.find()) { fromRef(m); source = m.group(1); }
@@ -143,7 +144,7 @@ public class GameTracker {
                 Matcher m = REF.matcher(b);
                 if (m.find()) { (readingChoices ? choiceIds : findIds).add(fromRef(m).id); version++; }
             }
-        } else if (s.startsWith("DebugPrintEntitiesChosen() - ")) { choosing = discover = false; version++; }
+        } else if (s.startsWith("DebugPrintEntitiesChosen() - ")) { choosing = discover = waiting = false; version++; }
     }
 
     private void power(String s) {
@@ -298,8 +299,8 @@ public class GameTracker {
         State s = new State();
         s.inGame = started && gameId != 0; s.battlegrounds = bg; s.duos = duos; s.over = over; s.inCombat = inCombat;
         s.choosing = choosing && !over; s.turn = turn(); s.seed = seed();
-        s.combats.addAll(combats); s.discover = discover; s.source = source;
-        if (discover) for (int id : findIds) { Entity e = ent(id); if (e.cardId.length() == 0) continue; ShopCard c = new ShopCard(); c.cardId = e.cardId; c.name = e.name; c.position = s.options.size() + 1; s.options.add(c); }
+        s.combats.addAll(combats); s.discover = discover && !waiting; s.source = source;
+        if (s.discover) for (int id : findIds) { Entity e = ent(id); if (e.cardId.length() == 0) continue; ShopCard c = new ShopCard(); c.cardId = e.cardId; c.name = e.name; c.position = s.options.size() + 1; s.options.add(c); }
         if (bg && meId != 0 && !inCombat) {
             Entity m = ent(meEnt); s.gold = Math.max(0, m.num("RESOURCES") + m.num("TEMP_RESOURCES") - m.num("RESOURCES_USED")); s.maxGold = m.num("RESOURCES"); final Map<Minion, Integer> at = new HashMap<Minion, Integer>();
             int newest = 0; for (Entity e : ents.values()) {

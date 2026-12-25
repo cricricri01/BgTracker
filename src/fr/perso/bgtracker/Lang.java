@@ -35,6 +35,7 @@ class Lang {
         int i = s.indexOf('\n'); if (i >= 0) return find(s.substring(0, i), depth + 1) + "\n" + find(s.substring(i + 1), depth + 1); for (i = s.indexOf(". "); i > 0; i = s.indexOf(". ", i + 1)) if (i + 2 < s.length() && !Character.isDigit(s.charAt(i - 1)) || i > 3) return find(s.substring(0, i + 1), depth + 1) + " " + find(s.substring(i + 2), depth + 1);
         int a = 0, z = s.length(); while (a < z && s.charAt(a) == ' ') a++; while (z > a && s.charAt(z - 1) == ' ') z--; if (a > 0 || z < s.length()) return s.substring(0, a) + find(s.substring(a, z), depth + 1) + s.substring(z);
         if (!s.endsWith(".")) { x = exact.get(s + "."); if (x == null) x = rule(s + ".", depth, 14, 99999); if (x != null && x.endsWith(".")) return x.substring(0, x.length() - 1); }
+        if (s.endsWith(".") && s.length() > 1) { String w = s.substring(0, s.length() - 1); x = exact.get(w); if (x == null) x = rule(w, depth, 14, 99999); if (x != null) return x + "."; }
         x = rule(s, depth, 0, 14); if (x != null) return x; for (String c : CUTS) { i = s.indexOf(c); if (i > 0 && i + c.length() < s.length()) return find(s.substring(0, i), depth + 1) + (c.equals(" : ") ? ": " : c) + find(s.substring(i + c.length()), depth + 1); }
         if (s.endsWith(".") && s.length() > 1) return find(s.substring(0, s.length() - 1), depth + 1) + "."; if (watch) missed.add(s); return s;
     }

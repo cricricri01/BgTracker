@@ -1065,3 +1065,6 @@ Bilan	Review
 Héros	Hero
 libre	free
 Prêt	Ready
+Si tu gagnes	If you win
+Si tu perds	If you lose
+Si tu perds : {} PV reçus	If you lose: {} damage taken

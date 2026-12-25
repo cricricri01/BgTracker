@@ -142,13 +142,15 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
     }
 
     /** Telephone : le petit cote fait moins de 500 dp. */
+    /** Pastilles visibles : en partie, et pas sous le panneau ouvert d'un telephone. */
+    private boolean seen() { return live && focused && (small || !phone()); }
     private boolean phone() { DisplayMetrics m = getResources().getDisplayMetrics(); return Math.min(m.widthPixels, m.heightPixels) < Ui.dp(this, 500); }
     /** Boutons de l'en-tete. */
     private int knob() { return phone() ? 36 : 44; }
     private int wide() { return phone() ? 260 : 320; }
     private int big() { return phone() ? 42 : 54; }
     /** Sur telephone, la taverne n'est pas au meme endroit : pas d'etiquette tant que la position n'a pas ete reglee. */
-    private boolean placed(String what) { return !phone() && !Ui.MAC || calibrate.equals(what) || prefs.getBoolean("set_" + what, false); }
+    private boolean placed(String what) { return !phone() && !Ui.MAC || phone() && (what.equals("shop") || what.equals("board")) || calibrate.equals(what) || prefs.getBoolean("set_" + what, false); }
     private DisplayMetrics screen() { DisplayMetrics m = new DisplayMetrics(); wm.getDefaultDisplay().getRealMetrics(m); return m; }
     private void clamp() { DisplayMetrics m = screen(); int k = Ui.dp(this, 120), w = root == null ? 0 : root.getWidth(); if (small && phone() && w > 0) k = Math.min(k, w); wp.x = Math.max(0, Math.min(wp.x, m.widthPixels - k)); wp.y = Math.max(0, Math.min(wp.y, m.heightPixels - Ui.dp(this, 60))); }
     private void measure() {
@@ -210,7 +212,7 @@ private void pictures(GameTracker.State s) {
             GameTracker.Player next = null; for (GameTracker.Player p : s.players) if (p.next) next = p; String one = null;
             if (!live || !s.inGame || s.over || !s.battlegrounds) one = headline(s, next);
             else if (s.choosing) { GameTracker.HeroChoice b = null; double v = 9; for (GameTracker.HeroChoice h : s.choices) { Stats.Hero x = Stats.hero(h.cardId); if (x != null && x.avg < v) { v = x.avg; b = h; } } if (b == null) one = "Choix du héros"; else wide(tile(b.cardId, big(), Ui.GOLD), b.name, Ui.GOLD, String.format(Locale.FRANCE, "Place moyenne %.2f", v), Ui.DIM); }
-            else if (s.discover) { Advisor.Tip t = plan == null || plan.options.isEmpty() ? null : plan.options.get(0); if (t == null || t.score <= 0.3) one = "Choix libre : prends ce qui aide maintenant"; else wide(tile(t.cardId, big(), Ui.GOLD), "Prends " + t.name, Ui.GOLD, t.why.isEmpty() ? "Meilleure option selon les stats" : first(t.why.get(0)), Ui.DIM); }
+            else if (s.discover) { Advisor.Tip t = plan == null || plan.options.isEmpty() ? null : plan.options.get(0); if (t == null || t.score <= 0.3 && !ranked(plan.options)) one = "Choix libre : prends ce qui aide maintenant"; else wide(tile(t.cardId, big(), Ui.GOLD), "Prends " + t.name, Ui.GOLD, t.why.isEmpty() ? "Meilleure option selon les stats" : first(t.why.get(0)), Ui.DIM); }
             else if (s.inCombat) { SimView.Odds o = fight(s); if (o == null) one = "Combat" + (next == null ? "" : " contre " + next.name); else { LinearLayout h = Ui.box(this, LinearLayout.HORIZONTAL); h.setGravity(Gravity.CENTER_VERTICAL); h.addView(Ui.text(this, "Combat", 16, Ui.TXT, true), Ui.lp(0, -2, 1)); h.addView(Ui.text(this, o.die >= 1 ? String.format(Locale.FRANCE, "%.0f %% de risque d'élimination", o.die) : o.lost >= 1 ? String.format(Locale.FRANCE, "Si tu perds : environ −%.0f PV", o.taken) : String.format(Locale.FRANCE, "Environ +%.0f dégâts", o.dealt), 13, o.die >= 1 ? Ui.RED : Ui.DIM, o.die >= 1)); pics.addView(h, Ui.lp(Ui.dp(this, wide()), -2, 0)); LinearLayout.LayoutParams q = Ui.lp(Ui.dp(this, wide()), -2, 0); q.topMargin = Ui.dp(this, 8); pics.addView(Ui.bar(this, o.won, o.tied, o.lost), q); } }
             else if (move != null && move.turn == s.turn && move.best != null) alert = moves(s); else one = "Tour " + Math.max(1, s.turn) + (next == null ? "" : ", contre " + next.name);
             if (one != null) { TextView t = Ui.text(this, one, 15, Ui.TXT, true); int g = Ui.dp(this, 6); t.setPadding(g, g, g, g); pics.addView(t, Ui.lp(-2, -2, 0)); }
@@ -220,7 +222,7 @@ private void pictures(GameTracker.State s) {
     // ---- telephone large : le conseil se range dans la bande libre a droite ou a gauche du plateau
     /** 0 : libre, 1 : colonne a gauche, 2 : colonne a droite. */
     private int dock() {
-        DisplayMetrics m = screen(); if (!phone() || m.widthPixels < 1.9f * m.heightPixels) return 0; String d = prefs.getString("side", ""); return d.equals("free") ? 0 : d.equals("L") ? 1 : d.equals("R") ? 2 : camera() == 2 ? 1 : 2; // au depart, du cote sans camera
+        DisplayMetrics m = screen(); if (!phone() || m.widthPixels < 1.9f * m.heightPixels) return 0; String d = prefs.getString("side", ""); return d.equals("free") ? 0 : d.equals("L") ? 1 : d.equals("R") ? 2 : 1; // au depart a gauche : a droite il y a la jauge d'or
     }
     /** Cote de la camera quand le telephone est couche : 1 gauche, 2 droite. */
     private int camera() { return wm.getDefaultDisplay().getRotation() == 3 ? 2 : 1; }
@@ -246,7 +248,7 @@ private void pictures(GameTracker.State s) {
         if (!live || !s.inGame || !s.battlegrounds) { put(c, Ui.icon(this, R.drawable.ic_stat, 32, 0x00FFFFFF, 16), 0); return false; }
         if (s.over) { label(c, s.place > 0 ? place(s.place) : "Fin", 17, s.place > 0 && s.place <= 4 ? Ui.GREEN : Ui.RED, 2); label(c, "Bilan", 11, Ui.DIM, 1); return false; }
         if (s.choosing) { GameTracker.HeroChoice b = null; double v = 9; for (GameTracker.HeroChoice h : s.choices) { Stats.Hero x = Stats.hero(h.cardId); if (x != null && x.avg < v) { v = x.avg; b = h; } } if (b == null) label(c, "Héros", 12, Ui.TXT, 4); else { put(c, dot(b.cardId, 42, Ui.GOLD), 0); label(c, String.format(Locale.FRANCE, "%.2f", v), 13, Ui.GOLD, 3); c.setContentDescription(b.name); } return false; }
-        if (s.discover) { Advisor.Tip t = plan == null || plan.options.isEmpty() ? null : plan.options.get(0); if (t == null || t.score <= 0.3) { label(c, "Choix", 12, Ui.TXT, 4); label(c, "libre", 12, Ui.TXT, 0); } else { put(c, dot(t.cardId, 42, Ui.GOLD), 0); label(c, "Prends", 12, Ui.GOLD, 3); c.setContentDescription(t.name); } return false; }
+        if (s.discover) { Advisor.Tip t = plan == null || plan.options.isEmpty() ? null : plan.options.get(0); if (t == null || t.score <= 0.3 && !ranked(plan.options)) { label(c, "Choix", 12, Ui.TXT, 4); label(c, "libre", 12, Ui.TXT, 0); } else { put(c, dot(t.cardId, 42, Ui.GOLD), 0); label(c, "Prends", 12, Ui.GOLD, 3); c.setContentDescription(t.name); } return false; }
         if (s.inCombat) { SimView.Odds o = fight(s); if (o == null) { label(c, "Combat", 12, Ui.TXT, 6); return false; } sum(c, o.won, 0); LinearLayout b = thin(o); b.setLayoutParams(Ui.lp(Ui.dp(this, 42), Ui.dp(this, 5), 0)); put(c, b, 3); label(c, o.lost >= 1 ? String.format(Locale.FRANCE, "−%.0f PV", o.taken) : String.format(Locale.FRANCE, "+%.0f", o.dealt), 12, o.die >= 1 ? Ui.RED : Ui.DIM, 4); return o.die >= 10; }
         if (move == null || move.turn != s.turn || move.best == null) { label(c, "T" + Math.max(1, s.turn), 15, Ui.TXT, 4); return false; }
         danger = move.danger.length() > 0; List<Engine.Step> l = move.best.steps; SimView.Odds o = families(s).spot;
@@ -263,7 +265,7 @@ private void pictures(GameTracker.State s) {
         int g = Ui.dp(this, 5); pics.setPadding(g, g, g, g); LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL); r.setGravity(Gravity.CENTER_VERTICAL); r.setMinimumHeight(Ui.dp(this, 32)); pics.addView(r, Ui.lp(-2, -2, 0)); GameTracker.Player next = null; for (GameTracker.Player p : s.players) if (p.next) next = p; boolean danger = false; String one = null;
         if (!live || !s.inGame || s.over || !s.battlegrounds) one = headline(s, next);
         else if (s.choosing) { GameTracker.HeroChoice b = null; double v = 9; for (GameTracker.HeroChoice h : s.choices) { Stats.Hero x = Stats.hero(h.cardId); if (x != null && x.avg < v) { v = x.avg; b = h; } } if (b == null) one = "Choix du héros"; else { r.addView(dot(b.cardId, 32, Ui.GOLD)); say(r, b.name, 14, Ui.TXT, 170, 8); say(r, String.format(Locale.FRANCE, "%.2f", v), 13, Ui.GOLD, 60, 8); } }
-        else if (s.discover) { Advisor.Tip t = plan == null || plan.options.isEmpty() ? null : plan.options.get(0); if (t == null || t.score <= 0.3) one = "Choix libre"; else { r.addView(dot(t.cardId, 32, Ui.GOLD)); say(r, "Prends", 13, Ui.GOLD, 80, 8); say(r, t.name, 13, Ui.TXT, 150, 5); } }
+        else if (s.discover) { Advisor.Tip t = plan == null || plan.options.isEmpty() ? null : plan.options.get(0); if (t == null || t.score <= 0.3 && !ranked(plan.options)) one = "Choix libre"; else { r.addView(dot(t.cardId, 32, Ui.GOLD)); say(r, "Prends", 13, Ui.GOLD, 80, 8); say(r, t.name, 13, Ui.TXT, 150, 5); } }
         else if (s.inCombat) { SimView.Odds o = fight(s); if (o == null) one = "Combat" + (next == null ? "" : " contre " + next.name); else { TextView n = Ui.num(this, String.format(Locale.FRANCE, "%.0f %%", o.won), 18, o.won >= 50 ? Ui.GREEN : o.won >= 35 ? Ui.TXT : Ui.RED); LinearLayout.LayoutParams p = Ui.lp(-2, -2, 0); p.leftMargin = Ui.dp(this, 8); r.addView(n, p); r.addView(thin(o), thinAt()); say(r, o.die >= 1 ? String.format(Locale.FRANCE, "%.0f %% de risque d'élimination", o.die) : o.lost >= 1 ? String.format(Locale.FRANCE, "−%.0f PV si perdu", o.taken) : String.format(Locale.FRANCE, "+%.0f dégâts", o.dealt), 12, o.die >= 1 ? Ui.RED : Ui.DIM, 190, 10).setPadding(0, 0, Ui.dp(this, 8), 0); danger = o.die >= 10; } }
         else if (move != null && move.turn == s.turn && move.best != null) {
             danger = move.danger.length() > 0; List<Engine.Step> l = move.best.steps; SimView.Odds o = families(s).spot;
@@ -326,7 +328,7 @@ private void pictures(GameTracker.State s) {
     /** « Vends » au-dessus de mes serviteurs a vendre. */
     private void sellMarks(GameTracker.State s) {
         List<Dots.Mark> r = new ArrayList<Dots.Mark>(); StringBuilder key = new StringBuilder(calibrate).append(roles);
-        if (live && focused && placed("board") && (scene.length() == 0 || scene.equals("GAMEPLAY")) && s.inGame && !s.discover && !s.choosing && roles && fresh(s) && move.best != null) { Set<Integer> used = new HashSet<Integer>(); for (Engine.Step q : move.best.steps) if (q.kind.equals("sell")) { int at = -1; for (int i = 0; i < s.board.size(); i++) if (!used.contains(i) && Engine.base(s.board.get(i).cardId).equals(q.id) && (at < 0 || s.board.get(i).atk + s.board.get(i).health < s.board.get(at).atk + s.board.get(at).health)) at = i; if (at < 0) continue; used.add(at); Dots.Mark m = new Dots.Mark(); m.slot = at; m.count = s.board.size(); m.label = "Vends"; m.sell = true; m.tint = Ui.RED; r.add(m); key.append(at).append('/').append(m.count).append(';'); } }
+        if (seen() && placed("board") && (scene.length() == 0 || scene.equals("GAMEPLAY")) && s.inGame && !s.discover && !s.choosing && roles && fresh(s) && move.best != null) { Set<Integer> used = new HashSet<Integer>(); for (Engine.Step q : move.best.steps) if (q.kind.equals("sell")) { int at = -1; for (int i = 0; i < s.board.size(); i++) if (!used.contains(i) && Engine.base(s.board.get(i).cardId).equals(q.id) && (at < 0 || s.board.get(i).atk + s.board.get(i).health < s.board.get(at).atk + s.board.get(at).health)) at = i; if (at < 0) continue; used.add(at); Dots.Mark m = new Dots.Mark(); m.slot = at; m.count = s.board.size(); m.label = "Vends"; m.sell = true; m.tint = Ui.RED; r.add(m); key.append(at).append('/').append(m.count).append(';'); } }
         if (key.toString().equals(boardKey)) return; boardKey = key.toString(); boardDots.test = calibrate.equals("board"); boardDots.set(r);
     }
 
@@ -435,7 +437,7 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
     private String shopKey = ""; private boolean roles = true;
     private void marks(GameTracker.State s) {
         List<Dots.Mark> r = new ArrayList<Dots.Mark>(); StringBuilder key = new StringBuilder().append(calibrate).append(live).append(roles);
-        if (live && focused && placed("shop") && (scene.length() == 0 || scene.equals("GAMEPLAY")) && s.inGame && !s.discover && !s.choosing) for (int i = 0; i < s.shop.size(); i++) {
+        if (seen() && placed("shop") && (scene.length() == 0 || scene.equals("GAMEPLAY")) && s.inGame && !s.discover && !s.choosing) for (int i = 0; i < s.shop.size(); i++) {
             String id = s.shop.get(i).cardId; if (id.endsWith("_G")) id = id.substring(0, id.length() - 2);
             Dots.Mark m = new Dots.Mark(); m.slot = i; m.count = s.shop.size();
             Integer own = s.mine.get(id); if (own != null && own >= 2) { m.label = "×3"; m.tint = Ui.GOLD; }
@@ -451,7 +453,7 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
     /** Note de chaque heros propose, au-dessus de sa carte. */
     private void heroMarks(GameTracker.State s) {
         List<Dots.Mark> r = new ArrayList<Dots.Mark>(); StringBuilder key = new StringBuilder().append(calibrate).append(s.choosing).append(live).append(focused);
-        if (live && focused && placed("hero") && s.choosing && s.battlegrounds) for (int i = 0; i < s.choices.size(); i++) {
+        if (seen() && placed("hero") && s.choosing && s.battlegrounds) for (int i = 0; i < s.choices.size(); i++) {
             Stats.Hero h = Stats.hero(s.choices.get(i).cardId); if (h == null) continue;
             Dots.Mark m = new Dots.Mark(); m.slot = i; m.count = s.choices.size(); String q = Stats.tier(h.avg);
             m.label = String.format(Locale.FRANCE, "%s  %.2f", q, h.avg); m.tint = tint(q); r.add(m); key.append(i).append(m.label);
@@ -459,12 +461,14 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
         if (key.toString().equals(heroKey)) return;
         heroKey = key.toString(); heroDots.test = calibrate.equals("hero"); heroDots.set(r);
     }
+    /** Les options se distinguent assez pour donner un ordre. */
+    private static boolean ranked(List<Advisor.Tip> l) { return l.size() > 1 && l.get(0).score - l.get(l.size() - 1).score >= 0.15; }
     private String pickKey = "";
     /** Classement des options proposees, au-dessus de chacune ; la meilleure porte son nom. */
     private void pickMarks(GameTracker.State s) {
         List<Dots.Mark> r = new ArrayList<Dots.Mark>(); StringBuilder key = new StringBuilder(calibrate);
-        if (live && focused && placed("pick") && s.discover && plan != null && s.options.size() > 1 && plan.options.size() == s.options.size() && (scene.length() == 0 || scene.equals("GAMEPLAY"))) {
-            List<Advisor.Tip> l = plan.options; boolean clear = l.get(0).score - l.get(l.size() - 1).score >= 0.15;
+        if (seen() && (placed("pick") || phone() && s.options.size() == 5) && s.discover && plan != null && s.options.size() > 1 && plan.options.size() == s.options.size() && (scene.length() == 0 || scene.equals("GAMEPLAY"))) {
+            List<Advisor.Tip> l = plan.options; boolean clear = ranked(l);
             if (clear) for (int i = 0; i < s.options.size(); i++) {
                 String id = s.options.get(i).cardId; if (id.endsWith("_G")) id = id.substring(0, id.length() - 2); int rank = -1; for (int j = 0; j < l.size(); j++) if (l.get(j).cardId.equals(id)) { rank = j; break; }
                 if (rank < 0) continue;
@@ -564,7 +568,7 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
     private void calibration(final Dots d, final String what, String label, String help) {
         final boolean on = calibrate.equals(what); LinearLayout c = card(Ui.CARD);
         c.addView(Ui.button(this, on ? "Terminer le réglage" : label, new View.OnClickListener() { public void onClick(View v) { calibrate = on ? "" : what; if (on) prefs.edit().putBoolean("set_" + what, true).apply(); request(); } }, on));
-        if (!on && (phone() || Ui.MAC) && !prefs.getBoolean("set_" + what, false)) c.addView(Ui.text(this, "Étiquettes cachées ici tant que ce réglage n'est pas fait.", 12, Ui.GOLD, false), Ui.row(this, 6));
+        if (!on && !placed(what)) c.addView(Ui.text(this, "Étiquettes cachées ici tant que ce réglage n'est pas fait.", 12, Ui.GOLD, false), Ui.row(this, 6));
         if (!on) return;
         c.addView(Ui.text(this, help, 12, Ui.DIM, false), Ui.row(this, 6));
         LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL);

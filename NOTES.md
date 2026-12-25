@@ -1,4 +1,7 @@
-- Téléphone : le conseil se range dans la bande libre à côté du plateau, à droite ou à gauche ; le faire glisser vers le milieu le remet sur une ligne
-- Fond translucide, panneau ouvert plus compact
-- Phones: advice sits in the free band beside the board, left or right; drag it to the middle for a one-line bar
-- See-through background, tighter panel
+- Téléphone : le conseil se range à gauche du classement, là où l'écran est libre ; il se glisse à droite ou au milieu
+- Étiquettes calées sur les cartes du téléphone, taverne chronodistordue comprise
+- Les choix ne s'affichent plus pendant le combat
+- Fond translucide, panneau plus compact, traductions anglaises corrigées
+- Phones: advice sits in the free space left of the leaderboard; drag it right or to the middle
+- Card tags line up on phones, Timewarped Tavern included, and no longer show during fights
+- See-through background, tighter panel, missing English fixed

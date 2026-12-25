@@ -14,18 +14,22 @@ class Dots extends View {
     static final float HERO_STEP = 0.315f, HERO_TOP = 0.27f; // choix du heros
     static final float PICK_STEP = 0.30f, PICK_TOP = 0.235f; // decouverte et autres choix
     static final float BOARD_TOP = 0.452f; // mon plateau : position estimee, reglable
+    // Telephone (interface plus grosse), mesure sur des captures de Galaxy S23, 2340 x 1080
+    static final float P_CENTER = 0.4972f, P_STEP = 0.1803f, P_TOP = 0.241f, P_BOARD = 0.503f, P_PICK_CENTER = 0.4987f, P_PICK = 0.1889f, P_PICK_TOP = 0.241f;
     static final int SHOP = 0, HERO = 1, PICK = 2, BOARD = 3;
-    private final float gap, top; private final String key; private final int most;
+    private final float gap, top; private final boolean phone; private final int kind; private final String key; private final int most;
     static class Mark { int slot, count; String label = ""; boolean tag, best, sell; int tint; List<Integer> colors = new ArrayList<Integer>(); List<Boolean> core = new ArrayList<Boolean>(); }
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG); private final int[] loc = new int[2];
     private final SharedPreferences prefs; private final WindowManager wm; private boolean shown;
     private List<Mark> marks = new ArrayList<Mark>(); boolean test;
 
-    Dots(Context c, WindowManager w, SharedPreferences p, int kind) { super(c); wm = w; prefs = p; gap = kind == HERO ? HERO_STEP : kind == PICK ? PICK_STEP : STEP; top = kind == HERO ? HERO_TOP : kind == PICK ? PICK_TOP : kind == BOARD ? BOARD_TOP : TOP; key = kind == HERO ? "h" : kind == PICK ? "p" : kind == BOARD ? "b" : ""; most = kind == HERO ? 4 : kind == PICK ? 3 : 7; paint.setTextAlign(Paint.Align.CENTER); paint.setTypeface(Ui.font(c, 1)); }
+    Dots(Context c, WindowManager w, SharedPreferences p, int kind) { super(c); wm = w; prefs = p; this.kind = kind; DisplayMetrics q = c.getResources().getDisplayMetrics(); phone = (!Ui.MAC || System.getProperty("bg.phone") != null) && Math.min(q.widthPixels, q.heightPixels) < 500 * q.density; boolean mine = phone && (kind == SHOP || kind == BOARD); gap = mine ? P_STEP : kind == HERO ? HERO_STEP : kind == PICK ? PICK_STEP : STEP; top = mine ? kind == SHOP ? P_TOP : P_BOARD : kind == HERO ? HERO_TOP : kind == PICK ? PICK_TOP : kind == BOARD ? BOARD_TOP : TOP; key = mine ? kind == SHOP ? "ms" : "mb" : kind == HERO ? "h" : kind == PICK ? "p" : kind == BOARD ? "b" : ""; most = kind == HERO ? 4 : kind == PICK ? 3 : 7; paint.setTextAlign(Paint.Align.CENTER); paint.setTypeface(Ui.font(c, 1)); }
 
-    private float x(int slot, int count, float w, float h, float dx, float scale) { return w * CENTER + (slot - (count - 1) / 2f) * h * (gap != PICK_STEP || count <= 3 ? gap : count == 4 ? 0.25f : 0.13f) * scale + dx * h; }
-    private float y(float h, float dy) { return h * (top + dy); }
+    private float x(int slot, int count, float w, float h, float dx, float scale) { if (five(count)) return w * P_PICK_CENTER + (slot - 2) * h * P_PICK; return w * (gap == P_STEP ? P_CENTER : CENTER) + (slot - (count - 1) / 2f) * h * (gap != PICK_STEP || count <= 3 ? gap : count == 4 ? 0.25f : 0.13f) * scale + dx * h; }
+    /** Taverne chronodistordue (cinq cartes) sur telephone : position mesuree. */
+    private boolean five(int count) { return phone && kind == PICK && count == 5 && !test; }
+    private float y(float h, float dy) { return !marks.isEmpty() && five(marks.get(0).count) ? h * P_PICK_TOP : h * (top + dy); }
 
     void set(List<Mark> m) {
         marks = m; boolean want = test || !m.isEmpty();

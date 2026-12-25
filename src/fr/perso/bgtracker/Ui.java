@@ -12,7 +12,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 class Ui {
-    static final int BG = 0xF212151A, CARD = 0xFF1D222A, HI = 0xFF2A313B, TXT = 0xFFF4F2EE, DIM = 0xFFB4BAC4, GOLD = 0xFFFFC65C, GREEN = 0xFF7FD6C2, RED = 0xFFFF9A76;
+    static final int BG = 0xF0161A20, /* verre : on voit le jeu a travers */ GLASS = 0xBE161B22, EDGE = 0x2EFFFFFF, CARD = 0xFF1D222A, HI = 0xFF2A313B, TXT = 0xFFF4F2EE, DIM = 0xFFB4BAC4, GOLD = 0xFFFFC65C, GREEN = 0xFF7FD6C2, RED = 0xFFFF9A76;
     static final Handler MAIN = new Handler(Looper.getMainLooper());
     static final boolean MAC = "Mac".equals(android.os.Build.MODEL);
     static int dp(Context c, float v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
@@ -31,6 +31,7 @@ class Ui {
         for (int i = 0; i < 3; i++) { if (v[i] < 1) continue; TextView t = text(c, v[i] >= 24 && i != 1 ? Math.round(v[i]) + w[i] : "", 13, 0xFF12151A, true); t.setMaxLines(1); t.setGravity(Gravity.CENTER_VERTICAL | (i == 2 ? Gravity.RIGHT : Gravity.LEFT)); t.setPadding(dp(c, 8), 0, dp(c, 8), 0); t.setMinHeight(dp(c, 26)); t.setBackground(round(c, col[i], 7)); LinearLayout.LayoutParams p = lp(0, dp(c, 26), (float) v[i]); p.rightMargin = i < 2 ? dp(c, 2) : 0; l.addView(t, p); } return l;
     }
     static GradientDrawable round(Context c, int color, float r) { GradientDrawable d = new GradientDrawable(); d.setColor(color); d.setCornerRadius(dp(c, r)); return d; }
+    static GradientDrawable glass(Context c, float r) { GradientDrawable d = round(c, GLASS, r); d.setStroke(Math.max(1, dp(c, 1)), EDGE); return d; }
     static LinearLayout box(Context c, int orientation) { LinearLayout l = new LinearLayout(c); l.setOrientation(orientation); return l; }
     static LinearLayout.LayoutParams lp(int w, int h, float weight) { return new LinearLayout.LayoutParams(w, h, weight); }
     static LinearLayout.LayoutParams row(Context c, float top) { LinearLayout.LayoutParams p = lp(-1, -2, 0); p.topMargin = dp(c, top); return p; }

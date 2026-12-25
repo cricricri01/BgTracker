@@ -111,14 +111,14 @@ public class OverlayService extends Service implements Hs.Sink {
         head = Ui.box(this, LinearLayout.HORIZONTAL); head.setGravity(Gravity.CENTER_VERTICAL); head.setPadding(Ui.dp(this, 18), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 2));
         title = Ui.text(this, "BG Tracker", 15, Ui.TXT, true); title.setMaxLines(2); title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         head.addView(title, Ui.lp(0, -2, 1));
-        ImageView less = Ui.icon(this, R.drawable.ic_minus, 44, Ui.HI, 22); less.setContentDescription(Lang.tr("Réduire")); less.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { small = !small; size(); } }); { FrameLayout g = new FrameLayout(this); ImageView gear = Ui.icon(this, R.drawable.ic_gear, 44, Ui.HI, 22); gear.setContentDescription(Lang.tr("Réglages")); gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { tab = tab == 5 ? 3 : 5; if (tab != 5) calibrate = ""; scroll.scrollTo(0, 0); request(); } }); g.addView(gear, new FrameLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44))); fresh = new View(this); fresh.setBackground(Ui.round(this, Ui.GOLD, 6)); fresh.setVisibility(View.GONE); FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(Ui.dp(this, 12), Ui.dp(this, 12), Gravity.TOP | Gravity.RIGHT); g.addView(fresh, q); LinearLayout.LayoutParams gp = Ui.lp(-2, -2, 0); gp.rightMargin = Ui.dp(this, 6); head.addView(g, gp); } head.addView(less);
-        head.setMinimumHeight(Ui.dp(this, 44)); root.addView(head, Ui.lp(-1, -2, 0)); pics = Ui.box(this, LinearLayout.VERTICAL); { int g = Ui.dp(this, 10); pics.setPadding(g, g, g, g); } pics.setVisibility(View.GONE); root.addView(pics, Ui.lp(-1, -2, 0));
+        ImageView less = Ui.icon(this, R.drawable.ic_minus, knob(), Ui.HI, knob() / 2f); less.setContentDescription(Lang.tr("Réduire")); less.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { small = !small; size(); } }); { FrameLayout g = new FrameLayout(this); ImageView gear = Ui.icon(this, R.drawable.ic_gear, knob(), Ui.HI, knob() / 2f); gear.setContentDescription(Lang.tr("Réglages")); gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { tab = tab == 5 ? 3 : 5; if (tab != 5) calibrate = ""; scroll.scrollTo(0, 0); request(); } }); g.addView(gear, new FrameLayout.LayoutParams(Ui.dp(this, knob()), Ui.dp(this, knob()))); fresh = new View(this); fresh.setBackground(Ui.round(this, Ui.GOLD, 6)); fresh.setVisibility(View.GONE); FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(Ui.dp(this, 12), Ui.dp(this, 12), Gravity.TOP | Gravity.RIGHT); g.addView(fresh, q); LinearLayout.LayoutParams gp = Ui.lp(-2, -2, 0); gp.rightMargin = Ui.dp(this, 6); head.addView(g, gp); } head.addView(less);
+        head.setMinimumHeight(Ui.dp(this, knob())); root.addView(head, Ui.lp(-1, -2, 0)); pics = Ui.box(this, LinearLayout.VERTICAL); { int g = Ui.dp(this, 10); pics.setPadding(g, g, g, g); } pics.setVisibility(View.GONE); root.addView(pics, Ui.lp(-1, -2, 0));
         scroll = new MaxScroll(this); body = Ui.box(this, LinearLayout.VERTICAL); int p = Ui.dp(this, 14); body.setPadding(p, 0, p, p); scroll.addView(body); root.addView(scroll, Ui.lp(-1, -2, 0));
         tabs = Ui.box(this, LinearLayout.HORIZONTAL); { int g = Ui.dp(this, 10); tabs.setPadding(g, Ui.dp(this, 6), g, g); } root.addView(tabs, Ui.lp(-1, -2, 0));
         int type = Build.VERSION.SDK_INT >= 26 ? 2038 : WindowManager.LayoutParams.TYPE_PHONE;
         wp = new WindowManager.LayoutParams(-2, -2, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT);
         wp.gravity = Gravity.TOP | Gravity.LEFT; wp.x = prefs.getInt("x", Ui.dp(this, 12)); wp.y = prefs.getInt("y", Ui.dp(this, 60));
-        small = prefs.getBoolean("small", true); if (!prefs.getBoolean("v113", false)) { small = true; prefs.edit().putBoolean("v113", true).putBoolean("small", true).apply(); } if (!prefs.getBoolean("v124", false)) prefs.edit().putBoolean("v124", true).putBoolean("rail", false).apply(); rail = prefs.getBoolean("rail", false);
+        if (phone()) wp.y = prefs.getInt("y", Ui.dp(this, 8)); small = prefs.getBoolean("small", true); if (!prefs.getBoolean("v113", false)) { small = true; prefs.edit().putBoolean("v113", true).putBoolean("small", true).apply(); } if (!prefs.getBoolean("v124", false)) prefs.edit().putBoolean("v124", true).putBoolean("rail", false).apply(); rail = prefs.getBoolean("rail", false);
         View.OnTouchListener drag = new View.OnTouchListener() {
             float dx, dy; int sx, sy; boolean moved;
             public boolean onTouch(View v, MotionEvent e) {
@@ -143,6 +143,8 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
 
     /** Telephone : le petit cote fait moins de 500 dp. */
     private boolean phone() { DisplayMetrics m = getResources().getDisplayMetrics(); return Math.min(m.widthPixels, m.heightPixels) < Ui.dp(this, 500); }
+    /** Boutons de l'en-tete. */
+    private int knob() { return phone() ? 36 : 44; }
     private int wide() { return phone() ? 260 : 320; }
     private int big() { return phone() ? 42 : 54; }
     /** Sur telephone, la taverne n'est pas au meme endroit : pas d'etiquette tant que la position n'a pas ete reglee. */
@@ -150,8 +152,8 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
     private DisplayMetrics screen() { DisplayMetrics m = new DisplayMetrics(); wm.getDefaultDisplay().getRealMetrics(m); return m; }
     private void clamp() { DisplayMetrics m = screen(); wp.x = Math.max(0, Math.min(wp.x, m.widthPixels - Ui.dp(this, 120))); wp.y = Math.max(0, Math.min(wp.y, m.heightPixels - Ui.dp(this, 60))); }
     private void measure() {
-        DisplayMetrics m = screen(); boolean land = m.widthPixels > m.heightPixels; wp.width = small ? -2 : Math.min(Ui.dp(this, 400), (int) (m.widthPixels * (land ? 0.6f : 0.94f))); head.setVisibility(small ? View.GONE : View.VISIBLE);
-        scroll.max = phone() ? Math.max(Ui.dp(this, 150), m.heightPixels - Ui.dp(this, 122)) : (int) (m.heightPixels * 0.62f); int g = Ui.dp(this, phone() ? 5 : 10); tabs.setPadding(g, g / 2, g, g); head.setPadding(Ui.dp(this, 18), phone() ? 0 : Ui.dp(this, 8), Ui.dp(this, 8), 0); if (phone() && !small) { wp.y = Math.min(wp.y, Ui.dp(this, 6)); wp.x = Math.max(0, Math.min(wp.x, m.widthPixels - wp.width)); }
+        DisplayMetrics m = screen(); boolean land = m.widthPixels > m.heightPixels; wp.width = small ? -2 : Math.min(Ui.dp(this, phone() ? 330 : 400), (int) (m.widthPixels * (land ? 0.6f : 0.94f))); head.setVisibility(small ? View.GONE : View.VISIBLE);
+        scroll.max = phone() ? Math.max(Ui.dp(this, 150), m.heightPixels - Ui.dp(this, 104)) : (int) (m.heightPixels * 0.62f); int g = Ui.dp(this, phone() ? 5 : 10); tabs.setPadding(g, g / 2, g, g); head.setPadding(Ui.dp(this, 18), Ui.dp(this, phone() ? 6 : 8), Ui.dp(this, phone() ? 6 : 8), phone() ? Ui.dp(this, 2) : 0); if (phone() && !small) { wp.y = Math.min(wp.y, Ui.dp(this, 6)); wp.x = Math.max(0, Math.min(wp.x, m.widthPixels - wp.width)); }
         tabs.setVisibility(small ? View.GONE : View.VISIBLE); scroll.setVisibility(small ? View.GONE : View.VISIBLE);
     }
     void veil(boolean on) { int v = on ? View.GONE : View.VISIBLE; for (View x : new View[]{root, badge == null ? null : badge.v, railBox, upText, dots, heroDots, pickDots, boardDots}) if (x != null) x.setVisibility(v); if (on) { closePeek(); if (chart != null) chart.close(); } }
@@ -178,8 +180,8 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
         fresh.setVisibility(Update.url.length() > 0 ? View.VISIBLE : View.GONE); if (small) return;
         tabs.removeAllViews(); String[] n = {"Jouer", "Adversaires", "Compos"}; int[] ids = {3, 0, 1};
         for (int i = 0; i < 3; i++) {
-            final int j = ids[i]; boolean on = tab == j || j == 1 && tab == 4; TextView t = Ui.text(this, n[i], 15, on ? 0xFF12151A : Ui.DIM, true); t.setGravity(Gravity.CENTER);
-            t.setMinHeight(Ui.dp(this, phone() ? 40 : 46)); if (on) t.setBackground(Ui.round(this, Ui.TXT, 14));
+            final int j = ids[i]; boolean on = tab == j || j == 1 && tab == 4; TextView t = Ui.text(this, n[i], phone() ? 13 : 15, on ? 0xFF12151A : Ui.DIM, true); t.setGravity(Gravity.CENTER);
+            t.setMinHeight(Ui.dp(this, phone() ? 34 : 46)); if (on) t.setBackground(Ui.round(this, Ui.TXT, phone() ? 12 : 14));
             t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { tab = j; scroll.scrollTo(0, 0); request(); } });
             tabs.addView(t, Ui.lp(0, -2, 1));
         }
@@ -204,7 +206,7 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
     }
     /** Bandeau reduit : image de chaque carte citee, avec ce qu'il faut en faire. */
 private void pictures(GameTracker.State s) {
-        pics.removeAllViews(); boolean alert = false; if (small) {
+        pics.removeAllViews(); boolean alert = false; if (small && phone()) { alert = slim(s); android.graphics.drawable.GradientDrawable g = Ui.glass(this, 22); if (alert) g.setStroke(Ui.dp(this, 1), Ui.RED); if (root != null) root.setBackground(g); pics.setVisibility(View.VISIBLE); return; } { int g = Ui.dp(this, 10); pics.setPadding(g, g, g, g); } if (small) {
             GameTracker.Player next = null; for (GameTracker.Player p : s.players) if (p.next) next = p; String one = null;
             if (!live || !s.inGame || s.over || !s.battlegrounds) one = headline(s, next);
             else if (s.choosing) { GameTracker.HeroChoice b = null; double v = 9; for (GameTracker.HeroChoice h : s.choices) { Stats.Hero x = Stats.hero(h.cardId); if (x != null && x.avg < v) { v = x.avg; b = h; } } if (b == null) one = "Choix du héros"; else wide(tile(b.cardId, big(), Ui.GOLD), b.name, Ui.GOLD, String.format(Locale.FRANCE, "Place moyenne %.2f", v), Ui.DIM); }
@@ -213,8 +215,33 @@ private void pictures(GameTracker.State s) {
             else if (move != null && move.turn == s.turn && move.best != null) alert = moves(s); else one = "Tour " + Math.max(1, s.turn) + (next == null ? "" : ", contre " + next.name);
             if (one != null) { TextView t = Ui.text(this, one, 15, Ui.TXT, true); int g = Ui.dp(this, 6); t.setPadding(g, g, g, g); pics.addView(t, Ui.lp(-2, -2, 0)); }
         }
-        android.graphics.drawable.GradientDrawable d = Ui.round(this, Ui.BG, 18); if (alert) d.setStroke(Ui.dp(this, 2), Ui.RED); if (root != null) root.setBackground(d); pics.setVisibility(small ? View.VISIBLE : View.GONE);
+        android.graphics.drawable.GradientDrawable d = small ? Ui.glass(this, 18) : Ui.round(this, Ui.BG, 18); if (!small) d.setStroke(Math.max(1, Ui.dp(this, 1)), Ui.EDGE); if (alert) d.setStroke(Ui.dp(this, 2), Ui.RED); if (root != null) root.setBackground(d); pics.setVisibility(small ? View.VISIBLE : View.GONE);
     }
+    // ---- telephone : une seule ligne fine, le prochain coup d'abord
+    private TextView say(LinearLayout r, String t, float sp, int color, int max, float left) { TextView v = Ui.text(this, t, sp, color, true); v.setMaxLines(1); v.setEllipsize(android.text.TextUtils.TruncateAt.END); v.setMaxWidth(Ui.dp(this, max)); LinearLayout.LayoutParams p = Ui.lp(-2, -2, 0); p.leftMargin = Ui.dp(this, left); r.addView(v, p); return v; }
+    private View dot(String id, int size, int tint) { FrameLayout f = new FrameLayout(this); int g = Ui.dp(this, tint == 0 ? 0 : 2); f.setPadding(g, g, g, g); if (tint != 0) f.setBackground(Ui.round(this, tint, size / 2f)); ImageView v = pic(id, size); v.setBackground(Ui.round(this, 0xFF262C36, size / 2f)); f.addView(v, new FrameLayout.LayoutParams(-1, -1)); f.setLayoutParams(Ui.lp(Ui.dp(this, size), Ui.dp(this, size), 0)); return f; }
+    private View mark(Engine.Step q, int size) { if (q.kind.equals("up")) { TextView t = Ui.text(this, "★" + (q.text.matches("\\d") ? q.text : "" + (tracker.state().tier + 1)), size * 0.4f, 0xFF1D1503, true); t.setGravity(Gravity.CENTER); t.setBackground(Ui.round(this, Ui.GOLD, size / 2f)); t.setLayoutParams(Ui.lp(Ui.dp(this, size), Ui.dp(this, size), 0)); return t; } return q.id.length() > 0 && !q.kind.equals("power") ? dot(q.id, size, verbTint(q.kind)) : Ui.icon(this, q.kind.equals("power") ? R.drawable.ic_power : R.drawable.ic_roll, size, 0x33FFFFFF, size / 2f); }
+    private boolean slim(GameTracker.State s) {
+        int g = Ui.dp(this, 5); pics.setPadding(g, g, g, g); LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL); r.setGravity(Gravity.CENTER_VERTICAL); r.setMinimumHeight(Ui.dp(this, 32)); pics.addView(r, Ui.lp(-2, -2, 0)); GameTracker.Player next = null; for (GameTracker.Player p : s.players) if (p.next) next = p; boolean danger = false; String one = null;
+        if (!live || !s.inGame || s.over || !s.battlegrounds) one = headline(s, next);
+        else if (s.choosing) { GameTracker.HeroChoice b = null; double v = 9; for (GameTracker.HeroChoice h : s.choices) { Stats.Hero x = Stats.hero(h.cardId); if (x != null && x.avg < v) { v = x.avg; b = h; } } if (b == null) one = "Choix du héros"; else { r.addView(dot(b.cardId, 32, Ui.GOLD)); say(r, b.name, 14, Ui.TXT, 170, 8); say(r, String.format(Locale.FRANCE, "%.2f", v), 13, Ui.GOLD, 60, 8); } }
+        else if (s.discover) { Advisor.Tip t = plan == null || plan.options.isEmpty() ? null : plan.options.get(0); if (t == null || t.score <= 0.3) one = "Choix libre"; else { r.addView(dot(t.cardId, 32, Ui.GOLD)); say(r, "Prends", 13, Ui.GOLD, 80, 8); say(r, t.name, 13, Ui.TXT, 150, 5); } }
+        else if (s.inCombat) { SimView.Odds o = fight(s); if (o == null) one = "Combat" + (next == null ? "" : " contre " + next.name); else { TextView n = Ui.num(this, String.format(Locale.FRANCE, "%.0f %%", o.won), 18, o.won >= 50 ? Ui.GREEN : o.won >= 35 ? Ui.TXT : Ui.RED); LinearLayout.LayoutParams p = Ui.lp(-2, -2, 0); p.leftMargin = Ui.dp(this, 8); r.addView(n, p); r.addView(thin(o), thinAt()); say(r, o.die >= 1 ? String.format(Locale.FRANCE, "%.0f %% de risque d'élimination", o.die) : o.lost >= 1 ? String.format(Locale.FRANCE, "−%.0f PV si perdu", o.taken) : String.format(Locale.FRANCE, "+%.0f dégâts", o.dealt), 12, o.die >= 1 ? Ui.RED : Ui.DIM, 190, 10).setPadding(0, 0, Ui.dp(this, 8), 0); danger = o.die >= 10; } }
+        else if (move != null && move.turn == s.turn && move.best != null) {
+            danger = move.danger.length() > 0; List<Engine.Step> l = move.best.steps; SimView.Odds o = families(s).spot;
+            if (l.isEmpty() && o != null && better(o)) { say(r, "Ordre", 13, Ui.GOLD, 80, 8); int i = 0; for (String id : o.order) { View v = dot(Engine.base(id), 28, 0); ((LinearLayout.LayoutParams) v.getLayoutParams()).leftMargin = Ui.dp(this, i++ == 0 ? 8 : 3); r.addView(v); } say(r, String.format(Locale.FRANCE, "%.0f → %.0f %%", o.won, o.betterWon), 13, Ui.GREEN, 110, 8).setPadding(0, 0, Ui.dp(this, 8), 0); }
+            else if (l.isEmpty()) { say(r, "Place tes serviteurs", 13, Ui.TXT, 170, 8); if (o != null) say(r, String.format(Locale.FRANCE, "%.0f %%", o.won), 14, o.won >= 50 ? Ui.GREEN : o.won >= 35 ? Ui.TXT : Ui.RED, 60, 8).setPadding(0, 0, Ui.dp(this, 8), 0); }
+            else { Engine.Step q = l.get(0); r.addView(mark(q, 32)); say(r, verb(q.kind), 13, verbTint(q.kind), 90, 8); String n = q.id.length() > 0 && !q.kind.equals("power") ? Stats.name(q.id) : null; if (n != null) say(r, n, 13, Ui.TXT, 120, 5);
+                for (int i = 1; i < Math.min(5, l.size()); i++) { ImageView v = new ImageView(this); v.setImageResource(R.drawable.ic_next); v.setAlpha(0.45f); LinearLayout.LayoutParams p = Ui.lp(Ui.dp(this, 12), Ui.dp(this, 20), 0); p.leftMargin = Ui.dp(this, i == 1 ? 7 : 2); p.rightMargin = Ui.dp(this, 2); r.addView(v, p); View m = mark(l.get(i), 26); m.setContentDescription(Lang.tr(title(l.get(i)))); r.addView(m); }
+                r.setContentDescription(Lang.tr(title(q))); }
+            Tavern.Advice a = s.tier < 6 ? upAdvice(s) : null; if (a != null || danger) { View v = new View(this); v.setBackgroundColor(Ui.EDGE); LinearLayout.LayoutParams p = Ui.lp(Math.max(1, Ui.dp(this, 1)), Ui.dp(this, 18), 0); p.leftMargin = Ui.dp(this, 9); r.addView(v, p); }
+            if (a != null) say(r, String.format(Locale.FRANCE, "▲ %.0f %%", a.percent), 12, TavernPanel.tint(a), 70, 8).setPadding(0, 0, Ui.dp(this, danger ? 0 : 8), 0); if (danger) say(r, s.hp + " PV", 12, Ui.RED, 70, 8).setPadding(0, 0, Ui.dp(this, 8), 0);
+        } else one = "Tour " + Math.max(1, s.turn) + (next == null ? "" : ", contre " + next.name);
+        if (one != null) say(r, one, 13, Ui.TXT, 260, 8).setPadding(0, 0, Ui.dp(this, 8), 0); return danger;
+    }
+    /** Barre de chances sans texte, pour la ligne fine. */
+    private LinearLayout thin(SimView.Odds o) { LinearLayout b = Ui.box(this, LinearLayout.HORIZONTAL); double[] w = {o.won, o.tied, o.lost}; int[] c = {Ui.GREEN, 0xFF6B7380, Ui.RED}; boolean first = true; for (int i = 0; i < 3; i++) if (w[i] >= 1) { View v = new View(this); v.setBackground(Ui.round(this, c[i], 3)); LinearLayout.LayoutParams p = Ui.lp(0, Ui.dp(this, 6), (float) w[i]); p.leftMargin = first ? 0 : Ui.dp(this, 2); first = false; b.addView(v, p); } return b; }
+    private LinearLayout.LayoutParams thinAt() { LinearLayout.LayoutParams p = Ui.lp(Ui.dp(this, 110), Ui.dp(this, 6), 0); p.leftMargin = Ui.dp(this, 10); return p; }
     private static String first(String t) { int i = t.indexOf(". "); return i > 0 ? t.substring(0, i + 1) : t; }
     /** En-tete du panneau ouvert. */
     private String status(GameTracker.State s, GameTracker.Player next) {
@@ -588,11 +615,11 @@ private void engine(GameTracker.State s) {
         Engine.Result e = move; if (e == null || e.best == null || e.turn != s.turn) { note("Calcul du meilleur coup…", Ui.DIM); return; }
         if (e.danger.length() > 0) body.addView(Ui.text(this, e.danger, 14, Ui.RED, true), Ui.row(this, 4)); if (e.best.steps.isEmpty()) body.addView(Ui.text(this, "Plus rien d'utile à acheter. Place tes serviteurs.", 17, Ui.TXT, true), Ui.row(this, 8));
         for (Engine.Step q : e.best.steps) {
-            final String k = q.kind + q.id; boolean on = k.equals(openTip); LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL), b = Ui.box(this, LinearLayout.VERTICAL); r.setGravity(Gravity.CENTER_VERTICAL); r.addView(art(q, 56)); b.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 8), 0);
-            String v = q.kind.equals("up") ? "Monte" : verb(q.kind), n = q.kind.equals("up") ? "en ★" + q.text : q.kind.equals("roll") ? "avec " + q.cost + " or" : q.kind.equals("power") ? ": " + (q.text.length() > 0 ? q.text : "ton héros") : q.text; android.text.SpannableString t = new android.text.SpannableString((v = Lang.tr(v)) + " " + Lang.tr(n)); t.setSpan(new android.text.style.ForegroundColorSpan(verbTint(q.kind)), 0, v.length(), 0); b.addView(Ui.text(this, t, 16, Ui.TXT, true));
+            final String k = q.kind + q.id; boolean on = k.equals(openTip); LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL), b = Ui.box(this, LinearLayout.VERTICAL); r.setGravity(Gravity.CENTER_VERTICAL); r.addView(art(q, phone() ? 40 : 56)); b.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 8), 0);
+            String v = q.kind.equals("up") ? "Monte" : verb(q.kind), n = q.kind.equals("up") ? "en ★" + q.text : q.kind.equals("roll") ? "avec " + q.cost + " or" : q.kind.equals("power") ? ": " + (q.text.length() > 0 ? q.text : "ton héros") : q.text; android.text.SpannableString t = new android.text.SpannableString((v = Lang.tr(v)) + " " + Lang.tr(n)); t.setSpan(new android.text.style.ForegroundColorSpan(verbTint(q.kind)), 0, v.length(), 0); b.addView(Ui.text(this, t, phone() ? 14 : 16, Ui.TXT, true));
             String w = q.why; if (q.kind.equals("roll")) { int m = s.rollCost == 0 ? 0 : Math.max(0, (q.cost - 3) / s.rollCost); w = q.cost < 3 ? "Gèle si une bonne carte sort." : "Garde 3 or pour acheter" + (m > 0 ? " : " + m + " fois au maximum." : "."); }
-            if (w.length() > 0) { TextView y = Ui.text(this, on ? w : first(w), 13, Ui.DIM, false); if (!on) { y.setMaxLines(2); y.setEllipsize(android.text.TextUtils.TruncateAt.END); } b.addView(y, Ui.row(this, 1)); } Stats.Info x = Stats.info.get(q.id); if (on && x != null) { tags(b, q.id); if (x.text.length() > 0) b.addView(Ui.text(this, x.text, 13, Ui.TXT, false), Ui.row(this, 4)); }
-            r.addView(b, Ui.lp(0, -2, 1)); if (q.cost > 0 && !q.kind.equals("roll")) r.addView(Ui.num(this, q.cost + " or", 16, Ui.DIM)); r.setOnClickListener(new View.OnClickListener() { public void onClick(View z) { openTip = k.equals(openTip) ? "" : k; request(); } }); body.addView(r, Ui.row(this, 10));
+            if (w.length() > 0) { TextView y = Ui.text(this, on ? w : first(w), phone() ? 12 : 13, Ui.DIM, false); if (!on) { y.setMaxLines(2); y.setEllipsize(android.text.TextUtils.TruncateAt.END); } b.addView(y, Ui.row(this, 1)); } Stats.Info x = Stats.info.get(q.id); if (on && x != null) { tags(b, q.id); if (x.text.length() > 0) b.addView(Ui.text(this, x.text, 13, Ui.TXT, false), Ui.row(this, 4)); }
+            r.addView(b, Ui.lp(0, -2, 1)); if (q.cost > 0 && !q.kind.equals("roll")) r.addView(Ui.num(this, q.cost + " or", phone() ? 14 : 16, Ui.DIM)); r.setOnClickListener(new View.OnClickListener() { public void onClick(View z) { openTip = k.equals(openTip) ? "" : k; request(); } }); body.addView(r, Ui.row(this, phone() ? 7 : 10));
         }
         if (e.scale != null && !e.scale.big.isEmpty()) body.addView(Ui.text(this, "Ne vends pas " + names(e.scale.big) + " : c'est le gros de ta force.", 14, Ui.GREEN, true), Ui.row(this, 12));
         spot(s, families(s)); List<Engine.Hunt> find = new ArrayList<Engine.Hunt>(); if (e.scale != null) for (Engine.Hunt h : e.scale.cards) if (h.chance > 0) find.add(h); if (find.isEmpty()) find.addAll(e.hunts);
@@ -653,9 +680,9 @@ private void engine(GameTracker.State s) {
     /** Icone au-dessus du bouton de montee : pourcentage du moment, et graphique quand on la touche. */
     private void upMark(GameTracker.State s) {
         boolean on = live && focused && s.inGame && !s.over && s.battlegrounds && !s.duos && !s.choosing && !s.inCombat && s.turn > 0 && s.tier > 0 && s.tier < 6 && (scene.length() == 0 || scene.equals("GAMEPLAY"));
-        if (!on) { up.hide(); chart.close(); upKey = ""; return; }
+        if (!on) { up.hide(); chart.close(); upKey = ""; return; } if (phone()) { up.hide(); upKey = ""; if (chart.open()) chart.update(s, upAdvice(s)); return; } // telephone : le pourcentage est dans la ligne
         Tavern.Advice a = upAdvice(s); String t = a == null ? "▲" : String.format(Locale.FRANCE, "▲ %.0f %%", a.percent); int c = a == null ? Ui.DIM : TavernPanel.tint(a);
-        if (!upKey.equals(t + c)) { upKey = t + c; upText.setText(Lang.tr(t)); upText.setTextColor(c); android.graphics.drawable.GradientDrawable d = Ui.round(this, 0xF212151A, 22); d.setStroke(Ui.dp(this, 2), c); upText.setBackground(d); }
+        if (!upKey.equals(t + c)) { upKey = t + c; upText.setText(Lang.tr(t)); upText.setTextColor(c); android.graphics.drawable.GradientDrawable d = Ui.round(this, Ui.GLASS, 22); d.setStroke(Ui.dp(this, 1), c); upText.setBackground(d); }
         up.show("up"); if (chart.open()) chart.update(s, a);
     }
     private void upCard(GameTracker.State s) {

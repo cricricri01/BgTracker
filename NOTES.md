@@ -1,5 +1,4 @@
-- Accueil repensé : Tracker, Mes parties et Réglages séparés, adapté au téléphone, à la tablette et au Mac
-- Bilan de fin de partie revu : moins de reproches, et ce qui a bien marché
-- Relecture : fil du tour, moments clés, glisser ou flèches pour avancer
-- Version anglaise (Réglages > Langue) / English version (Settings > Language)
-- Après une mise à jour, le tracker redémarre s'il tournait
+- Téléphone : le conseil tient sur une seule ligne fine, avec le pourcentage de montée de taverne dedans
+- Fond en verre teinté : on voit le jeu à travers
+- Panneau ouvert plus étroit et plus compact sur téléphone
+- Phones: slim one-line advice bar, see-through background, tighter panel

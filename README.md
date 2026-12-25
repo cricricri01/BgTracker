@@ -17,7 +17,7 @@ Les fichiers sont sur la page [Releases](https://github.com/cricricri01/BgTracke
 
 **Mac** : le paquet n'est pas signé par Apple. Ouvre-le une première fois, puis va dans Réglages Système → Confidentialité et sécurité → « Ouvrir quand même ». Lance l'appli, clique sur « Préparer », puis relance Hearthstone. La version Mac est toute nouvelle.
 
-L'appli prévient quand une nouvelle version est publiée ici. Elle n'installe rien toute seule.
+L'appli prévient quand une nouvelle version est publiée ici, et un bouton la télécharge puis ouvre l'installateur. C'est toujours toi qui confirmes.
 
 ## Fonctionnement
 

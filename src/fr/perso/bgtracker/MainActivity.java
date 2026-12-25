@@ -80,7 +80,7 @@ public class MainActivity extends Activity implements Shizuku.OnBinderReceivedLi
         step("Affichage par-dessus le jeu", over, "Autorise BG Tracker à s'afficher par-dessus les autres applis.", "Autoriser", new View.OnClickListener() { public void onClick(View v) { startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); } });
         step("Journal de Hearthstone prêt", log, "Active le journal et enlève sa limite de taille. Relance ensuite Hearthstone.", ok ? "Préparer" : null, new View.OnClickListener() { public void onClick(View v) { background("Journal prêt. Ferme complètement Hearthstone puis relance-le.", true); } });
         }
-        if (Update.url.length() > 0) { LinearLayout c = panel("Version " + Update.version + " disponible"); c.addView(Ui.text(this, "Tu as la " + Update.VERSION + "." + (Update.notes.length() > 0 ? "\n" + Update.notes : ""), 14, Ui.DIM, false), Ui.row(this, 4)); c.addView(Ui.button(this, "Télécharger", new View.OnClickListener() { public void onClick(View v) { try { Update.open(MainActivity.this); } catch (Throwable t) { msg = "Impossible d'ouvrir le navigateur."; draw(); } } }, true), Ui.row(this, 10)); }
+        if (Update.url.length() > 0) Update.card(this, panel("Version " + Update.version + " disponible"), new Runnable() { public void run() { if (visible) draw(); } });
         if (msg.length() > 0) root.addView(Ui.text(this, msg, 14, Ui.GOLD, false), Ui.row(this, 12));
         final boolean on = OverlayService.instance != null;
         if (ok && over) root.addView(Ui.button(this, on ? "Arrêter le tracker" : "Démarrer le tracker", new View.OnClickListener() { public void onClick(View v) {

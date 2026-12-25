@@ -1,3 +1,2 @@
-- Première version Mac (puce M1 et suivantes), à essayer
-- L'appli prévient quand une nouvelle version est disponible
-- Synchro des parties entre téléphone, tablette et Mac
+- Mise à jour depuis l'appli : un bouton télécharge la nouvelle version et ouvre l'installation
+- Le fichier téléchargé est contrôlé avant d'être ouvert

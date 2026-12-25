@@ -14,6 +14,8 @@ public class Main {
   private static void item(PopupMenu m, String s, final Runnable r) { MenuItem i = new MenuItem(s); i.addActionListener(new ActionListener() { public void actionPerformed(ActionEvent e) { new android.os.Handler().post(r); } }); m.add(i); }
   static void show() { if (home == null) { home = new MainActivity(); home.launch(new Intent(APP, MainActivity.class), new Dimension(720, 860), true); } else home.front(); front(); }
   private static void front() { try { Desktop.getDesktop().requestForeground(true); } catch (Throwable ignored) { } }
+  /** Ouvre l'installateur de macOS puis quitte : l'appli va etre remplacee. */
+  public static void install(File f) { try { new ProcessBuilder(System.getProperty("bg.open", "/usr/bin/open"), f.getPath()).start(); } catch (IOException e) { throw new RuntimeException(e); } new android.os.Handler().postDelayed(new Runnable() { public void run() { quit(); } }, 2500); }
   static void quit() { new File(APP.getFilesDir(), "cocoa.essai").delete(); if (over != null) stop(over); System.exit(0); }
   public static boolean closing(Activity a) { if (a != home) return false; if (over == null) quit(); a.hide(); return true; }
   public static void closed(Activity a) { if (a == home) { home = null; if (over == null) quit(); } else if (home != null && home.window().isVisible()) home.front(); }

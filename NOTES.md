@@ -1,2 +1,5 @@
-- Un engrenage dans le panneau regroupe les réglages : étiquettes, colonne des adversaires, position des pastilles
-- Version de l'appli, vérification et mise à jour directement depuis le panneau
+- Accueil repensé : Tracker, Mes parties et Réglages séparés, adapté au téléphone, à la tablette et au Mac
+- Bilan de fin de partie revu : moins de reproches, et ce qui a bien marché
+- Relecture : fil du tour, moments clés, glisser ou flèches pour avancer
+- Version anglaise (Réglages > Langue) / English version (Settings > Language)
+- Après une mise à jour, le tracker redémarre s'il tournait

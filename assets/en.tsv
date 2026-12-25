@@ -1,0 +1,1057 @@
+1er	1st
+2e	2nd
+3e	3rd
+4e	4th
+5e	5th
+6e	6th
+7e	7th
+8e	8th
+Bête	Beast
+Démon	Demon
+Élémentaire	Elemental
+Huran	Quilboar
+Méca	Mech
+Mécas	Mechs
+Mort-vivant	Undead
+Morts-vivants	Undead
+Tous types	All types
+Neutre	Neutral
+Bouclier divin	Divine Shield
+Réincarnation	Reborn
+Venimeux	Venomous
+Venin	Venomous
+Toxicité	Poisonous
+Provocation	Taunt
+Sorts de taverne	Tavern spells
+Défausse	Discard
+Râles d’agonie	Deathrattles
+Râles d'agonie	Deathrattles
+Cris de guerre	Battlecries
+Taverne renforcée	Tavern buffs
+Gemmes de sang	Blood Gems
+Éco	Eco
+Repop	Repop
+Jeton	Token
+Pioche	Card gen
+Moteur	Engine
+Utilitaire	Utility
+te rend de l'or ou baisse un prix	gives gold back or lowers a price
+revient ou invoque un serviteur en combat	comes back or summons a minion in combat
+donne un petit serviteur à revendre	gives a small minion to sell
+te donne ou découvre une carte	gives you or discovers a card
+grossit ou fait grossir tour après tour	grows, or makes others grow, turn after turn
+renforce tes serviteurs sur le coup	buffs your minions right away
+déclenche tes effets en double	triggers your effects twice
+tue de gros serviteurs sans avoir de stats	kills big minions without needing stats
+touche aussi les voisins de sa cible	also hits the minions next to its target
+corps solide tout de suite	solid body right now
+effet ponctuel	one-off effect
+effet de combat	combat effect
+gagné	won
+perdu	lost
+égalité	tie
+Gagné	Won
+Perdu	Lost
+Égalité	Tie
+Gagné, +{}	Won, +{}
+Perdu, −{} PV	Lost, −{} HP
+gagné, +{}	won, +{}
+perdu, −{} PV	lost, −{} HP
+Oui	Yes
+Non	No
+Fermer	Close
+Retour	Back
+Sort	Spell
+Sorts	Spells
+Tous	All
+Toutes	All
+{} or	{} gold
+{} PV	{} HP
+{} %	{}%
+{} % gagné	{}% win
+{} % perdu	{}% loss
+{} et {}	{} and {}
+{} sur {}	{} of {}
+tu as déjà {w} carte clé sur {w}	you already have {} key card of {}
+tu as déjà {w} cartes clés sur {w}	you already have {} key cards of {}
+tu as {w} serviteurs {w}	you have {} {} minions
+elle finit {w} en moyenne avec ton héros	it averages {} with your hero
+elle finit {w} en moyenne	it averages {}
+sa famille est dans la partie	its tribe is in this game
+tu la suis	you are tracking it
+Complète un triple.	Completes a triple.
+Tu en as déjà une : il en manquera une pour le triple.	You already have one: you'll need one more for the triple.
+Carte clé de {} : tu passerais à {} sur {}.	Key card for {}: you'd have {} of {}.
+Carte clé de {}, que tu as déjà.	Key card for {}, which you already have.
+Carte clé de {}.	Key card for {}.
+Complément de {} : tu passerais à {} sur {}.	Add-on for {}: you'd have {} of {}.
+Complément de {}, que tu as déjà.	Add-on for {}, which you already have.
+Complément de {}.	Add-on for {}.
+Va avec tes {} serviteurs {}.	Fits your {} {} minions.
+Pouvoir de {}, qui finit {} en moyenne (tous héros : {}), soit une note {}.	{}'s power, averaging {} (all heroes: {}), rated {}.
+ce héros	this hero
+Jouée vers ce tour, elle finit {} place mieux que les autres cartes de son niveau.	Played around this turn, it finishes {} places better than other cards of its tier.
+Jouée vers ce tour, elle finit {} place mieux que les autres cartes jouées à ce moment.	Played around this turn, it finishes {} places better than other cards played then.
+Jouée vers ce tour, elle finit {} place moins bien que les autres cartes de son niveau.	Played around this turn, it finishes {} places worse than other cards of its tier.
+Jouée vers ce tour, elle finit {} place moins bien que les autres cartes jouées à ce moment.	Played around this turn, it finishes {} places worse than other cards played then.
+Rien de particulier pour ton plateau.	Nothing special for your board.
+Pas de statistiques sur cette carte.	No statistics on this card.
+{} finit {} en moyenne, contre {} pour {} que tu as pris.	{} averages {}, versus {} for {}, which you picked.
+{} semblait meilleur que {} : {}	{} looked better than {}: {}
+{} semblait meilleur.	{} looked better.
+{} était en vente et tu ne l'as pas prise. {}	{} was in the shop and you skipped it. {}
+Tu es resté en taverne {}, alors que {} % des joueurs montent à ce tour.	You stayed on tier {} while {}% of players level this turn.
+Tu es monté en taverne {}, ce que seuls {} % des joueurs font si tôt, puis tu as perdu {} PV.	You levelled to tier {}, which only {}% of players do this early, then lost {} HP.
+Un autre ordre donnait {} % de victoire au lieu de {} % : {}.	Another order gave {}% to win instead of {}%: {}.
+Tu as laissé {} or non dépensés, et {} en tout sur la partie.	You left {} gold unspent, and {} over the whole game.
+Tu as laissé {} or non dépensés.	You left {} gold unspent.
+À partir d'ici ton plateau ne suit plus : {} de stats contre {} en face. La carte qui grossit chaque tour est arrivée trop tard.	From here your board falls behind: {} total stats against {}. The card that grows every turn came too late.
+Combat gagné contre {} avec seulement {} % de chances.	You beat {} with only a {}% chance.
+Ton plateau passe de {} à {} de stats en un tour. Arrivées ce tour : {}.	Your board goes from {} to {} total stats in one turn. New this turn: {}.
+Ton plateau passe de {} à {} de stats en un tour.	Your board goes from {} to {} total stats in one turn.
+{} combats gagnés de suite, du tour {} au tour {}.	{} wins in a row, from turn {} to turn {}.
+Aucun combat gagné sur {}.	No fights won out of {}.
+1 combat gagné sur {}.	1 fight won out of {}.
+{} combats gagnés sur {}.	{} fights won out of {}.
+Plus grosse claque au tour {} : {} PV.	Hardest hit on turn {}: {} HP.
+{} défaites alors que tu étais favori : malchance.	{} losses while you were the favourite: bad luck.
+1 défaite alors que tu étais favori : malchance.	1 loss while you were the favourite: bad luck.
+Héros : {}	Hero: {}
+Tour {}	Turn {}
+tour {}	turn {}
+({} parties sur {})	({} games of {})
+({} partie sur {})	({} game of {})
+Taverne : {} montée à revoir {}.	Tavern: {} level-up to rethink {}.
+Taverne : {} montées à revoir {}.	Tavern: {} level-ups to rethink {}.
+Placement : {} combat avec un meilleur ordre possible {}.	Positioning: {} fight had a better order {}.
+Placement : {} combats avec un meilleur ordre possible {}.	Positioning: {} fights had a better order {}.
+Croissance : ton plateau décroche en milieu de partie {}.	Growth: your board falls behind mid-game {}.
+Cartes fortes laissées : {}.	Strong cards skipped: {}.
+Triples laissés passer : {}.	Triples missed: {}.
+Ventes et achats : {} à revoir {}.	Buys and sells: {} to rethink {}.
+Découvertes : {} choix discutable {}.	Discovers: {} debatable pick {}.
+Découvertes : {} choix discutables {}.	Discovers: {} debatable picks {}.
+Héros : {} fois, un héros proposé avait une nette meilleure moyenne {}.	Heroes: {} times, an offered hero had a clearly better average {}.
+Or : tu laisses {} or par tour en moyenne.	Gold: you leave {} gold per turn on average.
+Chance en combat : {} points pour {} attendus sur {} combats.	Combat luck: {} points, {} expected over {} fights.
+active le débogage sans fil dans les options pour les développeurs	turn on wireless debugging in Developer options
+débogage sans fil éteint : vérifie que le Wi-Fi est connecté	wireless debugging is off: check that Wi-Fi is connected
+association à refaire	pairing needed again
+appareil introuvable : vérifie le Wi-Fi et le débogage sans fil	device not found: check Wi-Fi and wireless debugging
+recherche impossible ({})	search failed ({})
+{} % de risque d'être éliminé au prochain combat avec ton plateau actuel.	{}% risk of being knocked out next fight with your current board.
+Attention : une défaite coûte jusqu'à {} PV. Mais ton plateau gagne : renforce-le sans le casser.	Careful: a loss costs up to {} HP. But your board is winning: strengthen it without breaking it.
+Danger : ton plateau fait {} de stats, la partie environ {}, et une défaite coûte jusqu'à {} PV. Priorité à la force.	Danger: your board has {} total stats, the lobby about {}, and a loss costs up to {} HP. Strength first.
+Ton serviteur le moins utile, pour faire de la place.	Your least useful minion, to make room.
+Il manque {} or pour ce plan.	You're {} gold short for this plan.
+Bonne carte que tu ne peux pas payer ce tour : tu la retrouveras au suivant.	A good card you can't afford this turn: it'll be there next turn.
+Monter tôt coûte peu de force et ouvre de meilleures cartes.	Levelling early costs little strength and opens better cards.
+Sur tes prochains tours, les cartes du niveau au-dessus valent plus que ce que tu achèterais maintenant.	Over your next turns, higher-tier cards are worth more than what you'd buy now.
+Rien en vente ne vaut autant que le niveau suivant.	Nothing in the shop is worth as much as the next tier.
+{} % des joueurs montent ici.	{}% of players level here.
+Meilleur usage de cet or qu'une actualisation.	A better use of that gold than a refresh.
+Éco : {}.	Eco: {}.
+En combat simulé : +{} points de victoire contre {}.	In simulated combat: +{} win points against {}.
+Profite de tes {} cartes « {} ».	Benefits from your {} "{}" cards.
+Grossit : environ +{} de stats par tour avec ton plateau.	Grows: about +{} stats per turn with your board.
+Vendu avec des stats gonflées par ta taverne.	Sold with stats boosted by your tavern.
+Annule les dégâts que {} inflige à ton héros.	Cancels the damage {} deals to your hero.
+Bon sort pour son prix.	Good spell for its price.
+Meilleur corps disponible pour tenir les premiers combats.	Best body available to hold the early fights.
+Meilleure carte en vente pour ton plateau.	Best card in the shop for your board.
+complète un triple	completes a triple
+fait une paire	makes a pair
+Dépense tout ton or : il ne se garde pas d'un tour à l'autre. Un serviteur acheté 3 or se revend 1.	Spend all your gold: it doesn't carry over. A minion bought for 3 gold sells for 1.
+Les cartes qui donnent quelque chose à la vente se jouent puis se revendent : elles paient ta montée.	Cards that give something when sold are played then sold: they pay for your level-up.
+Tu as {} paire : garde-la tant que la place le permet, un triple découvre une carte du niveau au-dessus.	You have {} pair: keep it as long as you have room, a triple discovers a card one tier up.
+Tu as {} paires : garde-les tant que la place le permet, un triple découvre une carte du niveau au-dessus.	You have {} pairs: keep them as long as you have room, a triple discovers a card one tier up.
+Si tu peux monter et finir un triple au même tour, monte d'abord puis pose le doré : la découverte sera un niveau plus haut.	If you can level and finish a triple on the same turn, level first, then play the golden: the discover will be one tier higher.
+Actualise tant qu'il te reste de quoi acheter (3 or). Avec le dernier or, actualise et gèle si une bonne carte sort.	Refresh as long as you can still buy (3 gold). With your last gold, refresh and freeze if a good card shows up.
+Pose {} : ça fait grossir {}. Revends-la ensuite si tu n'en as pas besoin.	Play {}: it makes {} grow. Sell it afterwards if you don't need it.
+Plateau plein : vends {} et pose {} de ta main.	Full board: sell {} and play {} from your hand.
+{} annule les dégâts que {} inflige à ton héros	{} cancels the damage {} deals to your hero
+Garde {} : il annule les dégâts que {} inflige à ton héros.	Keep {}: it cancels the damage {} deals to your hero.
+Garde {}.	Keep {}.
+{} te coûte des PV et rien ne les annule : attention à {} PV.	{} costs you HP and nothing cancels it: careful at {} HP.
+à partir de ★{}	from ★{}
+{} de stats, contre environ {} dans cette partie : {}.	{} total stats, versus about {} in this lobby: {}.
+tu es en avance	you're ahead
+tu es dans le rythme	you're on pace
+tu prends du retard	you're falling behind
+tu es loin derrière	you're far behind
+Tu es en danger, mais rien en vente ne te sauve : monter est un pari, garde de l'or pour acheter ensuite.	You're in danger, but nothing in the shop saves you: levelling is a gamble, keep gold to buy afterwards.
+Une défaite peut t'éliminer, mais ton moteur tourne : garde ses pièces, soigne le placement et prends du renfort immédiat.	One loss can knock you out, but your engine is running: keep its pieces, position carefully and grab immediate strength.
+Une ou deux défaites suffisent à t'éliminer. Survis d'abord : gros corps et effets immédiats, ne monte pas ce tour.	One or two losses will knock you out. Survive first: big bodies and immediate effects, don't level this turn.
+Une ou deux défaites suffisent à t'éliminer. Survis d'abord : gros corps et effets immédiats.	One or two losses will knock you out. Survive first: big bodies and immediate effects.
+Il te manque un moteur : monte en ★{} maintenant, puis cherche une carte de la liste.	You need an engine: level to ★{} now, then look for a card from the list.
+Il te manque un moteur : cherche-en un en ★{} ce tour, puis vise ★{}, où sont les meilleurs.	You need an engine: look for one on ★{} this turn, then aim for ★{}, where the best ones are.
+Il te manque un moteur, et les bons sont en ★{} : monte dès que tu peux, puis cherche.	You need an engine, and the good ones are on ★{}: level as soon as you can, then search.
+Il te manque un moteur : actualise en ★{} pour trouver une carte de la liste plutôt qu'un simple gros corps.	You need an engine: refresh on ★{} to find a card from the list rather than just a big body.
+Ton moteur tourne mais tu es en retard : garde-le et ajoute des cartes de la même famille.	Your engine is running but you're behind: keep it and add cards of the same tribe.
+Ton moteur tourne à plein : protège-le, et améliore le placement avant tout.	Your engine is at full speed: protect it, and work on positioning above all.
+Ton moteur suit : complète la compo et cherche tes triples.	Your engine keeps up: complete the comp and look for triples.
+Tes combats récents : environ {} de chances de gagner en moyenne, malgré moins de stats que les autres : ce sont tes effets de combat qui gagnent.	Your recent fights: about {} to win on average, despite fewer stats than the others: your combat effects are doing the work.
+Tes combats récents : environ {} de chances de gagner en moyenne, malgré de bonnes stats : il te manque des effets de combat.	Your recent fights: about {} to win on average, despite good stats: you lack combat effects.
+Tes combats récents : environ {} de chances de gagner en moyenne.	Your recent fights: about {} to win on average.
+Une défaite peut t'éliminer.	One loss can knock you out.
+Ton plateau gagne : n'y touche presque pas. Remplace seulement ta pièce la plus faible, puis soigne l'ordre.	Your board is winning: barely touch it. Only replace your weakest piece, then work on the order.
+Combats serrés : garde tes pièces clés, dépense tout ton or pour ta place la plus faible, et soigne l'ordre.	Close fights: keep your key pieces, spend all your gold on your weakest slot, and work on the order.
+Tu n'auras plus le temps de rattraper leurs stats : cherche Bouclier divin, Venin, dégâts de zone ou invocations.	You won't have time to catch up on stats: look for Divine Shield, Venomous, area damage or summons.
+Ton plateau perd ses combats : change une ou deux pièces faibles pour des effets de combat.	Your board is losing its fights: swap one or two weak pieces for combat effects.
+Au dernier combat, un autre ordre te donnait {} % au lieu de {} %.	Last fight, another order gave you {}% instead of {}%.
+sort lancé dessus	spell cast on it
+carte posée	card played
+or dépensé	gold spent
+carte à 2 or ou moins	card costing 2 gold or less
+carte ajoutée en main	card added to hand
+découverte	discover
+défausse	discard
+invocation sans place	summon with no room
+mort alliée	friendly death
+râle d’agonie	Deathrattle
+cri de guerre	Battlecry
+réincarnation	Reborn
+bouclier divin perdu	Divine Shield lost
+mot-clé bonus gagné	bonus keyword gained
+gemme de sang	Blood Gem
+magnétisme	Magnetic
+dégât à ton héros	damage to your hero
+serviteur consommé	minion consumed
+taverne renforcée	tavern buff
+attaque subie	being attacked
+{} double l’effet de {}.	{} doubles the effect of {}.
+{} grossit à chaque {}, fourni par {}.	{} grows with each {}, provided by {}.
+{} réagit à chaque {}, fourni par {}.	{} reacts to each {}, provided by {}.
+{} grossit à chaque {}.	{} grows with each {}.
+{} réagit à chaque {}.	{} reacts to each {}.
+{} nourrit {}.	{} feeds {}.
+Aujourd'hui : {} · moyenne {}	Today: {} · average {}
+en ★{}	on ★{}
++1 or maximum pour le reste de la partie	+1 maximum gold for the rest of the game
++1 or à chaque début de tour	+1 gold at the start of each turn
+1 or à garder pour un tour clé	1 gold to keep for a key turn
+2 actualisations pour 1 or	2 refreshes for 1 gold
+augmente ton or maximum une fois sa mission réussie	raises your maximum gold once its quest is done
+baisse le prix de deux cartes à chaque tour	lowers the price of two cards each turn
+baisse le prix de ton prochain Cri de guerre à chaque tour	lowers the price of your next Battlecry each turn
+baisse le prix des cartes en taverne	lowers the price of cards in the tavern
+coûte 1 or, en rend 2 au tour suivant	costs 1 gold, gives 2 back next turn
+coûte 1 or, en rend 3 si tu gagnes le combat	costs 1 gold, gives 3 back if you win the fight
+coûte 2 or au lieu de 3	costs 2 gold instead of 3
+deux actualisations par tour payées en PV	two refreshes per turn paid with HP
+donne 1 or contre des PV	gives 1 gold for HP
+donne 1 or par carte défaussée	gives 1 gold per discarded card
+donne une récompense de triple après un combat survécu	gives a triple reward after surviving a fight
+découvre un serviteur ★4 après quelques achats	discovers a ★4 minion after a few buys
+détruit un Mort-vivant contre de l'or	destroys an Undead for gold
+prépare un coffre qui s'ouvre plus tard	sets up a chest that opens later
+rend ses 2 or : gratuit, à garder pour un tour clé	gives its 2 gold back: free, keep it for a key turn
+rend ses 2 or, ou +2 or maximum si tu la défausses	gives its 2 gold back, or +2 maximum gold if you discard it
+se revend 5 or après une défaite	sells for 5 gold after a loss
+ton prochain sort coûte 1 or de moins	your next spell costs 1 gold less
+à la vente, actualise et propose des primes à 1 or	when sold, refreshes and offers 1-gold bounties
+à la vente, donne un 3/3 à jouer ou à revendre	when sold, gives a 3/3 to play or sell
+à la vente, donne un Murloc au hasard	when sold, gives a random Murloc
+à la vente, donne un sort de taverne au choix	when sold, gives a tavern spell of your choice
+à la vente, donne une Aberration au choix	when sold, gives an Aberration of your choice
+à la vente, donne une Tentacule à revendre 1 or	when sold, gives a Tentacle that sells for 1 gold
+à la vente, découvre un serviteur, meilleur à chaque tour	when sold, discovers a minion, better each turn
+Échec : {}	Failed: {}
+Erreur : {}	Error: {}
+Mes parties	My games
+Parties	Games
+Réglages	Settings
+Le tracker tourne	Tracker is running
+Prêt à jouer	Ready to play
+Encore une étape	One more step
+Le panneau s'affiche par-dessus Hearthstone.	The panel shows on top of Hearthstone.
+Suis les étapes ci-dessous, c'est à faire une seule fois.	Follow the steps below, you only do this once.
+Arrêter le tracker	Stop the tracker
+Démarrer le tracker	Start the tracker
+Version {} disponible	Version {} available
+Dernière partie	Last game
+Apprendre	Learn
+Tutos courts et exercices tirés de tes parties.	Short lessons and exercises from your own games.
+Ouvrir les tutos	Open the lessons
+Tes autres appareils	Your other devices
+Appareils associés. La synchro se fait quand les deux applis sont ouvertes.	Devices paired. They sync when both apps are open.
+Retrouve tes parties sur ton téléphone, ta tablette et ton Mac.	Find your games on your phone, tablet and Mac.
+Synchroniser	Sync
+Associer un appareil	Pair a device
+{} · tour {} · {} V, {} D	{} · turn {} · {} W, {} L
+{} · tour {}	{} · turn {}
+‹  Toutes les parties	‹  All games
+Aucune partie pour l'instant	No games yet
+Joue une partie avec le tracker : elle apparaîtra ici, avec tout pour la revoir.	Play a game with the tracker: it will show up here, with everything to review it.
+Import en cours…	Importing…
+Importer les parties encore dans le journal	Import games still in the log
+En résumé	Overview
+partie	game
+parties	games
+place moy.	avg place
+victoire	win
+victoires	wins
+À travailler	To work on
+Sur tes {} dernières parties	Over your last {} games
+Sur ta dernière partie	From your last game
+5e à 8e	5th to 8th
+Aucune partie ici.	No games here.
+Tes {} dernières places, la plus récente à droite.	Your last {} finishes, most recent on the right.
+Revoir la partie	Review the game
+Ce qui a marché	What worked
+Je relis tes coups…	Reviewing your moves…
+Rien de net à signaler sur cette partie.	Nothing clear to point out in this game.
+Rien de net à signaler	Nothing clear to point out
+Chance et compos	Luck and comps
+Partager cette partie	Share this game
+Partager la partie	Share the game
+Partage impossible	Sharing failed
+Vérifier les mises à jour	Check for updates
+Langue	Language
+Automatique	Automatic
+Récupère les parties terminées qui sont encore dans le journal de Hearthstone.	Recovers finished games still in the Hearthstone log.
+Importer depuis le journal	Import from the log
+Synchroniser mes appareils	Sync my devices
+Un souci ?	Something wrong?
+Le diagnostic contient l'état de l'appli, pas tes mots de passe ni tes messages.	The diagnostic contains the app's state, not your passwords or messages.
+Copier le diagnostic	Copy diagnostic
+Diagnostic copié	Diagnostic copied
+Stats : Firestone. Noms et images : HearthstoneJSON. Simulateur : BG Sim de JenyaYDN, licence GPL-3.0. Appli non officielle, sans lien avec Blizzard.	Stats: Firestone. Names and images: HearthstoneJSON. Simulator: BG Sim by JenyaYDN, GPL-3.0. Unofficial app, not affiliated with Blizzard.
+Aucune nouvelle partie terminée dans le journal.	No new finished game in the log.
+{} parties ajoutées.	{} games added.
+{} partie ajoutée.	{} game added.
+Import impossible : {}	Import failed: {}
+dossier du jeu introuvable	game folder not found
+Dossier de Hearthstone introuvable	Hearthstone folder not found
+lecture : {}	reading: {}
+lecture interrompue, nouvelle tentative	reading interrupted, trying again
+Connexion perdue : {}	Connection lost: {}
+Accès à l'appareil coupé : ouvre BG Tracker pour le rétablir	Device access lost: open BG Tracker to restore it
+Tout est prêt.	Everything is ready.
+Tout est prêt, sans Shizuku.	Everything is ready, without Shizuku.
+Dossier de Hearthstone	Hearthstone folder
+Je ne le trouve pas dans Applications. Choisis le fichier Hearthstone.app dans le dossier du jeu.	I can't find it in Applications. Pick the Hearthstone.app file in the game folder.
+Choisir	Choose
+Changer	Change
+Journal de Hearthstone prêt	Hearthstone log ready
+Active le journal et enlève sa limite de taille. Relance ensuite Hearthstone.	Turns on the log and removes its size limit. Restart Hearthstone afterwards.
+Préparer	Prepare
+Journal prêt. Quitte complètement Hearthstone puis relance-le.	Log ready. Quit Hearthstone completely, then start it again.
+Journal prêt. Ferme complètement Hearthstone puis relance-le.	Log ready. Close Hearthstone completely, then start it again.
+Ouvrir Battle.net	Open Battle.net
+Ouvrir Hearthstone	Open Hearthstone
+Battle.net introuvable, ouvre-le toi-même.	Battle.net not found, open it yourself.
+Connexion impossible : {}.	Can't connect: {}.
+Options pour les développeurs introuvables. Active-les : Paramètres > À propos de l'appareil > Informations logicielles, touche 7 fois « Numéro de version ».	Developer options not found. Turn them on: Settings > About device > Software information, tap "Build number" 7 times.
+Sans les notifications, impossible d'entrer le code. Autorise-les dans les réglages de BG Tracker.	Without notifications you can't enter the code. Allow them in BG Tracker's settings.
+Accès à l'appareil	Device access
+Accès à l'appareil, connexion intégrée	Device access, built-in connection
+Accès à l'appareil, par Shizuku	Device access, through Shizuku
+Connexion en cours…	Connecting…
+Appareil déjà associé. Il faut juste que le Wi-Fi soit connecté.	Device already paired. Wi-Fi just needs to be connected.
+Reconnecter	Reconnect
+Port affiché dans Débogage sans fil	Port shown in Wireless debugging
+Essayer ce port	Try this port
+Entre le nombre après les deux-points, par exemple 37251.	Enter the number after the colon, for example 37251.
+À faire une seule fois, sans Shizuku :	Only once, without Shizuku:
+1. Touche le bouton : les options pour les développeurs s'ouvrent.	1. Tap the button: Developer options open.
+2. Active « Débogage sans fil » (Wireless debugging), puis ouvre-le.	2. Turn on "Wireless debugging", then open it.
+3. Touche « Associer avec un code » (Pair device with pairing code).	3. Tap "Pair device with pairing code".
+4. Sans fermer cette fenêtre, baisse les notifications et entre le code dans celle de BG Tracker.	4. Without closing that window, pull down the notifications and enter the code in BG Tracker's.
+Refaire l'association	Pair again
+Connecter l'appareil	Connect the device
+Autoriser dans Shizuku	Allow in Shizuku
+Utiliser Shizuku à la place	Use Shizuku instead
+Accès refusé auparavant : active BG Tracker dans la liste des applis de Shizuku.	Access was denied before: turn on BG Tracker in Shizuku's app list.
+Affichage par-dessus le jeu	Display over the game
+Autorise BG Tracker à s'afficher par-dessus les autres applis.	Allow BG Tracker to display over other apps.
+Autoriser	Allow
+Se passer de Shizuku	Do without Shizuku
+BG Tracker peut se connecter tout seul grâce au débogage sans fil.	BG Tracker can connect on its own through wireless debugging.
+Voir comment faire	See how
+1. Dans les options pour les développeurs, active « Débogage sans fil » et ouvre-le.\n2. Touche « Associer avec un code ».\n3. Sans fermer cette fenêtre, baisse les notifications et entre le code dans celle de BG Tracker.	1. In Developer options, turn on "Wireless debugging" and open it.\n2. Tap "Pair device with pairing code".\n3. Without closing that window, pull down the notifications and enter the code in BG Tracker's.
+Commencer	Start
+Plus tard	Later
+Appli introuvable : {}	App not found: {}
+Je cherche ton autre appareil…	Looking for your other device…
+Wi-Fi : appareil non visible ({})	Wi-Fi: device not visible ({})
+Recherche impossible ({}). Vérifie le Wi-Fi.	Search failed ({}). Check Wi-Fi.
+Recherche impossible : {}	Search failed: {}
+Synchro impossible : {}	Sync failed: {}
+Appareil trouvé, mais connexion impossible. Le réseau bloque peut-être les échanges entre appareils : utilise un fichier.	Device found, but it can't connect. The network may block device-to-device traffic: use a file.
+Échange en cours…	Syncing…
+Compare le code	Compare the code
+À jour avec {} : {}, {}.	Up to date with {}: {}, {}.
+aucune partie reçue	no games received
+aucune partie envoyée	no games sent
+1 partie reçue	1 game received
+1 partie envoyée	1 game sent
+{} parties reçues	{} games received
+{} parties envoyées	{} games sent
+Synchro arrêtée : {}.	Sync stopped: {}.
+Échange coupé. Garde l'appli ouverte sur les deux appareils : je réessaie.	Connection dropped. Keep the app open on both devices: trying again.
+enregistrement impossible	can't save
+ce n'est pas un fichier BG Tracker	this isn't a BG Tracker file
+fichier incomplet	incomplete file
+fichier abîmé	damaged file
+fichier d'une version plus récente : mets l'appli à jour	file from a newer version: update the app
+données trop grosses	too much data
+message invalide	invalid message
+l'autre appareil n'est plus associé : refais l'association	the other device is no longer paired: pair again
+appareil inconnu	unknown device
+les deux appareils n'ont pas la même version de BG Tracker	the two devices don't have the same version of BG Tracker
+ouvre l'écran Synchroniser sur les deux appareils pour les associer	open the Sync screen on both devices to pair them
+vérification échouée	verification failed
+association annulée	pairing cancelled
+association annulée sur l'autre appareil	pairing cancelled on the other device
+Autre appareil	Other device
+Synchroniser mes parties	Sync my games
+Par le Wi-Fi	Over Wi-Fi
+Est-ce que {} affiche le même code ?	Does {} show the same code?
+Oui, c'est le même	Yes, it's the same
+Non, annuler	No, cancel
+À jour	Up to date
+Installe BG Tracker sur ton autre appareil, connecte-le au même Wi-Fi et ouvre ce même écran. Un code s'affichera sur les deux : vérifie qu'il est identique.	Install BG Tracker on your other device, connect it to the same Wi-Fi and open this same screen. A code will show on both: check that it matches.
+Une fois associés, tes appareils se synchronisent tout seuls quand BG Tracker est ouvert sur les deux, sur le même Wi-Fi.	Once paired, your devices sync on their own when BG Tracker is open on both, on the same Wi-Fi.
+Jamais synchronisé	Never synced
+Dernière synchro : {}	Last sync: {}
+Oublier	Forget
+Synchroniser maintenant	Sync now
+Par un fichier	With a file
+Si le Wi-Fi ne marche pas : envoie le fichier avec Quick Share, Drive ou un message, puis importe-le sur l'autre appareil. Rien n'est effacé, les parties s'ajoutent.	If Wi-Fi doesn't work: send the file with Quick Share, Drive or a message, then import it on the other device. Nothing is erased, games are added.
+Un instant…	One moment…
+Envoyer mes parties	Send my games
+Importer un fichier	Import a file
+Aucune appli pour choisir un fichier.	No app to pick a file.
+Les parties vont directement d'un appareil à l'autre, chiffrées, sans passer par Internet. Garde le fichier pour toi : il contient ton historique.	Games go straight from one device to the other, encrypted, without going through the Internet. Keep the file to yourself: it contains your history.
+Export impossible : {}	Export failed: {}
+Rien de nouveau : tu avais déjà toutes ces parties.	Nothing new: you already had all these games.
+Ouvre « Associer avec un code »	Open "Pair device with pairing code"
+Options développeurs > Débogage sans fil > Associer l'appareil avec un code (Pair device with pairing code)	Developer options > Wireless debugging > Pair device with pairing code
+Entre le code à 6 chiffres	Enter the 6-digit code
+Touche « Entrer le code » ici, sans fermer la fenêtre qui l'affiche.	Tap "Enter code" here, without closing the window showing it.
+Association abandonnée : aucun code entré.	Pairing dropped: no code entered.
+Code à 6 chiffres attendu	6-digit code expected
+Réessaie avec les chiffres affichés par l'appareil.	Try again with the digits shown by the device.
+Association en cours…	Pairing…
+Code refusé	Code rejected
+Ouvre une nouvelle fenêtre de code dans les réglages, puis réessaie.	Open a new code window in Settings, then try again.
+Association ratée	Pairing failed
+{}. Rouvre la fenêtre de code et réessaie.	{}. Open the code window again and retry.
+Connecté. Reviens dans BG Tracker.	Connected. Go back to BG Tracker.
+Associé, mais connexion impossible : {}	Paired, but can't connect: {}
+BG Tracker est connecté	BG Tracker is connected
+Association	Pairing
+Association avec l'appareil	Pairing with the device
+Entrer le code	Enter code
+Code à 6 chiffres	6-digit code
+Tu as la dernière version.	You have the latest version.
+Trop de vérifications. Réessaie dans une heure.	Too many checks. Try again in an hour.
+Vérification impossible. Regarde ta connexion.	Couldn't check. Look at your connection.
+Vérification…	Checking…
+Téléchargement : {} %	Downloading: {}%
+Téléchargement…	Downloading…
+fichier incomplet ou modifié	incomplete or modified file
+espace insuffisant ?	not enough space?
+Échec du téléchargement ({}).	Download failed ({}).
+L'installateur s'ouvre et BG Tracker se ferme. Il se relancera tout seul après l'installation.	The installer opens and BG Tracker closes. It will reopen on its own after the installation.
+Confirme l'installation à l'écran. Le tracker redémarrera tout seul. Si Android le demande, autorise BG Tracker à installer des applis, puis reviens ici.	Confirm the installation on screen. The tracker will restart on its own. If Android asks, allow BG Tracker to install apps, then come back here.
+Confirme l'installation à l'écran. Si Android le demande, autorise BG Tracker à installer des applis, puis reviens ici.	Confirm the installation on screen. If Android asks, allow BG Tracker to install apps, then come back here.
+Installateur impossible à ouvrir.	Couldn't open the installer.
+Tu as la {}.	You have {}.
+Relancer l'installation	Restart the installation
+Mettre à jour	Update
+Réessayer	Try again
+Télécharger avec le navigateur	Download with the browser
+Impossible d'ouvrir le navigateur.	Couldn't open the browser.
+Quand monter la taverne ?	When to level the tavern?
+Quand monter la taverne : ouvrir le graphique	When to level the tavern: open the chart
+Statistiques indisponibles. Vérifie la connexion, puis redémarre le tracker.	Statistics unavailable. Check your connection, then restart the tracker.
+Chargement des statistiques…	Loading statistics…
+Déjà montée ce tour-ci.	Already levelled this turn.
+Part des joueurs en taverne {} qui montent en taverne {}, par tour	Share of players on tier {} who level to tier {}, by turn
+Ce tour-ci	This turn
+Tous héros	All heroes
+tous héros	all heroes
+(tous héros)	(all heroes)
+avec ce héros	with this hero
+avec ton héros	with your hero
+Tour {} : {} avec ton héros, {} tous héros confondus.	Turn {}: {} with your hero, {} across all heroes.
+Touche une barre pour voir le détail.	Tap a bar for details.
+Tavernes adverses : {}	Opponents' taverns: {}
+pas de donnée	no data
+Bon moment pour la taverne {}	Good time for tier {}
+À toi de voir pour la taverne {}	Your call for tier {}
+Mieux vaut attendre pour la taverne {}	Better wait for tier {}
+Trop tôt pour la taverne {}	Too early for tier {}
+{} adversaires sur {} sont déjà au-dessus de toi.	{} opponents of {} are already above you.
+{} adversaire sur {} est déjà au-dessus de toi.	{} opponent of {} is already above you.
+Personne n'est au-dessus de toi : rien ne presse.	Nobody is above you: no rush.
+{} adversaires sur {} au-dessus de toi.	{} opponents of {} above you.
+{} adversaire sur {} au-dessus de toi.	{} opponent of {} above you.
+{} % de risque d'être éliminé au prochain combat : renforce-toi d'abord.	{}% risk of being knocked out next fight: get stronger first.
+Tu pars perdant au prochain combat ({} % de défaite).	You're the underdog next fight ({}% to lose).
+Tu pars gagnant au prochain combat ({} %) : tu peux te le permettre.	You're the favourite next fight ({}%): you can afford it.
+Il te reste {} PV : attention au tour faible.	You have {} HP left: beware of a weak turn.
+Toi, avec ce héros ({} parties) : {}	You, with this hero ({} games): {}
+Toi, avec ce héros ({} partie) : {}	You, with this hero ({} game): {}
+Toi, tous héros ({} parties) : {}	You, all heroes ({} games): {}
+Toi, tous héros ({} partie) : {}	You, all heroes ({} game): {}
+Tracker actif	Tracker running
+BG Tracker actif	BG Tracker is running
+BG Tracker actif, ouvrir le panneau	BG Tracker is running, open the panel
+Panneau affiché au-dessus du jeu	Panel shown on top of the game
+Arrêter	Stop
+Réduire	Minimise
+Adversaires	Opponents
+Jouer	Play
+Compos	Comps
+Journal plein : le jeu a cessé d'écrire. Ferme et relance Hearthstone, la partie reprendra et les plateaux vus seront gardés.	Log full: the game stopped writing. Close and reopen Hearthstone, the game will resume and the boards you've seen are kept.
+Lecture du journal…	Reading the log…
+Terminé : {}. Touche pour le bilan	Finished: {}. Tap for the review
+Terminé : {}	Finished: {}
+Choix du héros	Hero pick
+Héros conseillé : {} ({})	Suggested hero: {} ({})
+Choisis {}	Pick {}
+Combat contre {} : {}	Fight against {}: {}
+Combat : {}	Fight: {}
+Combat	Fight
+Change l'ordre : {} % → {} %	Change the order: {}% → {}%
+Change l'ordre	Change the order
+Rien de plus à faire : place tes serviteurs	Nothing more to do: position your minions
+⚠ Danger. {}	⚠ Danger. {}
+Cherche {}	Look for {}
+Place moyenne {}	Average place {}
+Choix libre : prends ce qui aide maintenant	Free choice: take what helps now
+Prends {}	Take {}
+Meilleure option selon les stats	Best option according to stats
+{} % de risque d'élimination	{}% risk of elimination
+Si tu perds : environ −{} PV	If you lose: about −{} HP
+Environ +{} dégâts, contre {}	About +{} damage, against {}
+Environ +{} dégâts	About +{} damage
+{} % de victoire, contre {}	{}% to win, against {}
+Compos jouables ici	Comps playable here
+Toutes les cartes	All cards
+Tour {}, {} joueurs en vie	Turn {}, {} players alive
+Tour {}, {} or, {} PV	Turn {}, {} gold, {} HP
+Vends	Sell
+Achète	Buy
+Monte	Level
+Pouvoir	Power
+Gèle	Freeze
+Actualise	Refresh
+Place tes serviteurs	Position your minions
+Plus rien d'utile à acheter	Nothing useful left to buy
+{} % de victoire au prochain combat	{}% to win the next fight
+Monte maintenant	Level now
+Mieux que d'acheter ce tour	Better than buying this turn
+{} PV : une défaite peut t'éliminer	{} HP: one loss can knock you out
+Plateau en retard : joue la force	Board behind: play for strength
+{}, prochain adversaire	{}, next opponent
+{} (tour {})	{} (turn {})
+Éliminé	Eliminated
+{} PV · Taverne ★{}	{} HP · Tavern ★{}
+{} PV  ·  Taverne ★{}	{} HP  ·  Tavern ★{}
+Jamais affronté : son plateau est inconnu.	Never faced: board unknown.
+Plateau vu au tour {}, il a sûrement changé	Board seen on turn {}, it has surely changed
+Plateau vu au tour {}, il a pu changer.	Board seen on turn {}, it may have changed.
+Plateau vu au tour {}.	Board seen on turn {}.
+Plateau vu au tour {}	Board seen on turn {}
+Toucher pour fermer	Tap to close
+Niveau	Tier
+Famille	Tribe
+Rôle	Role
+Aucune carte avec ces filtres.	No card with these filters.
+{} cartes dans cette partie	{} cards in this game
+{} carte dans cette partie	{} card in this game
+{} cartes	{} cards
+{} carte	{} card
+En attente d'une partie de Champs de bataille.	Waiting for a Battlegrounds game.
+Ce mode de jeu n'est pas suivi.	This game mode isn't tracked.
+Duos : suivi partiel, prévu pour le mode solo.	Duos: partial tracking, made for solo mode.
+Prochain : {}	Next: {}
+{} de gagner	{} to win
+Toi, ★{}, {} PV	You, ★{}, {} HP
+{}, jamais affronté	{}, never faced
+rythme et conseil	pace and advice
+Combats passés	Past fights
+{}, ★{}, {} PV	{}, ★{}, {} HP
+★{}, {} PV	★{}, {} HP
+Plateau vide	Empty board
+Pas de statistiques	No statistics
+Top 4 : {} % · 1er : {} % · choisi : {} %	Top 4: {}% · 1st: {}% · picked: {}%
+Top 4 : {} % · 1er : {} %	Top 4: {}% · 1st: {}%
+Compos : {}	Comps: {}
+Régler la position des notes	Adjust the ratings' position
+4 pastilles blanches sont affichées. Place-les au-dessus des 4 héros.	4 white dots are shown. Place them above the 4 heroes.
+Placement moyen, plus bas = mieux. Stats Firestone.	Average placement, lower = better. Stats from Firestone.
+Achète ×3	Buy ×3
+V {} % (+{}) · É {} % · D {} % (−{})	W {}% (+{}) · T {}% · L {}% (−{})
+V {} % (+{}) · É {} % · D {} %	W {}% (+{}) · T {}% · L {}%
+V {} % · É {} % · D {} % (−{})	W {}% · T {}% · L {}% (−{})
+V {} % · É {} % · D {} %	W {}% · T {}% · L {}%
+Si tu gagnes : {} PV infligés (le plus souvent {} à {})	If you win: {} damage dealt (usually {} to {})
+Si tu gagnes : {} PV infligés	If you win: {} damage dealt
+Si tu perds : {} PV reçus (le plus souvent {} à {}), tu serais éliminé	If you lose: {} damage taken (usually {} to {}), you'd be out
+Si tu perds : {} PV reçus (le plus souvent {} à {}), il te resterait environ {} PV	If you lose: {} damage taken (usually {} to {}), leaving you about {} HP
+Si tu perds : {} PV reçus (le plus souvent {} à {})	If you lose: {} damage taken (usually {} to {})
+Si tu perds : {} PV reçus, tu serais éliminé	If you lose: {} damage taken, you'd be out
+Si tu perds : {} PV reçus, il te resterait environ {} PV	If you lose: {} damage taken, leaving you about {} HP
+Risque d'élimination : {} %	Risk of elimination: {}%
+Approximatif : une carte n'est pas gérée.	Approximate: one card isn't supported.
+En bref	In short
+Le bilan apparaîtra ici : chance en combat, chance en taverne et compos à ta portée.	The review will show here: combat luck, tavern luck and comps within reach.
+Chance en combat	Combat luck
+Compos à ta portée	Comps within reach
+Avec plus de chance	With more luck
+Tu avais déjà une de leurs cartes clés.	You already had one of their key cards.
+3 compos maximum : retire-en une d'abord	3 comps maximum: remove one first
+Ne plus suivre {}	Stop tracking {}
+Suivre {}	Track {}
+Une partie est en cours : attends plutôt la fin, la mise à jour ferme le tracker.	A game is in progress: better wait for the end, updating closes the tracker.
+Sur le jeu	On the game
+Étiquettes sur les cartes	Labels on cards
+Colonne des adversaires	Opponents column
+Position des pastilles	Label positions
+Taverne	Tavern
+Taverne ★{}	Tavern ★{}
+7 pastilles blanches sont affichées. Place-les au-dessus d'une taverne de 7 cartes. − et + changent l'écart.	7 white dots are shown. Place them above a 7-card tavern. − and + change the spacing.
+« Vends » sur ton plateau	"Sell" on your board
+7 pastilles blanches sont affichées. Place-les au-dessus d'un plateau de 7 serviteurs. − et + changent l'écart.	7 white dots are shown. Place them above a board of 7 minions. − and + change the spacing.
+Découvertes	Discovers
+3 pastilles blanches sont affichées. Place-les au-dessus des 3 cartes d'une découverte.	3 white dots are shown. Place them above the 3 cards of a discover.
+Notes des héros	Hero ratings
+Que veulent dire les étiquettes ?	What do the labels mean?
+Ouvrir l'accueil	Open the main app
+Terminer le réglage	Finish adjusting
+Étiquettes cachées ici tant que ce réglage n'est pas fait.	Labels are hidden here until you adjust this.
+À gauche	Left
+À droite	Right
+Monter	Up
+Descendre	Down
+Resserrer	Tighter
+Écarter	Wider
+Position d'origine	Original position
+Familles de la partie	Tribes in this game
+Familles de la partie : {} sur 5	Tribes in this game: {} of 5
+Les compos des autres familles sont masquées.	Comps from other tribes are hidden.
+Touche les 5 familles annoncées par le jeu, sinon elles se remplissent toutes seules.	Tap the 5 tribes announced by the game, or let them fill in on their own.
+5 familles maximum	5 tribes maximum
+Achète {} ({})	Buy {} ({})
+Monte en taverne ★{} ({})	Level to tavern ★{} ({})
+Monte en taverne ★{}	Level to tavern ★{}
+Vends {}	Sell {}
+Achète {}	Buy {}
+ton pouvoir	your power
+Utilise ton pouvoir ({})	Use your power ({})
+Utilise ton pouvoir	Use your power
+Utilise {} ({})	Use {} ({})
+Utilise {}	Use {}
+Gèle la taverne pour {}	Freeze the tavern for {}
+Actualise avec tes {} or restants	Refresh with your last {} gold
+Actualise avec ton dernier or	Refresh with your last gold
+monter en ★{}	level to ★{}
+acheter {}	buy {}
+vendre {}	sell {}
+utiliser ton pouvoir	use your power
+geler pour {}	freeze for {}
+geler la taverne	freeze the tavern
+actualiser	refresh
+garder ton plateau	keep your board
+ton adversaire	your opponent
+Dans cet ordre, contre {}	In this order, against {}
+Rien à changer, contre {}	Nothing to change, against {}
+Je cherche un meilleur ordre, contre {}	Looking for a better order, against {}
+Aucun ordre n'aide vraiment, contre {}	No order really helps, against {}
+Ton ordre est déjà bon, contre {}	Your order is already good, against {}
+{} son plateau du tour {}, qui a pu changer.	{} their turn {} board, which may have changed.
+{} son plateau du tour {}.	{} their turn {} board.
+Calcul du meilleur coup…	Working out the best move…
+Plus rien d'utile à acheter. Place tes serviteurs.	Nothing useful left to buy. Position your minions.
+{} en ★{}	{} on ★{}
+ton héros	your hero
+Gèle si une bonne carte sort.	Freeze if a good card shows up.
+{} : {} fois au maximum.	{}: {} times at most.
+Garde 3 or pour acheter {}	Keep 3 gold to buy {}
+Garde 3 or pour acheter.	Keep 3 gold to buy.
+Garde 3 or pour acheter	Keep 3 gold to buy
+Ne vends pas {} : c'est le gros de ta force.	Don't sell {}: it's most of your strength.
+À chercher en actualisant	Look for these when refreshing
+Environ +{} de stats par tour. {}	About +{} stats per turn. {}
+Encore {} en réserve.	{} left in the pool.
+Rappels	Reminders
+Rythme prévu : {}.	Expected pace: {}.
+★{} au tour {}	★{} on turn {}
+Presque aussi bien : {}	Almost as good: {}
+Un peu moins bien : {}	Slightly worse: {}
+Nettement moins bien : {}	Clearly worse: {}
+Cartes qui rendent de l'or	Cards that give gold back
+Fin de partie	Late game
+Mon cap	My plan
+Mon cap : {}	My plan: {}
+en avance	ahead
+dans le rythme	on pace
+en retard	behind
+loin derrière	far behind
+Croissance : environ +{} par tour, il faudrait +{}.	Growth: about +{} per turn, you'd need +{}.
+Sinon : {}	Otherwise: {}
+Compo la plus proche : {}	Closest comp: {}
+Piste, rien de sûr : {}	Lead, not certain: {}
+{}, {} clé sur {}	{}, {} key of {}
+{}, {} clés sur {}	{}, {} keys of {}
+{w} clé sur {w}	{} key of {}
+{w} clés sur {w}	{} keys of {}
+Garde : {}	Keep: {}
+Lâche en premier : {}	Drop first: {}
+Combos possibles	Possible combos
+Trouvés en reliant ce que chaque carte produit et attend. Pas de statistiques de victoire derrière.	Found by linking what each card produces and wants. Not based on win statistics.
+{}  · tu en as {} sur {}	{}  · you have {} of {}
+{}  · tu en as {}	{}  · you have {}
+à toi	yours
+À toi	Yours
+Il manque : {}	Missing: {}
+Chrono du tour {} : à prendre si on te les propose	Timewarp on turn {}: take these if offered
+Pistes du moteur	Engine leads
+En plus des compos connues : croisements de familles et de mécaniques possibles dans cette partie. Pas de statistiques de victoire derrière.	Beyond the known comps: mixes of tribes and mechanics possible in this game. Not based on win statistics.
+Touche pour mettre à jour	Tap to update
+Apprendre : tutos et exercices	Learn: lessons and exercises
+Combat en cours	Fight in progress
+Combat en cours. Les conseils reviennent à la taverne.	Fight in progress. Advice returns in the tavern.
+Chargement des compos…	Loading comps…
+Le conseil arrive au premier tour.	Advice starts on the first turn.
+Choix à faire : {}	Choice to make: {}
+Choix à faire	Choice to make
+À prendre en taverne	Worth taking in the tavern
+Rien d'indispensable en vente	Nothing essential in the shop
+C'est plutôt le moment de monter la taverne.	It's rather time to level the tavern.
+Aucune carte ne fait avancer tes compos : actualise si tu as l'or.	No card moves your comps forward: refresh if you have the gold.
+Effet : {}	Effect: {}
+{} % des joueurs avec ton héros montent au tour {}.	{}% of players with your hero level on turn {}.
+{} % des joueurs avec {} montent au tour {}.	{}% of players with {} level on turn {}.
+{} % des joueurs {} montent au tour {}.	{}% of players {} level on turn {}.
+{} % des joueurs montent au tour {}.	{}% of players level on turn {}.
+Écart de placement : {} en faveur de la montée.	Placement gap: {} in favour of levelling.
+Écart de placement : {} en faveur de l'attente.	Placement gap: {} in favour of waiting.
+Écart de placement : {} en faveur de {}.	Placement gap: {} in favour of {}.
+Rythme habituel : {}	Usual pace: {}
+Voir le graphique	See the chart
+Difficulté	Difficulty
+Facile	Easy
+Moyen	Medium
+Difficile	Hard
+facile	easy
+moyen	medium
+difficile	hard
+Mon héros	My hero
+Placement	Placement
+Mes cartes	My cards
+Trier par	Sort by
+Retour aux compos	Back to comps
+Va vers cette compo : {}	Go for this comp: {}
+Piste, reste flexible : {}	Lead, stay flexible: {}
+Compo la plus proche de ton plateau	Comp closest to your board
+Compos indisponibles. Vérifie la connexion.	Comps unavailable. Check your connection.
+Fermer les filtres	Close filters
+Filtres ({})	Filters ({})
+Filtrer	Filter
+Aucune compo ne correspond à ces filtres.	No comp matches these filters.
+Triées par placement.	Sorted by placement.
+Triées selon tes cartes.	Sorted by your cards.
+Triées pour {}.	Sorted for {}.
+{} compos masquées.	{} comps hidden.
+1 compos masquées.	1 comp hidden.
+Garde 3 or pour acheter : {} fois au maximum.	Keep 3 gold to buy: {} times at most.
+Garde 3 or pour acheter {} : {} fois au maximum.	Keep 3 gold to buy {}: {} times at most.
+avec {} or	with {} gold
+: ton héros	: your hero
+Conseillée pour ton héros, {} clé sur {}	Suggested for your hero, {} key of {}
+Conseillée pour ton héros, {} clés sur {}	Suggested for your hero, {} keys of {}
+Conseillée pour ton héros	Suggested for your hero
+Famille pas encore vue	Tribe not seen yet
+Tu as {} cartes clés sur {}. Il manque : {}	You have {} key cards of {}. Missing: {}
+Tu as {} cartes clés sur {}	You have {} key cards of {}
+Cartes clés	Key cards
+Compléments	Add-ons
+À faire tourner	Cycle
+Quand s'engager	When to commit
+combos et croisements	combos and mixes
+Le chiffre est la place moyenne : plus bas, c'est mieux. Touche le rond d'une compo (3 au maximum) pour repérer ses cartes en taverne. Stats Firestone.	The number is the average place: lower is better. Tap a comp's circle (3 at most) to spot its cards in the tavern. Stats from Firestone.
+Aucun combat pour l'instant.	No fights yet.
+Tour {} contre {} : {}	Turn {} vs {}: {}
+Prévu : {}	Expected: {}
+Tu achètes {}	You buy {}
+Tu vends {}	You sell {}
+Tu montes en taverne ★{}	You level to tavern ★{}
+Tu actualises	You refresh
+Tu gèles la taverne	You freeze the tavern
+Tu joues {} sur {}	You play {} on {}
+Tu joues {}	You play {}
+Tu actives {} sur {}	You trigger {} on {}
+Tu actives {}	You trigger {}
+Tu choisis {}	You pick {}
+Tu utilises ton pouvoir sur {}	You use your power on {}
+Tu utilises ton pouvoir	You use your power
+Vendre {} : {}	Sell {}: {}
+Vendre {}	Sell {}
+Acheter {} : {}	Buy {}: {}
+Acheter {}	Buy {}
+Monter en ★{} : {}	Level to ★{}: {}
+Monter en ★{}	Level to ★{}
+Utiliser ton pouvoir : {}	Use your power: {}
+Utiliser ton pouvoir	Use your power
+Geler pour {} : {}	Freeze for {}: {}
+Geler pour {}	Freeze for {}
+Geler la taverne	Freeze the tavern
+Actualiser : {}	Refresh: {}
+Actualiser	Refresh
+Garder ton plateau	Keep your board
+Bon coup	Good move
+Correct	Fine
+Discutable	Debatable
+À revoir	Rethink
+Pas d'avis sur ce coup.	No opinion on this move.
+Poser une carte ne coûte pas d'or.	Playing a card costs no gold.
+Effet activé : le moteur ne juge pas ce type de coup.	Effect triggered: the engine doesn't judge this kind of move.
+Pas assez de données pour juger ce coup.	Not enough data to judge this move.
+Pas d'avis sur cette vente.	No opinion on this sale.
+Posée puis revendue : tu gardes l'effet et tu récupères 1 or.	Played then sold: you keep the effect and get 1 gold back.
+C'est dans le meilleur plan trouvé, ou tout près.	It's in the best plan found, or very close.
+Ça se défend. Le moteur préférait {}.	Reasonable. The engine preferred to {}.
+Le moteur voyait mieux : {}.	The engine saw better: {}.
+Gros écart : le moteur aurait choisi de {}.	Big gap: the engine would have chosen to {}.
+Gros écart : le moteur aurait choisi d'{}.	Big gap: the engine would have chosen to {}.
+À garder : {}.	Worth keeping: {}.
+C'était {} % des stats de ton plateau. Vendre un si gros serviteur se paie au combat suivant.	It was {}% of your board's stats. Selling such a big minion hurts in the next fight.
+Gros serviteur vendu, mais ton plateau est aussi fort à la fin du tour.	Big minion sold, but your board is just as strong at the end of the turn.
+Ça se défend : {} semblait meilleur.	Reasonable: {} looked better.
+Ça se défend.	Reasonable.
+Achetée pour nourrir {} : c'est l'idée de ce plateau.	Bought to feed {}: that's the idea of this board.
+Achetée pour son effet puis revendue. Ça se défend.	Bought for its effect then sold. Reasonable.
+Tu complètes un triple.	You complete a triple.
+Tu fais le coup conseillé juste après : l'ordre change peu de chose.	You make the suggested move right after: the order changes little.
+Tu fais l'essentiel du plan pendant ce tour.	You do most of the plan during this turn.
+Le moteur préférait {}.	The engine preferred to {}.
+Monter se défend ici.	Levelling is reasonable here.
+Tu fais de la place : ça se défend.	You make room: reasonable.
+Ça se défend : tu gagnes le combat qui suit.	Reasonable: you win the next fight.
+Ça se défend : tu étais favori au combat suivant.	Reasonable: you were the favourite in the next fight.
+Pas d'avis sur ce choix.	No opinion on this choice.
+Meilleure option selon les données, ou tout près.	Best option according to the data, or very close.
+Dernier combat : les anciennes versions n'enregistraient pas ses chances.	Last fight: older versions didn't record its odds.
+Pas de chances calculées pour ce combat.	No odds computed for this fight.
+Chances avant le combat : {} % de victoire, {} % d'égalité, {} % de défaite.	Odds before the fight: {}% win, {}% tie, {}% loss.
+Tu étais favori : c'est surtout de la malchance.	You were the favourite: mostly bad luck.
+Tu n'étais pas favori : belle victoire chanceuse.	You weren't the favourite: a nice lucky win.
+Un autre ordre montait à {} % de victoire : {}. Ça se voit surtout après coup, une fois le plateau adverse connu.	Another order reached {}% to win: {}. This mostly shows in hindsight, once the opponent's board is known.
+Tu avais encore {} or non dépensés.	You still had {} gold unspent.
+Plus de moment clé après	No key moment after this
+Pas de moment clé avant	No key moment before this
+Que jouerais-tu ?	What would you play?
+Cette partie a été enregistrée avant la version 1.13 : ses coups ne sont pas détaillés. Les prochaines le seront.	This game was recorded before version 1.13: its moves aren't detailed. The next ones will be.
+Tes chances à chaque combat	Your odds in each fight
+Trait blanc : ta part des stats sur les deux plateaux.	White line: your share of the stats on both boards.
+Moments clés	Key moments
+Tour {} : {}	Turn {}: {}
+Tes coups : {} bons, {} corrects, {} discutables, {} à revoir. C'est l'avis du moteur, pas une vérité.	Your moves: {} good, {} fine, {} debatable, {} to rethink. That's the engine's opinion, not the truth.
+Rejouer le tour {}	Replay turn {}
+Rejouer coup par coup	Replay move by move
+Depuis le début	From the start
+Rejouer	Replay
+Début	Start
+l'ordre des serviteurs	minion order
+or non dépensé	unspent gold
+montée de taverne	tavern level-up
+choix de carte	card choice
+triple manqué	missed triple
+carte manquée	missed card
+un coup à revoir	a move to rethink
+ton plateau décolle	your board takes off
+belle série	nice streak
+combat volé	stolen fight
+plateau trop faible	board too weak
+Combat du tour {} non détaillé.	Turn {} fight not detailed.
+Tour {}, contre {}	Turn {}, against {}
+Chances non enregistrées par les anciennes versions.	Odds not recorded by older versions.
+Chances non calculées pour ce combat.	Odds not computed for this fight.
+Son plateau	Their board
+Ton plateau	Your board
+Ordre qui montait à {} %	Order that reached {}%
+Non enregistré.	Not recorded.
+Achat	Buy
+Vente	Sell
+Posée	Played
+Effet	Effect
+Choix	Pick
+Actu.	Roll
+Moins	Less
+Tout voir	Show all
+Adversaire : {}	Opponent: {}
+Cartes proposées	Cards offered
+Plateau adverse non enregistré.	Opponent's board not recorded.
+Taverne vide.	Empty tavern.
+À toi de jouer	Your turn to play
+Aucun serviteur.	No minions.
+Or {}/{}  ·  {} PV  ·  Taverne ★{}  ·  Monter : {} or  ·  {} en main	Gold {}/{}  ·  {} HP  ·  Tavern ★{}  ·  Level: {} gold  ·  {} in hand
+Or {}/{}  ·  {} PV  ·  Taverne ★{}  ·  Monter : {} or	Gold {}/{}  ·  {} HP  ·  Tavern ★{}  ·  Level: {} gold
+Or {}/{}  ·  {} PV  ·  Taverne ★{}  ·  {} en main	Gold {}/{}  ·  {} HP  ·  Tavern ★{}  ·  {} in hand
+Or {}/{}  ·  {} PV  ·  Taverne ★{}	Gold {}/{}  ·  {} HP  ·  Tavern ★{}
+Chargement des cartes et des stats…	Loading cards and stats…
+Plan du moteur	Engine's plan
+Pourquoi	Why
+Sur la partie : {} bons coups, {} corrects, {} discutables, {} à revoir.	Over the game: {} good moves, {} fine, {} debatable, {} to rethink.
+Avis donné avec ce que tu voyais à ce moment-là. C'est une estimation, pas une vérité.	Based on what you could see at that moment. It's an estimate, not the truth.
+Comprendre : {}	Understand: {}
+Chargement…	Loading…
+Tour {} de ta partie avec {}. Quelle est ta première action ?	Turn {} of your game with {}. What is your first action?
+Oui, comme le moteur.	Yes, same as the engine.
+Le moteur aurait plutôt choisi : {}.	The engine would rather have picked: {}.
+Dans ta partie : {}.	In your game: {}.
+Voir la suite de la partie	See the rest of the game
+Lire	Play
+Clé ›	Key ›
+« Tour	« Turn
+‹ Coup	‹ Move
+Lecture	Play
+Coup ›	Move ›
+Tour »	Turn »
+Moment clé ›	Key moment ›
+Tour précédent	Previous turn
+Coup précédent	Previous move
+Coup suivant	Next move
+Tour suivant	Next turn
+Moment clé suivant	Next key moment
+Combats : {}	Fights: {}
+Tour {} contre {} : {} avec {} % de chances.	Turn {} vs {}: {} with a {}% chance.
+Pas encore de combat simulé.	No simulated fight yet.
+{} : {} points sur {} combats, {} attendus.	{}: {} points over {} fights, {} expected.
+{} : {} point sur {} combats, {} attendus.	{}: {} point over {} fights, {} expected.
+{} : {} points sur {} combats, {} attendu.	{}: {} points over {} fights, {} expected.
+{} : {} point sur {} combats, {} attendu.	{}: {} point over {} fights, {} expected.
+Très chanceux	Very lucky
+Plutôt chanceux	Rather lucky
+Variance normale	Normal variance
+Plutôt malchanceux	Rather unlucky
+Très malchanceux	Very unlucky
+{} cartes clés sur {} vues. Jamais vues : {}	{} key cards of {} seen. Never seen: {}
+{} cartes clés sur {} vues.	{} key cards of {} seen.
+{} cartes clés sur {} vues	{} key cards of {} seen
+Cartes clés proposées {} fois, {} attendues.	Key cards offered {} times, {} expected.
+Les bases, {} sur {}	The basics, {} of {}
+Exercices tirés de tes parties	Exercises from your games
+Recherche des coups à revoir…	Looking for moves to rethink…
+Joue une partie avec le tracker : tes coups discutables deviendront des exercices.	Play a game with the tracker: your debatable moves will become exercises.
+Bien vu.	Well spotted.
+Pas tout à fait.	Not quite.
+Leçon suivante : {}	Next lesson: {}
+Dépenser tout son or	Spending all your gold
+L'or ne se garde pas : ce que tu ne dépenses pas est perdu au tour suivant.	Gold doesn't carry over: what you don't spend is lost next turn.
+Tu as 3 or au tour 1, puis 1 de plus à chaque tour, jusqu'à 10.	You have 3 gold on turn 1, then 1 more each turn, up to 10.
+Avant de cliquer, cherche la suite d'actions qui tombe juste : 7 or, c'est deux serviteurs et une actualisation.	Before clicking, find the sequence that adds up: 7 gold is two minions and one refresh.
+Tu as 7 or et aucune carte ne presse. Quelle dépense ne gaspille rien ?	You have 7 gold and no urgent card. Which spending wastes nothing?
+2 achats et 1 actualisation	2 buys and 1 refresh
+2 achats, puis fin du tour	2 buys, then end the turn
+1 achat et 3 actualisations	1 buy and 3 refreshes
+3 + 3 + 1 = 7. Avec deux achats seuls tu perds 1 or ; avec un seul achat il te reste 1 or, et tu n'as qu'un serviteur.	3 + 3 + 1 = 7. With only two buys you lose 1 gold; with a single buy you have 1 gold left, and just one minion.
+Quand monter la taverne	When to level the tavern
+Monter coûte de la force maintenant pour voir de meilleures cartes ensuite.	Levelling costs strength now to see better cards later.
+Le prix baisse de 1 à chaque tour où tu attends.	The price drops by 1 each turn you wait.
+Monte quand la taverne ne propose rien de fort et que tes PV te permettent de perdre un combat.	Level when the shop offers nothing strong and your HP lets you lose a fight.
+Il te reste 8 PV et tu pars perdant au prochain combat. Monter prend tout ton or. Que faire ?	You have 8 HP left and you're the underdog next fight. Levelling takes all your gold. What do you do?
+Renforcer ton plateau d'abord	Strengthen your board first
+Monter quand même	Level anyway
+Garder ton or	Keep your gold
+Un meilleur niveau ne sert à rien si tu es éliminé avant d'en profiter.	A better tier is useless if you're out before you can enjoy it.
+Faire de l'éco au début	Early economy
+Un serviteur coûte 3 or et se revend 1 : il a donc coûté 2 or.	A minion costs 3 gold and sells for 1: so it really cost 2 gold.
+Une carte qui donne quelque chose à la vente coûte encore moins cher.	A card that gives something when sold costs even less.
+Ces cartes valent surtout au début, quand chaque or compte. Plus tard, elles prennent une place.	These cards matter mostly early, when every gold counts. Later, they take up a slot.
+Deux petits serviteurs sont en vente. L'un donne un jeton à revendre. Lequel laisse le plus d'or ?	Two small minions are in the shop. One gives a token to sell. Which one leaves you more gold?
+Celui qui donne un jeton	The one giving a token
+Les deux pareil	Both the same
+Celui qui a le plus d'attaque	The one with more attack
+Le jeton se revend 1 or de plus : c'est un tiers d'achat gagné.	The token sells for 1 extra gold: that's a third of a buy earned.
+Paires et triples	Pairs and triples
+Trois copies donnent un doré, et le poser permet de découvrir une carte du niveau au-dessus.	Three copies make a golden, and playing it discovers a card one tier up.
+Garde tes paires tant que la place le permet.	Keep your pairs as long as you have room.
+Si tu peux monter et poser le doré au même tour, monte d'abord : la découverte sera d'un niveau plus haut.	If you can level and play the golden on the same turn, level first: the discover will be one tier higher.
+Tu es en ★3, avec un doré en main et assez d'or pour monter. Quel ordre ?	You're on ★3 with a golden in hand and enough gold to level. Which order?
+Monter, puis poser le doré	Level, then play the golden
+Poser le doré, puis monter	Play the golden, then level
+L'ordre ne change rien	The order doesn't matter
+En ★4, la récompense propose des cartes ★5. En ★3, elle aurait proposé des ★4.	On ★4, the reward offers ★5 cards. On ★3, it would have offered ★4.
+Actualiser ou acheter	Refresh or buy
+Actualiser coûte 1 or et ne vaut rien s'il ne te reste pas de quoi acheter.	A refresh costs 1 gold and is worthless if you can't buy afterwards.
+Garde donc 3 or tant que tu cherches un serviteur.	So keep 3 gold as long as you're looking for a minion.
+Compare la meilleure carte en vente à ce que tu espères trouver : l'appli donne cette chance dans « Trouver mieux ».	Compare the best card in the shop with what you hope to find: the app gives that chance under "Look for these when refreshing".
+Tu as 5 or et rien de bon en vente. Combien d'actualisations en gardant un achat possible ?	You have 5 gold and nothing good in the shop. How many refreshes while still able to buy?
+5 − 3 = 2. À la troisième actualisation, tu ne pourrais plus acheter.	5 − 3 = 2. On the third refresh, you could no longer buy.
+Quand geler	When to freeze
+Geler garde la même taverne au tour suivant, sans rien payer.	Freezing keeps the same shop next turn, for free.
+Tu renonces en échange à une taverne toute neuve.	In exchange you give up a brand new shop.
+Gèle pour une carte qui change ton plan (triple, carte clé), pas pour une carte moyenne.	Freeze for a card that changes your plan (triple, key card), not for an average one.
+La troisième copie de ton triple est en vente, et tu n'as plus d'or. Que faire ?	The third copy of your triple is in the shop, and you're out of gold. What do you do?
+Geler	Freeze
+Finir le tour sans rien faire	End the turn without doing anything
+Vendre tout ton plateau	Sell your whole board
+Au tour suivant, elle sera encore là et tu pourras finir ton triple.	Next turn it will still be there and you can finish your triple.
+Quoi vendre	What to sell
+Le plateau a 7 places : un serviteur moyen finit par en bloquer un bon.	The board has 7 slots: an average minion ends up blocking a good one.
+Vends d'abord celui qui ne grossit pas et ne sert aucun autre.	First sell the one that doesn't grow and helps no other.
+Un petit serviteur qui déclenche tes effets peut valoir plus qu'un gros corps seul.	A small minion that triggers your effects can be worth more than a big lone body.
+Ton plateau est plein. Lequel vendre en premier ?	Your board is full. Which one do you sell first?
+Un 4/4 sans effet, seul de sa famille	A 4/4 with no effect, alone in its tribe
+Un 2/3 qui grossit chaque tour	A 2/3 that grows every turn
+La moitié d'une paire de cartes clés	Half of a pair of key cards
+Il n'apporte rien aux autres et sera vite dépassé.	It brings nothing to the others and will soon be outclassed.
+Bien choisir une découverte	Choosing a discover well
+Pose-toi trois questions : est-ce un triple ? une carte clé ? un gain tout de suite ?	Ask yourself three questions: is it a triple? a key card? an immediate gain?
+La plus grosse carte n'est pas toujours la meilleure : elle doit aller avec ton plateau.	The biggest card isn't always the best: it has to fit your board.
+Si tu es en danger, prends ce qui aide au prochain combat.	If you're in danger, take what helps in the next fight.
+Tu as 5 PV. Que privilégier dans une découverte ?	You have 5 HP. What do you favour in a discover?
+Ce qui te renforce dès ce combat	What makes you stronger this very fight
+Une carte qui grossit lentement	A card that grows slowly
+Une carte éco	An economy card
+Avec 5 PV, tu n'auras peut-être pas le temps d'en profiter plus tard.	With 5 HP, you may not have time to benefit later.
+Placer ses serviteurs	Positioning your minions
+Tes serviteurs attaquent de gauche à droite.	Your minions attack from left to right.
+Mets à gauche ceux qui veulent frapper tôt, et à droite ceux à protéger.	Put those that want to hit early on the left, and those to protect on the right.
+Une Provocation attire les coups : place-la loin des serviteurs que tu ne veux pas voir touchés par un Cleave.	A Taunt draws attacks: place it away from the minions you don't want hit by a Cleave.
+Où mettre un serviteur fragile qui renforce les autres pendant le combat ?	Where do you put a fragile minion that buffs others during combat?
+Tout à gauche	Far left
+La place ne compte pas	Position doesn't matter
+À droite, il attaque en dernier et risque moins de mourir en frappant.	On the right, it attacks last and is less likely to die attacking.
+Force tout de suite ou plus tard	Strength now or later
+Tempo : être fort maintenant. Scaling : grossir tour après tour.	Tempo: being strong now. Scaling: growing turn after turn.
+Beaucoup de PV : tu peux investir dans le scaling. Peu de PV : il faut du tempo.	Lots of HP: you can invest in scaling. Low HP: you need tempo.
+Perdre un combat de peu coûte moins cher que d'arriver faible en fin de partie.	Losing a fight narrowly costs less than reaching the late game weak.
+Tour 5, 35 PV, deux cartes possibles. Laquelle regarder en premier ?	Turn 5, 35 HP, two possible cards. Which one do you look at first?
+Celle qui grossit à chaque tour	The one that grows every turn
+Celle qui gagne juste ce combat	The one that just wins this fight
+La moins chère	The cheapest
+Avec 35 PV et beaucoup de tours devant toi, une carte qui grossit a le temps de payer.	With 35 HP and many turns ahead, a growing card has time to pay off.
+Passer la seconde au milieu	Shifting gears mid-game
+Du tour 6 au tour 9, les plateaux doublent presque à chaque tour. Acheter de bons corps ne suffit plus.	From turn 6 to turn 9, boards almost double every turn. Buying good bodies is no longer enough.
+Il te faut un moteur : une carte qui donne des stats chaque tour, à toute une famille si possible.	You need an engine: a card that gives stats every turn, to a whole tribe if possible.
+Regarde « Cap pour grossir » : si ta croissance est loin du besoin, cherche un moteur avant tout le reste.	Look at "My plan": if your growth is far from what you need, look for an engine before anything else.
+Tour 7, tu es dans le rythme mais rien ne grossit sur ton plateau. Que chercher ?	Turn 7, you're on pace but nothing grows on your board. What do you look for?
+Un moteur pour ta famille	An engine for your tribe
+Le plus gros corps en vente	The biggest body in the shop
+Un gros corps aide un combat. Un moteur aide tous les suivants, et c'est au tour 7 qu'il faut le trouver.	A big body helps one fight. An engine helps every following one, and turn 7 is when to find it.
+S'engager dans une compo	Committing to a comp
+Au début, prends les meilleures cartes, sans te forcer à suivre une famille.	Early on, take the best cards without forcing a tribe.
+Engage-toi quand tu as une carte clé et deux ou trois soutiens.	Commit when you have a key card and two or three supports.
+Vérifie que la famille est dans la partie et que les autres ne prennent pas toutes ses cartes.	Check that the tribe is in the game and that others aren't taking all its cards.
+Tour 4, un Dragon correct et rien d'autre. Que faire ?	Turn 4, a decent Dragon and nothing else. What do you do?
+Rester flexible	Stay flexible
+Ne plus acheter que des Dragons	Buy only Dragons from now on
+Vendre le Dragon	Sell the Dragon
+Une seule carte moyenne ne fait pas une compo. Attends une carte clé.	A single average card doesn't make a comp. Wait for a key card.
+Lire l'adversaire	Reading the opponent
+Regarde le dernier plateau de ton prochain adversaire avant de dépenser ton dernier or.	Look at your next opponent's last board before spending your last gold.
+Plus ce plateau est ancien, plus il a dû changer.	The older that board, the more it must have changed.
+Contre un adversaire faible, profite-en pour monter ou investir.	Against a weak opponent, take the chance to level or invest.
+Tu gagnes à 90 % contre le plateau vu au dernier tour. Bon moment pour…	You win 90% against the board seen last turn. A good time to…
+Monter la taverne	Level the tavern
+Vendre pour acheter du tempo	Sell to buy tempo
+Geler une carte moyenne	Freeze an average card
+Tu peux te permettre un tour plus faible, donc autant investir.	You can afford a weaker turn, so you might as well invest.

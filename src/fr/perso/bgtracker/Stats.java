@@ -32,7 +32,7 @@ class Stats {
             try { loadHeroes(c); } catch (Throwable t) { err.append("héros : ").append(t).append('\n'); }
             version++; done.run();
             try { loadNames(c); } catch (Throwable t) { err.append("noms : ").append(t).append('\n'); }
-            version++;
+            version++; done.run();
             try { loadComps(c); } catch (Throwable t) { err.append("compos : ").append(t).append('\n'); }
             try { Tavern.parse(text(cached(c, "tavern.json", BASE + "api/bgs/hero-stats-v3/mmr-100/last-patch/tavern-stats.gz.json", 12 * H))); } catch (Throwable t) { err.append("taverne : ").append(t).append('\n'); }
             try { Advisor.parse(text(cached(c, "cardstats.json", BASE + "api/bgs/card-stats/mmr-100/last-patch/overview-from-hourly.gz.json", 12 * H))); } catch (Throwable t) { err.append("cartes : ").append(t).append('\n'); }
@@ -142,21 +142,24 @@ class Stats {
     static String name(String id) { Info i = info.get(id); return i == null ? null : i.name; }
 
     /** Texte de carte lisible : sans balises ni marqueurs de mise en page. */
-    static String clean(String t) { return t.replaceAll("<[^>]*>", "").replace("[x]", "").replaceAll("[$#](?=\\d)", "").replaceAll("[\\s_\u00a0]+", " ").trim(); }
+    static String clean(String t) { return t.replaceAll("<[^>]*>", "").replace("[x]", "").replaceAll("\\{\\d+\\}", "X").replaceAll("[$#](?=\\d)", "").replaceAll("[\\s_\u00a0]+", " ").trim(); }
     static String race(String r) {
         String[] k = {"BEAST", "Bête", "PET", "Bête", "DEMON", "Démon", "DRAGON", "Dragon", "ELEMENTAL", "Élémentaire", "MECHANICAL", "Méca", "MECH", "Méca", "MURLOC", "Murloc",
                 "NAGA", "Naga", "PIRATE", "Pirate", "QUILBOAR", "Huran", "UNDEAD", "Mort-vivant", "ABERRATION", "Aberration", "ALL", "Tous types", "NEUTRAL", "Neutre"};
         for (int i = 0; i < k.length; i += 2) if (k[i].equalsIgnoreCase(r)) return k[i + 1];
         return "";
     }
+    /** Changement de langue : on recharge les noms de cartes. */
+    static void relabel(final Context c) { version++; if (info.isEmpty()) return; new Thread("noms") { @Override public void run() { try { loadNames(c.getApplicationContext()); } catch (Throwable t) { error = "noms : " + t; } version++; } }.start(); }
+    private static synchronized void loadNames(Context c) throws Exception { names(c); }
     private static int number(JsonReader r) throws IOException { if (r.peek() == JsonToken.NUMBER) return (int) r.nextDouble(); r.skipValue(); return 0; }
     private static String string(JsonReader r) throws IOException { if (r.peek() == JsonToken.STRING) return r.nextString(); r.skipValue(); return ""; }
-    private static void loadNames(Context c) throws Exception {
-        File f = new File(c.getFilesDir(), "cards.tsv");
+    private static void names(Context c) throws Exception {
+        File f = new File(c.getFilesDir(), Lang.en() ? "cards-en.tsv" : "cards.tsv");
         if (!f.exists() || System.currentTimeMillis() - f.lastModified() > 72 * H) {
             try {
                 File t = new File(c.getFilesDir(), "cards.tmp"); Writer w = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(t), "UTF-8"));
-                JsonReader r = new JsonReader(new InputStreamReader(open("https://api.hearthstonejson.com/v1/latest/frFR/cards.json"), "UTF-8"));
+                JsonReader r = new JsonReader(new InputStreamReader(open("https://api.hearthstonejson.com/v1/latest/" + (Lang.en() ? "enUS" : "frFR") + "/cards.json"), "UTF-8"));
                 try {
                     r.beginArray();
                     while (r.hasNext()) {

@@ -17,7 +17,7 @@ class Ui {
     static final boolean MAC = "Mac".equals(android.os.Build.MODEL);
     static int dp(Context c, float v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
     static TextView text(Context c, CharSequence s, float sp, int color, boolean bold) {
-        TextView t = new TextView(c); t.setText(s); t.setTextSize(sp); t.setTextColor(color);
+        TextView t = new TextView(c); t.setText(s instanceof android.text.SpannableString ? s : Lang.tr(s)); t.setTextSize(sp); t.setTextColor(color);
         t.setTypeface(font(c, bold ? 1 : 0)); return t;
     }
     private static final Typeface[] FONTS = new Typeface[3];

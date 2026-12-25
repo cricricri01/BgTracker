@@ -27,7 +27,7 @@ class TavernPanel {
     private void draw() {
         String k = hero + turn + "/" + tier + "/" + hp + "/" + stay + "/" + view + "/" + picked + "/" + Stats.version + room + (advice == null ? "" : advice.why + "" + advice.score); if (k.equals(key)) return; key = k;
         root.removeAllViews(); LinearLayout h = Ui.box(c, LinearLayout.HORIZONTAL); h.setGravity(Gravity.CENTER_VERTICAL);
-        h.addView(Ui.text(c, "Quand monter la taverne ?", 16, Ui.TXT, true), Ui.lp(0, -2, 1)); TextView x = Ui.text(c, "✕", 18, Ui.TXT, true); x.setGravity(Gravity.CENTER); x.setContentDescription("Fermer"); x.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { close(); } });
+        h.addView(Ui.text(c, "Quand monter la taverne ?", 16, Ui.TXT, true), Ui.lp(0, -2, 1)); TextView x = Ui.text(c, "✕", 18, Ui.TXT, true); x.setGravity(Gravity.CENTER); x.setContentDescription(Lang.tr("Fermer")); x.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { close(); } });
         h.addView(x, Ui.lp(Ui.dp(c, 48), Ui.dp(c, 48), 0)); root.addView(h);
         if (Tavern.all == null && Tavern.heroes.isEmpty()) { root.addView(Ui.text(c, Stats.error.contains("taverne") ? "Statistiques indisponibles. Vérifie la connexion, puis redémarre le tracker." : "Chargement des statistiques…", 13, Ui.DIM, false)); return; }
         Tavern.Advice a = advice;
@@ -46,7 +46,7 @@ class TavernPanel {
                 TavernChart.paint(new TavernChart.Pen() {
                     public void bar(float l, float t, float r, float b, float o, int col) { q.setStyle(Paint.Style.FILL); q.setColor(col); Path z = new Path(); o = Math.min(o, b - t); z.addRoundRect(new RectF(l, t, r, b), new float[]{o, o, o, o, 0, 0, 0, 0}, Path.Direction.CW); k.drawPath(z, q); }
                     public void line(float a, float b, float e, float f, float w, int col) { q.setStyle(Paint.Style.STROKE); q.setStrokeWidth(w); q.setColor(col); k.drawLine(a, b, e, f, q); }
-                    public void text(String s, float a, float b, float z, int col, boolean bold, int al) { q.setStyle(Paint.Style.FILL); q.setColor(col); q.setTextSize(z); q.setTypeface(bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT); q.setTextAlign(al == 0 ? Paint.Align.CENTER : Paint.Align.RIGHT); k.drawText(s, a, b, q); }
+                    public void text(String s, float a, float b, float z, int col, boolean bold, int al) { q.setStyle(Paint.Style.FILL); q.setColor(col); q.setTextSize(z); q.setTypeface(bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT); q.setTextAlign(al == 0 ? Paint.Align.CENTER : Paint.Align.RIGHT); k.drawText(Lang.tr(s), a, b, q); }
                 }, getWidth(), getHeight(), d, mine, all, now, picked);
             }
         };

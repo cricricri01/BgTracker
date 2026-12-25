@@ -8,8 +8,10 @@ class Replay {
     static class Card { String id, name; int atk, hp, cost = -1; boolean golden, spell; }
     static class Frame { int turn, index; String kind = "", id = "", name = "", to = ""; JSONObject raw, snap; List<Card> top = new ArrayList<Card>(), mine = new ArrayList<Card>(); int gold, maxGold, tier, hp; String foe = "", foeCard = ""; JSONObject fight; }
     static class Verdict { String label = "", text = "", lesson = ""; List<String> why = new ArrayList<String>(), plan = new ArrayList<String>(); int level; double loss = -1; Engine.Line best; Engine.Scale scale; } // level : 0 neutre, 1 bon, 2 correct, 3 discutable, 4 a revoir
-    static final int VERSION = 1;
-    final JSONObject game; final List<Frame> frames = new ArrayList<Frame>(); private final JSONObject names; private final Map<Frame, Verdict> done = new HashMap<Frame, Verdict>();
+    static final int VERSION = 2; /** Juge tous les coups et note la partie comme relue. */ void all() throws JSONException { for (Frame f : frames) judge(f); game.put("read", VERSION); }
+    final JSONObject game; final List<Frame> frames = new ArrayList<Frame>(); private final JSONObject names; private final Map<Frame, Verdict> done = new java.util.concurrent.ConcurrentHashMap<Frame, Verdict>();
+    /** Niveau deja calcule, 0 sinon : ne fait jamais attendre l'affichage. */
+    int level(Frame f) { Verdict v = done.get(f); return v == null ? 0 : v.level; }
 
     Replay(JSONObject g) {
         game = g; JSONObject n = g.optJSONObject("names"); names = n == null ? new JSONObject() : n;
@@ -53,7 +55,7 @@ class Replay {
     }
     static String word(int level) { return level == 1 ? "Bon coup" : level == 2 ? "Correct" : level == 3 ? "Discutable" : level == 4 ? "À revoir" : ""; }
     synchronized Verdict judge(Frame f) {
-        Verdict v = done.get(f); if (v != null) return v; v = new Verdict(); try { compute(f, v); } catch (Throwable t) { v.text = "Pas d'avis sur ce coup."; } v.label = word(v.level); if (f.raw != null && v.loss >= 0) try { f.raw.put("loss", Math.round(v.loss * 100) / 100.0); } catch (JSONException ignored) { } done.put(f, v); return v;
+        Verdict v = done.get(f); if (v != null) return v; v = new Verdict(); try { compute(f, v); temper(f, v); } catch (Throwable t) { v.text = "Pas d'avis sur ce coup."; } v.label = word(v.level); if (f.raw != null && v.loss >= 0) try { f.raw.put("loss", Math.round(v.loss * 100) / 100.0).put("lv", v.level); if (v.level == 4) f.raw.put("vt", v.text); else f.raw.remove("vt"); } catch (JSONException ignored) { } done.put(f, v); return v;
     }
     private void compute(Frame f, Verdict v) {
         if (f.kind.equals("fight")) { fight(f, v); return; }
@@ -70,7 +72,33 @@ class Replay {
         if (mine == null) { v.text = "Pas d'avis sur ce coup."; return; }
         v.loss = Math.max(0, e.best.value - mine); if (f.kind.equals("up") && a != null && a.percent >= 55 && f.hp > 1.5 * Engine.hit(f.turn)) v.loss = Math.min(v.loss, 1.2); // la plupart des joueurs montent ici : au pire discutable
         v.level = v.loss <= 0.45 ? 1 : v.loss <= 1.3 ? 2 : v.loss <= 2.6 ? 3 : 4; String first = lower(main(v));
-        v.text = v.level == 1 ? "C'est dans le meilleur plan trouvé, ou tout près." : v.level == 2 ? "Ça se défend. Le moteur préférait " + first + "." : v.level == 3 ? "Le moteur voyait mieux : " + first + "." : "Gros écart : le moteur aurait choisi de " + first + "."; if (f.kind.equals("sell") && e.guard.containsKey(Engine.base(f.id))) { v.level = Math.max(3, v.level); v.text = "À garder : " + e.guard.get(Engine.base(f.id)) + "."; } if (f.kind.equals("sell") && f.turn >= 8 && v.level > 1) { double all = 0, one = 0; for (Card c : f.mine) { all += c.atk + c.hp; if (c.id.equals(f.id)) one = Math.max(one, c.atk + c.hp); } if (one > 0.18 * all && one > 1.3 * all / Math.max(1, f.mine.size())) { v.level = Math.max(3, v.level); v.text = String.format(Locale.FRANCE, "C'était %.0f %% des stats de ton plateau. Vendre un si gros serviteur se paie au combat suivant.", 100 * one / all); } } v.lesson = lesson(f, e, s);
+        v.text = v.level == 1 ? "C'est dans le meilleur plan trouvé, ou tout près." : v.level == 2 ? "Ça se défend. Le moteur préférait " + first + "." : v.level == 3 ? "Le moteur voyait mieux : " + first + "." : "Gros écart : le moteur aurait choisi " + ("aeiouyé".indexOf(first.charAt(0)) >= 0 ? "d'" : "de ") + first + "."; if (f.kind.equals("sell") && e.guard.containsKey(Engine.base(f.id))) { v.level = Math.max(3, v.level); v.text = "À garder : " + e.guard.get(Engine.base(f.id)) + "."; } if (f.kind.equals("sell") && f.turn >= 8 && v.level > 1) { double all = 0, one = 0; for (Card c : f.mine) { all += c.atk + c.hp; if (c.id.equals(f.id)) one = Math.max(one, c.atk + c.hp); } if (one > 0.18 * all && one > 1.3 * all / Math.max(1, f.mine.size())) { v.level = Math.max(3, v.level); v.text = String.format(Locale.FRANCE, "C'était %.0f %% des stats de ton plateau. Vendre un si gros serviteur se paie au combat suivant.", 100 * one / all); } } v.lesson = lesson(f, e, s);
+    }
+    /** Coups suivants du meme tour. */
+    private List<Frame> after(Frame f) { List<Frame> r = new ArrayList<Frame>(); for (int i = frames.indexOf(f) + 1; i > 0 && i < frames.size() && frames.get(i).turn == f.turn; i++) r.add(frames.get(i)); return r; }
+    private static boolean same(Engine.Step q, Frame x) { return q.kind.equals(x.kind) && (!q.kind.equals("buy") && !q.kind.equals("sell") || Engine.base(q.id).equals(Engine.base(x.id))); }
+    private static void soft(Verdict v, int max, String text) { if (v.level <= max) return; v.level = max; v.text = text; }
+    /** Le moteur ne voit qu'un instant. On relit son reproche avec la suite du tour, le combat et le resultat : il ne reste que ce qui tient debout. */
+    private void temper(Frame f, Verdict v) {
+        if (v.level < 2 || f.kind.equals("fight") || f.snap == null) return; int place = game.optInt("place"); JSONObject x = game.optJSONObject("turns").optJSONObject("" + f.turn).optJSONObject("fight"); int res = x == null ? 0 : x.optInt("result"); double won = x == null ? -1 : x.optDouble("won", -1); double kept = 0, had = 0; { JSONArray b = game.optJSONObject("turns").optJSONObject("" + f.turn).optJSONArray("board"); for (int i = 0; b != null && i < b.length(); i++) { String[] p = b.optString(i).split("[ /]"); if (p.length > 2) kept += Integer.parseInt(p[1]) + Integer.parseInt(p[2]); } for (Card c : f.mine) had += c.atk + c.hp; }
+        if (f.kind.equals("sell") && v.text.startsWith("C'était ") && kept >= 0.95 * had) { v.loss = Math.min(v.loss, 1); v.level = 2; v.text = "Gros serviteur vendu, mais ton plateau est aussi fort à la fin du tour."; return; }
+        boolean guard = v.text.startsWith("À garder") || v.text.startsWith("C'était "), fine = res > 0 || won >= 55;
+        if (f.kind.equals("pick")) { if (place > 0 && place <= 2) soft(v, 2, "Ça se défend : " + v.text.substring(0, 1).toLowerCase(Locale.FRANCE) + v.text.substring(1)); else if (v.loss < 1.6 || fine) soft(v, 3, v.text); return; }
+        List<Frame> next = after(f); String me = name(f.id);
+        if (f.kind.equals("buy")) {
+            for (Frame y : next) if ((y.kind.equals("act") || y.kind.equals("play")) && y.to.length() > 0 && (y.to.equals(f.name) || y.to.equals(me)) && !Engine.base(y.id).equals(Engine.base(f.id))) { v.loss = Math.min(v.loss, 0.4); v.level = 1; v.text = "Achetée pour nourrir " + name(y.id) + " : c'est l'idée de ce plateau."; return; }
+            for (Frame y : next) if (y.kind.equals("sell") && Engine.base(y.id).equals(Engine.base(f.id))) { v.loss = Math.min(v.loss, 1); soft(v, 2, "Achetée pour son effet puis revendue. Ça se défend."); }
+            Integer own = f.snap.optJSONObject("m") == null ? null : f.snap.optJSONObject("m").optInt(f.id); if (own != null && own >= 2) { v.loss = 0; v.level = 1; v.text = "Tu complètes un triple."; return; }
+        }
+        if (v.best != null && !guard) { Engine.Step first = null; int n = 0, did = 0; for (Engine.Step q : v.best.steps) { if (q.kind.equals("sell")) continue; if (first == null) first = q; n++; for (Frame y : next) if (same(q, y)) { did++; break; } }
+            if (first != null) for (Frame y : next) if (same(first, y) && !(f.kind.equals("roll") && first.kind.equals("buy"))) { v.loss = Math.min(v.loss, 0.45); v.level = 1; v.text = "Tu fais le coup conseillé juste après : l'ordre change peu de chose."; return; } if (n > 1 && did * 2 >= n) { v.loss = Math.min(v.loss, 1.2); soft(v, 2, "Tu fais l'essentiel du plan pendant ce tour."); } }
+        String pref = v.best == null ? "" : " Le moteur préférait " + lower(main(v)) + ".";
+        if (f.kind.equals("up")) { double pc = game.optJSONObject("turns").optJSONObject("" + f.turn).optDouble("pct", -1); boolean ahead = v.scale != null && v.scale.level <= 1; if (pc >= 35 || ahead || fine) soft(v, 2, "Monter se défend ici." + pref); }
+        else if (f.kind.equals("roll") || f.kind.equals("power") || f.kind.equals("freeze")) soft(v, v.loss > 2.6 && !fine ? 3 : 2, "Ça se défend." + pref);
+        else if (f.kind.equals("sell") && !guard) { double all = 0, one = 0; for (Card c : f.mine) { all += c.atk + c.hp; if (c.id.equals(f.id)) one = Math.max(one, c.atk + c.hp); } boolean small = f.mine.size() > 0 && one <= all / f.mine.size(), swap = false; for (Frame y : next) if (y.kind.equals("play")) swap = true; if (small || swap) soft(v, 2, "Tu fais de la place : ça se défend."); else soft(v, 3, v.text); }
+        if (!guard && fine) soft(v, 2, res > 0 ? "Ça se défend : tu gagnes le combat qui suit." + pref : "Ça se défend : tu étais favori au combat suivant." + pref);
+        boolean trio = false; if (f.kind.equals("buy") && f.snap.optJSONObject("m") != null) for (Card c : f.top) if (!c.spell && !c.id.equals(f.id) && f.snap.optJSONObject("m").optInt(c.id) >= 2) { trio = true; for (Frame y : next) if (y.kind.equals("buy") && y.id.equals(c.id)) trio = false; } // seul reproche net sur un achat : un triple etait en vente
+        if (f.kind.equals("buy") && !trio) soft(v, 3, "Le moteur voyait mieux : " + lower(main(v)) + "."); if (place == 1 || place == 2 && !guard) soft(v, 3, v.text);
     }
     /** Action principale du plan : une vente ne fait que preparer la suite. */
     String main(Verdict v) { if (v.best == null) return "Garder ton plateau"; for (Engine.Step q : v.best.steps) if (!q.kind.equals("sell")) return act(q); return v.plan.isEmpty() ? "Garder ton plateau" : v.plan.get(0); }
@@ -94,5 +122,5 @@ class Replay {
     int[] totals() { int[] n = new int[4]; for (Frame f : frames) { Verdict v = done.get(f); if (v != null && v.level > 0) n[v.level - 1]++; } return n; }
     int worst(int turn) { int w = 0; for (Frame f : frames) if (f.turn == turn) { Verdict v = done.get(f); if (v != null) w = Math.max(w, v.level); } return w; }
     /** Positions utiles a rejouer : un vrai choix, avec une reponse nette. */
-    List<Frame> puzzles() { List<Frame> r = new ArrayList<Frame>(); for (Frame f : frames) { Verdict v = done.get(f); if (v != null && v.level >= 3 && !v.plan.isEmpty() && !f.kind.equals("sell") && !f.kind.equals("pick")) r.add(f); } return r; }
+    List<Frame> puzzles() { List<Frame> r = new ArrayList<Frame>(); for (Frame f : frames) { Verdict v = done.get(f); if (v != null && (v.level >= 3 || v.level == 2 && v.loss >= 1.3) && !v.plan.isEmpty() && !f.kind.equals("sell") && !f.kind.equals("pick")) r.add(f); } return r; }
 }

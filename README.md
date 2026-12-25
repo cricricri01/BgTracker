@@ -2,7 +2,9 @@
 
 Assistant pour les **Champs de bataille** de Hearthstone : meilleur coup du tour, chances de victoire, ordre des serviteurs, compos jouables et relecture des parties.
 
-Projet personnel et gratuit. Appli non officielle, sans lien avec Blizzard. Tout est en français.
+Projet personnel et gratuit. Appli non officielle, sans lien avec Blizzard. L'appli existe en français et en anglais.
+
+*Battlegrounds assistant for Hearthstone: best move each turn, win odds, minion order, playable comps and game reviews. The app is available in English (Settings > Language). Unofficial, free, not affiliated with Blizzard.*
 
 ## Télécharger
 
@@ -28,6 +30,7 @@ L'appli lit les journaux que Hearthstone écrit sur l'appareil. Elle ne modifie 
 - Android : `sh build.sh` (paquets Ubuntu en tête du fichier). Sans `perso.keystore`, une nouvelle clé est créée : l'apk ne pourra pas remplacer la version officielle.
 - Mac : `mac/pkg.py`, mode d'emploi en tête du fichier.
 - Simulateur : `sim/build.sh`
+- Anglais : les phrases sont dans `lang/`, puis `python3 sim/en.py` refait `assets/en.tsv`
 
 ## Licences et sources
 

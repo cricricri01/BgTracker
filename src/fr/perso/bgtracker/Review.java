@@ -5,7 +5,7 @@ import org.json.*;
 
 /** Bilan : chance en combat, chance en taverne et compos qui etaient a portee. */
 class Review {
-    static class Comp { Stats.Comp comp; List<String> seen = new ArrayList<String>(), never = new ArrayList<String>(); int offered; double expected; double share() { int n = seen.size() + never.size(); return n == 0 ? 0 : seen.size() / (double) n; } }
+    static class Comp { Stats.Comp comp; List<String> seen = new ArrayList<String>(), never = new ArrayList<String>(); int offered, owned; double expected; double share() { int n = seen.size() + never.size(); return n == 0 ? 0 : seen.size() / (double) n; } }
     int fights, slots; double points, expected, z; String surprise = "";
     List<Comp> possible = new ArrayList<Comp>(), unlucky = new ArrayList<Comp>();
 
@@ -43,12 +43,13 @@ class Review {
                 if (!available(k, d)) continue;
                 Comp x = new Comp(); x.comp = k;
                 for (String id : k.core) {
+                    if (s.mine.containsKey(id) || s.golden.contains(id)) x.owned++;
                     int n = of.optInt(id), m = found.containsKey(id) ? found.get(id) : 0; if (n + m == 0 && !ex.has(id)) continue; // sorts, jetons : hors taverne
                     if (n + m > 0) x.seen.add(id); else x.never.add(id);
                     x.offered += n; x.expected += ex.optDouble(id, 0);
                 }
                 if (x.seen.size() + x.never.size() < 2) continue;
-                if (x.share() >= 0.5) r.possible.add(x); else if (x.expected >= 1 && x.offered < x.expected * 0.7) r.unlucky.add(x);
+                if (x.owned == 0) continue; /* une compo dont tu n'avais aucune carte cle n'etait pas a ta portee */ if (x.share() >= 0.6) r.possible.add(x); else if (x.expected >= 1 && x.offered < x.expected * 0.7) r.unlucky.add(x);
             }
         } catch (JSONException e) { Hs.lastError = "bilan : " + e; }
         Collections.sort(r.possible, new Comparator<Comp>() { public int compare(Comp a, Comp b) { int k = Double.compare(b.share(), a.share()); return k != 0 ? k : Double.compare(a.comp.avg, b.comp.avg); } });
@@ -65,8 +66,8 @@ class Review {
     static String odds(Comp x) { return String.format(Locale.FRANCE, "Cartes clés proposées %d fois, %.1f attendues.", x.offered, x.expected); }
     String text() {
         StringBuilder b = new StringBuilder("Combats : ").append(luck()); if (surprise.length() > 0) b.append('\n').append(surprise);
-        for (int i = 0; i < Math.min(3, possible.size()); i++) b.append(i == 0 ? "\n\nCompos à ta portée" : "").append("\n• ").append(possible.get(i).comp.name).append(" : ").append(detail(possible.get(i))).append('.');
-        for (int i = 0; i < Math.min(2, unlucky.size()); i++) b.append(i == 0 ? "\n\nAvec plus de chance" : "").append("\n• ").append(unlucky.get(i).comp.name).append(" : ").append(odds(unlucky.get(i)));
+        for (int i = 0; i < Math.min(2, possible.size()); i++) b.append(i == 0 ? "\n\nCompos à ta portée" : "").append("\n• ").append(possible.get(i).comp.name).append(" : ").append(detail(possible.get(i))).append('.');
+        for (int i = 0; i < Math.min(1, unlucky.size()); i++) b.append(i == 0 ? "\n\nAvec plus de chance" : "").append("\n• ").append(unlucky.get(i).comp.name).append(" : ").append(odds(unlucky.get(i)));
         return b.toString();
     }
 }

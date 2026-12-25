@@ -27,7 +27,7 @@ int main(int argc, char **argv) {
   char *java = cat(me, "/runtime/Contents/Home", ""), *res = cat(me, "/Resources", "");
   char *a[32]; int k = 0; a[k++] = cat(java, "/bin/java", "");
   a[k++] = "--enable-preview"; a[k++] = "--enable-native-access=ALL-UNNAMED"; a[k++] = "-Xmx768m"; a[k++] = "-Dfile.encoding=UTF-8"; a[k++] = "-Dstdout.encoding=UTF-8"; a[k++] = "-Dstderr.encoding=UTF-8";
-  a[k++] = "-Dapple.awt.application.name=BG Tracker"; a[k++] = "-Dapple.awt.application.appearance=NSAppearanceNameDarkAqua"; a[k++] = cat("-Dbg.assets=", res, "/assets"); a[k++] = cat("-Dbg.node=", res, "/node");
+  a[k++] = "-Dapple.awt.application.name=BG Tracker"; a[k++] = "-Dapple.awt.application.appearance=NSAppearanceNameDarkAqua"; a[k++] = cat("-Dbg.assets=", res, "/assets"); a[k++] = cat("-Dbg.node=", res, "/node"); { char *q = strrchr(me, '/'); *q = 0; a[k++] = cat("-Dbg.app=", me, ""); *q = '/'; }
   char *more = getenv("BG_OPTS"); if (more) for (char *t = strtok(strdup(more), " "); t && k < 28; t = strtok(0, " ")) a[k++] = t;
   a[k++] = "-cp"; a[k++] = cat(res, "/bgtracker.jar", ""); a[k++] = "mac.Main"; a[k] = 0;
   void *h = dlopen(cat(java, JLI, ""), RTLD_NOW | RTLD_GLOBAL); launch_t f = h ? (launch_t)dlsym(h, "JLI_Launch") : 0;

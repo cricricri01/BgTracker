@@ -42,7 +42,7 @@ public class OverlayService extends Service implements Hs.Sink {
         for (String s : prefs.getString("pins", "").split(",")) pins.add(s);
         while (pins.size() < 3) pins.add(""); roles = prefs.getBoolean("roles", true);
         try { startForeground(1, notification()); window(); Update.check(new Runnable() { public void run() { if (instance != null) request(); } }); } catch (Throwable t) { Hs.lastError = "démarrage : " + t; stopSelf(); return; }
-        instance = this;
+        instance = this; alive(this, true);
         recorder = new Recorder(new Recorder.Store() {
             public org.json.JSONObject load(String seed) { return History.game(OverlayService.this, seed); }
             public void save(String seed, org.json.JSONObject g) { History.game(OverlayService.this, seed, g); }
@@ -53,7 +53,7 @@ public class OverlayService extends Service implements Hs.Sink {
         request();
     }
     @Override public void onDestroy() {
-        instance = null;
+        instance = null; alive(this, false);
         if (reader != null) reader.quit();
         Ui.MAIN.removeCallbacks(render);
         if (dots != null) { dots.hide(); heroDots.hide(); pickDots.hide(); boardDots.hide(); up.hide(); railWin.hide(); closePeek(); chart.close(); }
@@ -67,14 +67,14 @@ public class OverlayService extends Service implements Hs.Sink {
         Notification.Builder b = new Notification.Builder(this);
         if (Build.VERSION.SDK_INT >= 26) try { // classes absentes du SDK de compilation
             Class<?> ch = Class.forName("android.app.NotificationChannel");
-            Object o = ch.getConstructor(String.class, CharSequence.class, int.class).newInstance("tracker", "Tracker actif", 2);
+            Object o = ch.getConstructor(String.class, CharSequence.class, int.class).newInstance("tracker", Lang.tr("Tracker actif"), 2);
             NotificationManager.class.getMethod("createNotificationChannel", ch).invoke(getSystemService(NOTIFICATION_SERVICE), o);
             Notification.Builder.class.getMethod("setChannelId", String.class).invoke(b, "tracker");
         } catch (Exception e) { Hs.lastError = "notification : " + e; }
         int imm = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
-        return b.setSmallIcon(R.drawable.ic_stat).setContentTitle("BG Tracker actif").setContentText("Panneau affiché au-dessus du jeu")
+        return b.setSmallIcon(R.drawable.ic_stat).setContentTitle(Lang.tr("BG Tracker actif")).setContentText(Lang.tr("Panneau affiché au-dessus du jeu"))
                 .setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), imm))
-                .addAction(new Notification.Action.Builder(null, "Arrêter", PendingIntent.getService(this, 1, new Intent(this, OverlayService.class).setAction(STOP), imm)).build())
+                .addAction(new Notification.Action.Builder(null, Lang.tr("Arrêter"), PendingIntent.getService(this, 1, new Intent(this, OverlayService.class).setAction(STOP), imm)).build())
                 .setOngoing(true).build();
     }
 
@@ -83,7 +83,11 @@ public class OverlayService extends Service implements Hs.Sink {
     private volatile Set<String> known = new HashSet<String>();
     private Recorder recorder;
     public void file(String p) { finished(); file = p; live = false; }
-    public void idle() { live = true; finished(); request(); Ui.MAIN.post(pump); }
+    // ---- relance apres une mise a jour : on note que le tracker tourne, et quand
+    private long beat; public static void alive(android.content.Context c, boolean on) { c.getSharedPreferences("run", 0).edit().putBoolean("on", on).putString("at", "" + System.currentTimeMillis()).apply(); }
+    /** Le tracker tournait-il encore il y a moins de "late" ms ? */
+    public static boolean was(android.content.Context c, long late) { SharedPreferences p = c.getSharedPreferences("run", 0); try { return p.getBoolean("on", false) && System.currentTimeMillis() - Long.parseLong(p.getString("at", "0")) < late; } catch (NumberFormatException e) { return false; } }
+    public void idle() { long t = System.currentTimeMillis(); if (t - beat > 60000) { beat = t; if (instance != null) alive(this, true); } live = true; finished(); request(); Ui.MAIN.post(pump); }
     private final Runnable pump = new Runnable() { public void run() { if (instance != null) sim.pump(); } };
     String simStatus() { return sim == null ? "" : sim.status + ", familles " + sim.data.tribes + ", " + sim.data.fights.size() + " combats"; }
     public void scene(String m) { scene = m; }
@@ -107,7 +111,7 @@ public class OverlayService extends Service implements Hs.Sink {
         head = Ui.box(this, LinearLayout.HORIZONTAL); head.setGravity(Gravity.CENTER_VERTICAL); head.setPadding(Ui.dp(this, 18), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 2));
         title = Ui.text(this, "BG Tracker", 15, Ui.TXT, true); title.setMaxLines(2); title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         head.addView(title, Ui.lp(0, -2, 1));
-        ImageView less = Ui.icon(this, R.drawable.ic_minus, 44, Ui.HI, 22); less.setContentDescription("Réduire"); less.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { small = !small; size(); } }); { FrameLayout g = new FrameLayout(this); ImageView gear = Ui.icon(this, R.drawable.ic_gear, 44, Ui.HI, 22); gear.setContentDescription("Réglages"); gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { tab = tab == 5 ? 3 : 5; if (tab != 5) calibrate = ""; scroll.scrollTo(0, 0); request(); } }); g.addView(gear, new FrameLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44))); fresh = new View(this); fresh.setBackground(Ui.round(this, Ui.GOLD, 6)); fresh.setVisibility(View.GONE); FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(Ui.dp(this, 12), Ui.dp(this, 12), Gravity.TOP | Gravity.RIGHT); g.addView(fresh, q); LinearLayout.LayoutParams gp = Ui.lp(-2, -2, 0); gp.rightMargin = Ui.dp(this, 6); head.addView(g, gp); } head.addView(less);
+        ImageView less = Ui.icon(this, R.drawable.ic_minus, 44, Ui.HI, 22); less.setContentDescription(Lang.tr("Réduire")); less.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { small = !small; size(); } }); { FrameLayout g = new FrameLayout(this); ImageView gear = Ui.icon(this, R.drawable.ic_gear, 44, Ui.HI, 22); gear.setContentDescription(Lang.tr("Réglages")); gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { tab = tab == 5 ? 3 : 5; if (tab != 5) calibrate = ""; scroll.scrollTo(0, 0); request(); } }); g.addView(gear, new FrameLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44))); fresh = new View(this); fresh.setBackground(Ui.round(this, Ui.GOLD, 6)); fresh.setVisibility(View.GONE); FrameLayout.LayoutParams q = new FrameLayout.LayoutParams(Ui.dp(this, 12), Ui.dp(this, 12), Gravity.TOP | Gravity.RIGHT); g.addView(fresh, q); LinearLayout.LayoutParams gp = Ui.lp(-2, -2, 0); gp.rightMargin = Ui.dp(this, 6); head.addView(g, gp); } head.addView(less);
         head.setMinimumHeight(Ui.dp(this, 44)); root.addView(head, Ui.lp(-1, -2, 0)); pics = Ui.box(this, LinearLayout.VERTICAL); { int g = Ui.dp(this, 10); pics.setPadding(g, g, g, g); } pics.setVisibility(View.GONE); root.addView(pics, Ui.lp(-1, -2, 0));
         scroll = new MaxScroll(this); body = Ui.box(this, LinearLayout.VERTICAL); int p = Ui.dp(this, 14); body.setPadding(p, 0, p, p); scroll.addView(body); root.addView(scroll, Ui.lp(-1, -2, 0));
         tabs = Ui.box(this, LinearLayout.HORIZONTAL); { int g = Ui.dp(this, 10); tabs.setPadding(g, Ui.dp(this, 6), g, g); } root.addView(tabs, Ui.lp(-1, -2, 0));
@@ -130,10 +134,10 @@ public class OverlayService extends Service implements Hs.Sink {
             }
         }; head.setOnTouchListener(drag); pics.setOnTouchListener(drag);
         clamp(); measure(); wm.addView(root, wp); dots = new Dots(this, wm, prefs, Dots.SHOP); heroDots = new Dots(this, wm, prefs, Dots.HERO); pickDots = new Dots(this, wm, prefs, Dots.PICK); boardDots = new Dots(this, wm, prefs, Dots.BOARD);
-ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher); logo.setContentDescription("BG Tracker actif, ouvrir le panneau");
+ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher); logo.setContentDescription(Lang.tr("BG Tracker actif, ouvrir le panneau"));
         badge = new Floating(this, wm, prefs, logo, Ui.dp(this, 52), Ui.dp(this, 52), 0.22f, 0.42f, new Runnable() { public void run() { small = !small; size(); } });
-        railBox = Ui.box(this, LinearLayout.VERTICAL); railBox.setBackground(Ui.round(this, Ui.BG, 8)); railBox.setContentDescription("Adversaires"); railWin = new Floating(this, wm, prefs, railBox, Ui.dp(this, 42), Ui.dp(this, 46 * 7), -0.64f, 0.45f, new Runnable() { public void run() { tapRail(); } });
-        chart = new TavernPanel(this, wm); upText = Ui.text(this, "▲", 15, Ui.TXT, true); upText.setGravity(Gravity.CENTER); upText.setMaxLines(1); upText.setContentDescription("Quand monter la taverne : ouvrir le graphique");
+        railBox = Ui.box(this, LinearLayout.VERTICAL); railBox.setBackground(Ui.round(this, Ui.BG, 8)); railBox.setContentDescription(Lang.tr("Adversaires")); railWin = new Floating(this, wm, prefs, railBox, Ui.dp(this, 42), Ui.dp(this, 46 * 7), -0.64f, 0.45f, new Runnable() { public void run() { tapRail(); } });
+        chart = new TavernPanel(this, wm); upText = Ui.text(this, "▲", 15, Ui.TXT, true); upText.setGravity(Gravity.CENTER); upText.setMaxLines(1); upText.setContentDescription(Lang.tr("Quand monter la taverne : ouvrir le graphique"));
         up = new Floating(this, wm, prefs, upText, Ui.dp(this, 84), Ui.dp(this, 44), -0.158f, 0.07f, new Runnable() { public void run() { { GameTracker.State s = tracker.state(); chart.toggle(s, upAdvice(s)); } } });
     }
 
@@ -170,7 +174,7 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
         signature = k.toString();
         GameTracker.Player next = null; for (GameTracker.Player p : s.players) if (p.next) next = p;
         int ph = !s.inGame ? 0 : s.over ? 4 : s.choosing ? 1 : s.inCombat && s.options.isEmpty() ? 3 : 2; if (ph != phase) { phase = ph; if (tab != 5) tab = 3; folds.clear(); if (scroll != null) scroll.scrollTo(0, 0); }
-        title.setText(status(s, next)); pictures(s);
+        title.setText(Lang.tr(status(s, next))); pictures(s);
         fresh.setVisibility(Update.url.length() > 0 ? View.VISIBLE : View.GONE); if (small) return;
         tabs.removeAllViews(); String[] n = {"Jouer", "Adversaires", "Compos"}; int[] ids = {3, 0, 1};
         for (int i = 0; i < 3; i++) {
@@ -412,8 +416,8 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
     private SimView.Odds fight(GameTracker.State s) { return sim.data.seed.equals(s.seed) ? sim.data.fights.get(s.turn) : null; }
     private static String shortOdds(SimView.Odds o) { return String.format(Locale.FRANCE, "V %.0f %%%s · É %.0f %% · D %.0f %%%s", o.won, o.won >= 1 ? String.format(Locale.FRANCE, " (+%.0f)", o.dealt) : "", o.tied, o.lost, o.lost >= 1 ? String.format(Locale.FRANCE, " (−%.0f)", o.taken) : ""); }
     private void damage(LinearLayout to, String when, String word, double avg, int lo, int hi, String more, int color) {
-        android.text.SpannableString t = new android.text.SpannableString(when + String.format(Locale.FRANCE, " : %.0f PV %s", avg, word) + (hi > lo ? " (le plus souvent " + lo + " à " + hi + ")" : "") + more + ".");
-        t.setSpan(new android.text.style.ForegroundColorSpan(color), 0, when.length(), 0); to.addView(Ui.text(this, t, 12, Ui.TXT, false), Ui.row(this, 3));
+        android.text.SpannableString t = new android.text.SpannableString(Lang.tr(when + String.format(Locale.FRANCE, " : %.0f PV %s", avg, word) + (hi > lo ? " (le plus souvent " + lo + " à " + hi + ")" : "") + more + "."));
+        t.setSpan(new android.text.style.ForegroundColorSpan(color), 0, Math.min(t.length(), Lang.tr(when).length()), 0); to.addView(Ui.text(this, t, 12, Ui.TXT, false), Ui.row(this, 3));
     }
     private void odds(LinearLayout to, SimView.Odds o, String source) {
         to.addView(Ui.bar(this, o.won, o.tied, o.lost), Ui.row(this, 10));
@@ -432,26 +436,22 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
         asking = true;
         sim.report(new SimView.Text() { public void got(String json) {
             asking = false; if (json == null) return;
-            review = Review.make(s, families(s), json); reviewKey = k; if (s.over) { History.attach(OverlayService.this, s.seed, review.text()); recorder.finish(s, sim.data); lessons = History.game(OverlayService.this, s.seed); } request();
+            review = Review.make(s, families(s), json); reviewKey = k; if (s.over) { History.attach(OverlayService.this, s.seed, review.text()); recorder.finish(s, sim.data); lessons = null; study(s.seed); } request();
         } });
     }
+    /** Relit la partie finie avec le moteur, en arriere-plan, avant d'en tirer des conseils. */
+    private void study(final String seed) { brain.execute(new Runnable() { public void run() { org.json.JSONObject g = History.game(OverlayService.this, seed); if (g == null) return; try { Replay r = new Replay(g); for (Replay.Frame f : r.frames) { if (instance == null) return; r.judge(f); } r.all(); History.game(OverlayService.this, seed, g); } catch (Throwable t) { Hs.lastError = "relecture : " + t; } lessons = g; request(); } }); }
     private void bilan(GameTracker.State s) {
-        Review v = review; if (v == null || !reviewKey.startsWith(s.seed) || !s.inGame) { note("Le bilan apparaîtra ici : chance en combat, chance en taverne et compos à ta portée.", Ui.DIM); return; }
+        Review v = review; boolean mine = lessons != null && s.seed.equals(lessons.optString("seed"));
+        if (s.over && mine) {
+            LinearLayout h = card(Ui.CARD); h.addView(Ui.text(this, "En bref", 14, Ui.TXT, true)); h.addView(Ui.text(this, Coach.story(lessons), 13, Ui.TXT, false), Ui.row(this, 3)); List<Coach.Note> good = Coach.good(lessons), l = Coach.notes(lessons);
+            if (!good.isEmpty()) { LinearLayout p = card(Ui.CARD); p.addView(Ui.text(this, "Ce qui a marché", 14, Ui.GREEN, true)); Home.notes(this, p, good, 2, Ui.DIM); }
+            LinearLayout p = card(Ui.HI); p.addView(Ui.text(this, "À travailler", 14, Ui.GOLD, true)); if (l.isEmpty()) p.addView(Ui.text(this, "Rien de net à signaler sur cette partie.", 13, Ui.TXT, false), Ui.row(this, 3)); else Home.notes(this, p, l, 3, Ui.DIM);
+        }
+        if (v == null || !reviewKey.startsWith(s.seed) || !s.inGame) { if (!mine) note("Le bilan apparaîtra ici : chance en combat, chance en taverne et compos à ta portée.", Ui.DIM); return; }
         LinearLayout c = card(Ui.CARD); c.addView(Ui.text(this, "Chance en combat", 14, Ui.TXT, true)); c.addView(Ui.text(this, v.luck(), 13, v.z >= 0.6 ? Ui.GREEN : v.z <= -0.6 ? Ui.RED : Ui.TXT, false), Ui.row(this, 3));
         if (v.surprise.length() > 0) c.addView(Ui.text(this, v.surprise, 12, Ui.DIM, false), Ui.row(this, 3));
-        if (s.over && lessons != null && s.seed.equals(lessons.optString("seed"))) {
-            LinearLayout p = card(Ui.HI); p.addView(Ui.text(this, "Ce que tu aurais pu mieux faire", 14, Ui.GOLD, true)); List<Coach.Note> l = Coach.notes(lessons);
-            if (l.isEmpty()) p.addView(Ui.text(this, "Rien de net à signaler sur cette partie.", 13, Ui.TXT, false), Ui.row(this, 3));
-            for (Coach.Note n : l.subList(0, Math.min(5, l.size()))) p.addView(Ui.text(this, (n.turn > 0 ? "Tour " + n.turn + " : " : "") + n.text, 13, Ui.TXT, false), Ui.row(this, 5));
-        }
-        if (!v.possible.isEmpty()) {
-            LinearLayout p = card(Ui.CARD); p.addView(Ui.text(this, "Compos à ta portée", 14, Ui.TXT, true)); p.addView(Ui.text(this, "D'après les " + v.slots + " serviteurs proposés et tes découvertes.", 12, Ui.DIM, false));
-            for (Review.Comp x : v.possible.subList(0, Math.min(3, v.possible.size()))) reach(p, x, Review.detail(x) + ".");
-        }
-        if (!v.unlucky.isEmpty()) {
-            LinearLayout p = card(Ui.CARD); p.addView(Ui.text(this, "Avec plus de chance", 14, Ui.TXT, true)); p.addView(Ui.text(this, "Bonnes compos dont les cartes sont peu sorties.", 12, Ui.DIM, false));
-            for (Review.Comp x : v.unlucky.subList(0, Math.min(3, v.unlucky.size()))) reach(p, x, Review.odds(x));
-        }
+        if (!v.possible.isEmpty() && s.place != 1) { LinearLayout p = card(Ui.CARD); p.addView(Ui.text(this, "Compos à ta portée", 14, Ui.TXT, true)); p.addView(Ui.text(this, "Tu avais déjà une de leurs cartes clés.", 12, Ui.DIM, false)); for (Review.Comp x : v.possible.subList(0, Math.min(2, v.possible.size()))) reach(p, x, Review.detail(x) + "."); }
     }
     private void reach(LinearLayout to, Review.Comp x, String t) {
         to.addView(Ui.text(this, x.comp.name + String.format(Locale.FRANCE, "  %.2f", x.comp.avg), 13, Ui.TXT, true), Ui.row(this, 8)); LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL);
@@ -461,22 +461,24 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
     }
     private void pin(String id) {
         int i = pins.indexOf(id);
-        if (i >= 0) pins.set(i, ""); else { i = pins.indexOf(""); if (i < 0) { Toast.makeText(this, "3 compos maximum : retire-en une d'abord", Toast.LENGTH_SHORT).show(); return; } pins.set(i, id); }
+        if (i >= 0) pins.set(i, ""); else { i = pins.indexOf(""); if (i < 0) { Toast.makeText(this, Lang.tr("3 compos maximum : retire-en une d'abord"), Toast.LENGTH_SHORT).show(); return; } pins.set(i, id); }
         prefs.edit().putString("pins", pins.get(0) + "," + pins.get(1) + "," + pins.get(2)).apply(); request();
     }
     /** Bouton rond : couleur de la compo si elle est suivie, anneau gris sinon. */
     private View pinButton(final Stats.Comp k) {
         int c = pins.indexOf(k.id); FrameLayout f = new FrameLayout(this); View v = new View(this); android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
         d.setShape(android.graphics.drawable.GradientDrawable.OVAL); if (c >= 0) d.setColor(Dots.COLORS[c]); else d.setStroke(Ui.dp(this, 2), Ui.DIM); v.setBackground(d);
-        int z = Ui.dp(this, 20); f.addView(v, new FrameLayout.LayoutParams(z, z, Gravity.CENTER)); f.setContentDescription(c >= 0 ? "Ne plus suivre " + k.name : "Suivre " + k.name);
+        int z = Ui.dp(this, 20); f.addView(v, new FrameLayout.LayoutParams(z, z, Gravity.CENTER)); f.setContentDescription(Lang.tr(c >= 0 ? "Ne plus suivre " + k.name : "Suivre " + k.name));
         f.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { pin(k.id); } });
         f.setLayoutParams(Ui.lp(Ui.dp(this, 44), Ui.dp(this, 40), 0)); return f;
     }
     private void step(final Dots dots, LinearLayout to, String t, String desc, final float dx, final float dy, final float sc) {
-        TextView b = Ui.button(this, t, new View.OnClickListener() { public void onClick(View v) { dots.move(dx, dy, sc); } }, false); b.setPadding(0, 0, 0, 0); b.setContentDescription(desc);
+        TextView b = Ui.button(this, t, new View.OnClickListener() { public void onClick(View v) { dots.move(dx, dy, sc); } }, false); b.setPadding(0, 0, 0, 0); b.setContentDescription(Lang.tr(desc));
         LinearLayout.LayoutParams p = Ui.lp(0, -2, 1); p.rightMargin = Ui.dp(this, 4); to.addView(b, p);
     }
     private void heading(String t) { TextView v = Ui.text(this, t, 13, Ui.DIM, true); v.setPadding(Ui.dp(this, 4), Ui.dp(this, 14), 0, 0); body.addView(v); }
+    /** La langue vient de changer. */
+    void reword() { signature = railKey = upKey = shopKey = heroKey = pickKey = boardKey = ""; request(); }
     /** L'engrenage : tout ce qui se regle une fois, la version et la mise a jour. */
     private void settings(GameTracker.State s) {
         final Runnable again = new Runnable() { public void run() { request(); } };
@@ -531,7 +533,7 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
             if (n++ % 4 == 0) { r = Ui.box(this, LinearLayout.HORIZONTAL); c.addView(r, Ui.row(this, 4)); }
             boolean on = d.tribes.contains(f); TextView t = Ui.text(this, f, 12, on ? 0xFF1D1503 : Ui.TXT, on); t.setGravity(Gravity.CENTER); t.setMaxLines(1); t.setMinHeight(Ui.dp(this, 40)); t.setBackground(Ui.round(this, on ? Ui.GOLD : Ui.HI, 8));
             t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                if (!picked.remove(f)) { if (picked.size() >= 5) { Toast.makeText(OverlayService.this, "5 familles maximum", Toast.LENGTH_SHORT).show(); return; } picked.add(f); }
+                if (!picked.remove(f)) { if (picked.size() >= 5) { Toast.makeText(OverlayService.this, Lang.tr("5 familles maximum"), Toast.LENGTH_SHORT).show(); return; } picked.add(f); }
                 prefs.edit().putString("famSeed", famSeed).putString("fam", android.text.TextUtils.join(",", picked)).apply(); reviewKey = ""; request();
             } });
             LinearLayout.LayoutParams p = Ui.lp(0, -2, 1); p.rightMargin = Ui.dp(this, 4); r.addView(t, p);
@@ -587,7 +589,7 @@ private void engine(GameTracker.State s) {
         if (e.danger.length() > 0) body.addView(Ui.text(this, e.danger, 14, Ui.RED, true), Ui.row(this, 4)); if (e.best.steps.isEmpty()) body.addView(Ui.text(this, "Plus rien d'utile à acheter. Place tes serviteurs.", 17, Ui.TXT, true), Ui.row(this, 8));
         for (Engine.Step q : e.best.steps) {
             final String k = q.kind + q.id; boolean on = k.equals(openTip); LinearLayout r = Ui.box(this, LinearLayout.HORIZONTAL), b = Ui.box(this, LinearLayout.VERTICAL); r.setGravity(Gravity.CENTER_VERTICAL); r.addView(art(q, 56)); b.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 8), 0);
-            String v = q.kind.equals("up") ? "Monte" : verb(q.kind), n = q.kind.equals("up") ? "en ★" + q.text : q.kind.equals("roll") ? "avec " + q.cost + " or" : q.kind.equals("power") ? ": " + (q.text.length() > 0 ? q.text : "ton héros") : q.text; android.text.SpannableString t = new android.text.SpannableString(v + " " + n); t.setSpan(new android.text.style.ForegroundColorSpan(verbTint(q.kind)), 0, v.length(), 0); b.addView(Ui.text(this, t, 16, Ui.TXT, true));
+            String v = q.kind.equals("up") ? "Monte" : verb(q.kind), n = q.kind.equals("up") ? "en ★" + q.text : q.kind.equals("roll") ? "avec " + q.cost + " or" : q.kind.equals("power") ? ": " + (q.text.length() > 0 ? q.text : "ton héros") : q.text; android.text.SpannableString t = new android.text.SpannableString((v = Lang.tr(v)) + " " + Lang.tr(n)); t.setSpan(new android.text.style.ForegroundColorSpan(verbTint(q.kind)), 0, v.length(), 0); b.addView(Ui.text(this, t, 16, Ui.TXT, true));
             String w = q.why; if (q.kind.equals("roll")) { int m = s.rollCost == 0 ? 0 : Math.max(0, (q.cost - 3) / s.rollCost); w = q.cost < 3 ? "Gèle si une bonne carte sort." : "Garde 3 or pour acheter" + (m > 0 ? " : " + m + " fois au maximum." : "."); }
             if (w.length() > 0) { TextView y = Ui.text(this, on ? w : first(w), 13, Ui.DIM, false); if (!on) { y.setMaxLines(2); y.setEllipsize(android.text.TextUtils.TruncateAt.END); } b.addView(y, Ui.row(this, 1)); } Stats.Info x = Stats.info.get(q.id); if (on && x != null) { tags(b, q.id); if (x.text.length() > 0) b.addView(Ui.text(this, x.text, 13, Ui.TXT, false), Ui.row(this, 4)); }
             r.addView(b, Ui.lp(0, -2, 1)); if (q.cost > 0 && !q.kind.equals("roll")) r.addView(Ui.num(this, q.cost + " or", 16, Ui.DIM)); r.setOnClickListener(new View.OnClickListener() { public void onClick(View z) { openTip = k.equals(openTip) ? "" : k; request(); } }); body.addView(r, Ui.row(this, 10));
@@ -653,7 +655,7 @@ private void engine(GameTracker.State s) {
         boolean on = live && focused && s.inGame && !s.over && s.battlegrounds && !s.duos && !s.choosing && !s.inCombat && s.turn > 0 && s.tier > 0 && s.tier < 6 && (scene.length() == 0 || scene.equals("GAMEPLAY"));
         if (!on) { up.hide(); chart.close(); upKey = ""; return; }
         Tavern.Advice a = upAdvice(s); String t = a == null ? "▲" : String.format(Locale.FRANCE, "▲ %.0f %%", a.percent); int c = a == null ? Ui.DIM : TavernPanel.tint(a);
-        if (!upKey.equals(t + c)) { upKey = t + c; upText.setText(t); upText.setTextColor(c); android.graphics.drawable.GradientDrawable d = Ui.round(this, 0xF212151A, 22); d.setStroke(Ui.dp(this, 2), c); upText.setBackground(d); }
+        if (!upKey.equals(t + c)) { upKey = t + c; upText.setText(Lang.tr(t)); upText.setTextColor(c); android.graphics.drawable.GradientDrawable d = Ui.round(this, 0xF212151A, 22); d.setStroke(Ui.dp(this, 2), c); upText.setBackground(d); }
         up.show("up"); if (chart.open()) chart.update(s, a);
     }
     private void upCard(GameTracker.State s) {

@@ -53,11 +53,11 @@ class Dots extends View {
         if (test) { for (int i = 0; i < most; i++) dot(c, x(i, most, m.widthPixels, h, dx, scale) - loc[0], cy, r, 0xFFFFFFFF, true); return; }
         for (Mark k : marks) {
             float cx = x(k.slot, k.count, m.widthPixels, h, dx, scale) - loc[0] - (k.colors.size() - 1) * r * 1.15f;
-            if (k.label.length() > 0) {
-                boolean act = k.best || k.sell; paint.setTextSize(h * (act ? 0.019f : k.tag ? 0.0145f : 0.022f)); float pad = act ? r * 0.8f : k.tag ? r * 0.55f : r, tall = r * (act ? 1.15f : k.tag ? 0.85f : 1.35f), w = paint.measureText(k.label) / 2 + pad, mid = k.colors.isEmpty() ? x(k.slot, k.count, m.widthPixels, h, dx, scale) - loc[0] : cx - r * 1.4f - w;
+            if (k.label.length() > 0) { String word = Lang.tr(k.label);
+                boolean act = k.best || k.sell; paint.setTextSize(h * (act ? 0.019f : k.tag ? 0.0145f : 0.022f)); float pad = act ? r * 0.8f : k.tag ? r * 0.55f : r, tall = r * (act ? 1.15f : k.tag ? 0.85f : 1.35f), w = paint.measureText(word) / 2 + pad, mid = k.colors.isEmpty() ? x(k.slot, k.count, m.widthPixels, h, dx, scale) - loc[0] : cx - r * 1.4f - w;
                 paint.setStyle(Paint.Style.FILL); paint.setColor(k.best ? Ui.GOLD : k.sell ? 0xFF12151A : k.tag ? 0x5912151A : 0xFF12151A); c.drawRoundRect(new RectF(mid - w, cy - tall, mid + w, cy + tall), tall, tall, paint);
                 if (k.sell) { paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(h * 0.002f); paint.setColor(Ui.RED); c.drawRoundRect(new RectF(mid - w, cy - tall, mid + w, cy + tall), tall, tall, paint); paint.setStyle(Paint.Style.FILL); }
-                paint.setColor(k.best ? 0xFF1D1503 : k.tint); if (k.tag && !act) paint.setShadowLayer(h * 0.003f, 0, 0, 0xFF000000); c.drawText(k.label, mid, cy + h * (act ? 0.0067f : k.tag ? 0.0051f : 0.0078f), paint); paint.clearShadowLayer();
+                paint.setColor(k.best ? 0xFF1D1503 : k.tint); if (k.tag && !act) paint.setShadowLayer(h * 0.003f, 0, 0, 0xFF000000); c.drawText(word, mid, cy + h * (act ? 0.0067f : k.tag ? 0.0051f : 0.0078f), paint); paint.clearShadowLayer();
             }
             for (int i = 0; i < k.colors.size(); i++) dot(c, cx + i * r * 2.3f, cy, r, k.colors.get(i), k.core.get(i));
         }

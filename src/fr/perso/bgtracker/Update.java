@@ -11,7 +11,7 @@ import org.json.*;
 
 /** Regarde sur GitHub si une version plus recente est publiee. Sur demande, telecharge le fichier, controle son empreinte et ouvre l'installateur du systeme. */
 class Update {
-    static final String VERSION = "1.30", REPO = "cricricri01/BgTracker", PAGE = "https://github.com/" + REPO + "/releases/";
+    static final String VERSION = "1.31", REPO = "cricricri01/BgTracker", PAGE = "https://github.com/" + REPO + "/releases/";
     static volatile String version = "", url = "", notes = "", digest = "", state = ""; private static volatile long size; private static volatile boolean busy, failed; private static volatile String seen = ""; private static volatile boolean asking; private static final java.util.Map<Context, TextView> LINES = new java.util.WeakHashMap<Context, TextView>(); private static long last;
 
     static int[] parts(String v) { Matcher m = Pattern.compile("^v?(\\d{1,4})\\.(\\d{1,4})(?:\\.(\\d{1,4}))?$").matcher(v); return m.find() ? new int[]{Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), m.group(3) == null ? 0 : Integer.parseInt(m.group(3))} : null; }
@@ -50,7 +50,7 @@ class Update {
     private static void start(final Context c, final Runnable draw) {
         if (busy) return; busy = true; failed = false; state = "Téléchargement…"; draw.run(); final Context app = c.getApplicationContext();
         new Thread("telechargement") { @Override public void run() { String e = null; try { File f = file(app); if (f.exists() && f.length() == size) fetch(new FileInputStream(f), new File(f.getPath() + ".ok"), size, digest); else fetch(Stats.open(url), f, size, digest); } catch (Throwable t) { file(app).delete(); e = t.getMessage() == null ? "" + t : t.getMessage(); } new File(file(app).getPath() + ".ok").delete(); final String err = e;
-            Ui.MAIN.post(new Runnable() { public void run() { busy = false; failed = err != null; state = failed ? "Échec du téléchargement (" + err + ")." : Ui.MAC ? "L'installateur s'ouvre et BG Tracker se ferme. Relance-le ensuite." : "Confirme l'installation à l'écran. Si Android le demande, autorise BG Tracker à installer des applis, puis reviens ici."; draw.run(); if (!failed) try { ShareProvider.install(c, file(app)); } catch (Throwable t) { failed = true; state = "Installateur impossible à ouvrir."; draw.run(); } } }); } }.start();
+            Ui.MAIN.post(new Runnable() { public void run() { busy = false; failed = err != null; state = failed ? "Échec du téléchargement (" + err + ")." : Ui.MAC ? "L'installateur s'ouvre et BG Tracker se ferme. Il se relancera tout seul après l'installation." : "Confirme l'installation à l'écran. " + (OverlayService.instance != null ? "Le tracker redémarrera tout seul. " : "") + "Si Android le demande, autorise BG Tracker à installer des applis, puis reviens ici."; draw.run(); if (!failed) try { ShareProvider.install(c, file(app)); } catch (Throwable t) { failed = true; state = "Installateur impossible à ouvrir."; draw.run(); } } }); } }.start();
     }
     /** Remplit la carte de l'accueil. */
     static void card(final Context c, LinearLayout box, final Runnable draw) {

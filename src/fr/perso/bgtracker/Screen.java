@@ -48,7 +48,7 @@ class Screen {
         OverlayService o = OverlayService.instance; if (o != null) o.veil(on && !split);
     }
     static LinearLayout header(final Activity a, String title) {
-        LinearLayout h = Ui.box(a, LinearLayout.HORIZONTAL); h.setGravity(Gravity.CENTER_VERTICAL); ImageView b = Ui.icon(a, R.drawable.ic_back, 48, Ui.HI, 24); b.setContentDescription("Retour"); b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { a.onBackPressed(); } }); h.addView(b);
+        LinearLayout h = Ui.box(a, LinearLayout.HORIZONTAL); h.setGravity(Gravity.CENTER_VERTICAL); ImageView b = Ui.icon(a, R.drawable.ic_back, 48, Ui.HI, 24); b.setContentDescription(Lang.tr("Retour")); b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { a.onBackPressed(); } }); h.addView(b);
         TextView t = Ui.text(a, title, 20, Ui.TXT, true); t.setMaxLines(1); t.setEllipsize(android.text.TextUtils.TruncateAt.END); t.setPadding(Ui.dp(a, 14), 0, 0, 0); h.addView(t, Ui.lp(0, -2, 1)); return h;
     }
 }

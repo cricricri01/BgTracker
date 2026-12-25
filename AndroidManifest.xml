@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.perso.bgtracker" android:versionCode="31" android:versionName="1.30">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.perso.bgtracker" android:versionCode="32" android:versionName="1.31">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -24,6 +24,7 @@
         <activity android:name=".LearnActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
         <activity android:name=".SyncActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
         <provider android:name=".ShareProvider" android:authorities="fr.perso.bgtracker.share" android:exported="false" android:grantUriPermissions="true" />
+        <receiver android:name=".Restart" android:exported="false"><intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>
         <service android:name=".OverlayService" android:exported="false" android:foregroundServiceType="mediaProjection">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Panneau flottant de suivi de partie" />
         </service>

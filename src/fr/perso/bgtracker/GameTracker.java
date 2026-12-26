@@ -33,7 +33,12 @@ public class GameTracker {
     }
     public static class HeroChoice { public String cardId = "", name = ""; public int position; }
     public static class ShopCard { public int cost = -1, atk, hp; public boolean spell; public String cardId = "", name = ""; public int position; }
-    public static class State {
+    /** Carte en main qui donne de l'or. */
+    public static class Coin { public String id = "", name = ""; public int gold; }
+    public static class State implements Cloneable {
+        public List<Coin> coins = new ArrayList<Coin>(); public Map<String, Integer> tags = new HashMap<String, Integer>(); public Map<String, int[]> enchants = new HashMap<String, int[]>(); public int untilChrono; // compteurs
+        /** Copie de surface : seuls les nombres peuvent changer sans toucher l'original. */
+        State copy() { try { return (State) clone(); } catch (CloneNotSupportedException e) { throw new RuntimeException(e); } }
         public List<Minion> before = new ArrayList<Minion>(); // mon plateau a la fin du tour precedent
         public List<ShopCard> shop = new ArrayList<ShopCard>(); public List<ShopCard> options = new ArrayList<ShopCard>(); public String source = "", power = "", powerName = ""; public int maxGold, upCost = -1, rollCost = 1, powerCost = -1, handMinions; public int gold; public List<Minion> board = new ArrayList<Minion>(); public boolean discover; public int tier, hp, tierTurn = -1; public Map<String, Integer> mine = new HashMap<String, Integer>(); public Set<String> golden = new HashSet<String>();
         public boolean inGame, battlegrounds, duos, over, inCombat, choosing;
@@ -295,6 +300,16 @@ public class GameTracker {
     }
 
     private String mineSeed = ""; private final Map<Integer, List<Minion>> mineAt = new HashMap<Integer, List<Minion>>();
+    private String countSeed = ""; private Map<String, int[]> kept = new HashMap<String, int[]>();
+    /** Compteurs du joueur, effets permanents et or en main. Les effets sont figes pendant le combat, ou le jeu en fait des copies. */
+    private void counts(State s) {
+        Entity me = ents.get(meEnt), g = ents.get(gameId); if (!bg || me == null) return; for (String[] t : Counters.TAGS) { String v = me.tags.get(t[0]); int n = v != null ? me.num(t[0]) : me.num(t[1]); if (n != 0) s.tags.put(t[0], n); }
+        if (g != null) { int n = g.num("BACON_TURNS_UNTIL_ALT_TAVERN"); if (n > 0) s.untilChrono = (n + 1) / 2; } if (!countSeed.equals(s.seed)) { countSeed = s.seed; kept = new HashMap<String, int[]>(); }
+        Map<String, int[]> now = new HashMap<String, int[]>(); for (Entity e : ents.values()) { if (e.cardId.length() == 0 || e.num("CONTROLLER") != meId) continue; String z = e.str("ZONE");
+            if (z.equals("HAND")) { int n = Counters.coin(e.cardId, e.num("TAG_SCRIPT_DATA_NUM_1")); if (n > 0) { Coin c = new Coin(); c.id = e.cardId; c.name = e.name.length() > 0 ? e.name : String.valueOf(names.get(e.cardId)); c.gold = n; s.coins.add(c); } }
+            else if (!inCombat && z.equals("PLAY") && e.str("CARDTYPE").equals("ENCHANTMENT") && Counters.enchant(e.cardId)) { int[] n = now.get(e.cardId); if (n == null) now.put(e.cardId, n = new int[3]); n[0] += e.num("TAG_SCRIPT_DATA_NUM_1"); n[1] += e.num("TAG_SCRIPT_DATA_NUM_2"); n[2]++; } }
+        if (!inCombat) kept = now; s.enchants.putAll(kept); int[] free = kept.get("Bacon_Free_Refresh_Player_Ench"); if (free != null) for (Entity e : ents.values()) if (e.cardId.equals("Bacon_Free_Refresh_Player_Ench") && e.num("CONTROLLER") == meId && e.str("ZONE").equals("PLAY")) { int n = Math.max(e.num("BACON_FREE_REFRESH_COUNT"), e.num("4536")); if (n > 0) s.tags.put("BACON_FREE_REFRESH_COUNT", n); }
+    }
     public synchronized State state() {
         State s = new State();
         s.inGame = started && gameId != 0; s.battlegrounds = bg; s.duos = duos; s.over = over; s.inCombat = inCombat;
@@ -340,7 +355,7 @@ public class GameTracker {
             s.players.add(p);
         }
         Collections.sort(s.players, new Comparator<Player>() { public int compare(Player a, Player b) { return a.place - b.place; } });
-        if (!mineSeed.equals(s.seed)) { mineSeed = s.seed; mineAt.clear(); } if (s.inGame && !s.over && !s.inCombat && !s.board.isEmpty()) mineAt.put(s.turn, new ArrayList<Minion>(s.board)); List<Minion> was = mineAt.get(s.turn - 1); if (was != null) s.before.addAll(was);
+        counts(s); if (!mineSeed.equals(s.seed)) { mineSeed = s.seed; mineAt.clear(); } if (s.inGame && !s.over && !s.inCombat && !s.board.isEmpty()) mineAt.put(s.turn, new ArrayList<Minion>(s.board)); List<Minion> was = mineAt.get(s.turn - 1); if (was != null) s.before.addAll(was);
         return s;
     }
 }

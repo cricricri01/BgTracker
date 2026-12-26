@@ -1,7 +1,6 @@
-- Téléphone : le conseil se range à gauche du classement, là où l'écran est libre ; il se glisse à droite ou au milieu
-- Étiquettes calées sur les cartes du téléphone, taverne chronodistordue comprise
-- Les choix ne s'affichent plus pendant le combat
-- Fond translucide, panneau plus compact, traductions anglaises corrigées
-- Phones: advice sits in the free space left of the leaderboard; drag it right or to the middle
-- Card tags line up on phones, Timewarped Tavern included, and no longer show during fights
-- See-through background, tighter panel, missing English fixed
+- Compteurs : or en main et au prochain tour, gemmes de sang, bonus des sorts et de la taverne, Morts-vivants, taverne chrono…
+- Le conseil compte l'or des cartes en main
+- Adversaires : leur famille à côté de chacun, toucher pour voir le dernier plateau vu ; plus de pourcentage
+- Counters: gold in hand and next turn, Blood Gems, spell and Tavern bonuses, Undead, Timewarped Tavern…
+- Advice now counts gold cards in your hand
+- Opponents: their tribe next to each one, tap for the last board seen; no more win %

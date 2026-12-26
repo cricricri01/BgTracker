@@ -177,7 +177,16 @@ class Engine {
     }
 
     // ---- recherche
+    /** Avec des cartes qui donnent de l'or en main, on compare le tour avec et sans elles. */
     static Result solve(GameTracker.State s, SimView.Data d, Advisor.Plan p, Tavern.Advice a) {
+        Result r = one(s, d, p, a); if (s.coins.isEmpty() || r == null || r.best == null) return r; List<GameTracker.Coin> l = new ArrayList<GameTracker.Coin>(s.coins); Collections.sort(l, new Comparator<GameTracker.Coin>() { public int compare(GameTracker.Coin x, GameTracker.Coin y) { boolean g = Counters.grows(x.id), h = Counters.grows(y.id); return g != h ? g ? 1 : -1 : x.gold - y.gold; } });
+        GameTracker.State t = s.copy(); for (GameTracker.Coin c : l) t.gold += c.gold; Result q = one(t, d, p, a); if (q == null || q.best == null) return r; int spent = 0, need = 0; boolean buys = false; for (Step x : q.best.steps) { if (x.kind.equals("sell")) spent -= 1; else if (!x.kind.equals("roll")) spent += x.cost; need = Math.max(need, spent); if (x.kind.equals("buy") || x.kind.equals("up")) buys = true; }
+        int miss = need - s.gold; boolean calm = q.danger.length() == 0 && s.hp > 15 && s.turn < 9; if (!buys && !calm && s.gold < 3 && !q.best.steps.isEmpty()) { buys = true; miss = 3 - s.gold; } /* menace : autant chercher */ if (!buys || miss <= 0 || q.best.value <= r.best.value + 0.3) { keepCoin(r, l); return r; }
+        List<Step> play = new ArrayList<Step>(); int got = 0; for (GameTracker.Coin c : l) { if (got >= miss) break; if (calm && Counters.grows(c.id) && miss - got < 3) { keepCoin(r, l); return r; } Step x = new Step(); x.kind = "coin"; x.id = c.id; x.text = c.name; x.why = "Donne " + c.gold + " or, de quoi faire la suite."; play.add(x); got += c.gold; }
+        int left = s.gold + got; for (Step x : q.best.steps) { if (x.kind.equals("sell")) left++; else if (!x.kind.equals("roll")) left -= x.cost; } List<Step> all = new ArrayList<Step>(play); for (Step x : q.best.steps) { if (x.kind.equals("roll")) { if (left <= 0) continue; x.cost = left; } all.add(x); } q.best.steps = all; q.ms += r.ms; return q;
+    }
+    private static void keepCoin(Result r, List<GameTracker.Coin> l) { for (GameTracker.Coin c : l) if (Counters.grows(c.id)) { r.notes.add("Garde " + c.name + " tant que l'or ne te manque pas : elle rapporte plus à chaque tour."); return; } }
+    private static Result one(GameTracker.State s, SimView.Data d, Advisor.Plan p, Tavern.Advice a) {
         long t0 = System.nanoTime(); Result r; synchronized (Engine.class) { if (cards.isEmpty() || s.tier < 1 || s.turn < 1) return null; Engine e = new Engine(s, d, p); r = e.search(a); e.guide(r); }
         r.turn = s.turn; r.ms = (System.nanoTime() - t0) / 1000000; return r;
     }

@@ -1,4 +1,2 @@
-- Réglages : « Analyser les fichiers » regarde ce que Hearthstone écrit sur l'appareil et prépare un rapport à envoyer, pseudos reconnus et identifiants masqués
-- Documentation en ligne, en français et en anglais
-- Settings: "Scan the files" looks at what Hearthstone writes on the device and prepares a report to send, with recognised names and IDs masked
-- Online documentation in French and English
+- Analyse des fichiers : les noms des fichiers restent lisibles, moins de fausses pistes
+- File scan: file names stay readable, fewer false leads

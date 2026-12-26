@@ -25,6 +25,8 @@ class Counters {
     private void buff(boolean main, String id, String name, int a, int h, String why) { if (a > 0 || h > 0) add(main, id, name, two(a, h), why); }
 
     static List<Count> of(GameTracker.State s) { Counters c = new Counters(s); if (s.inGame && s.battlegrounds && !s.over && !s.choosing && s.turn > 0) c.fill(); return c.out; }
+    /** Les plus utiles d'abord ; en debut de partie on complete a deux avec les compteurs generaux. */
+    static List<Count> top(GameTracker.State s, int max) { List<Count> l = of(s), r = new ArrayList<Count>(); for (Count c : l) if (c.main && r.size() < max) r.add(c); for (Count c : l) if (!c.main && r.size() < 2) r.add(c); return r; }
     private void fill() {
         int hand = 0; List<String> from = new ArrayList<String>(); String art = ""; for (GameTracker.Coin c : s.coins) { hand += c.gold; if (!from.contains(c.name)) from.add(c.name); if (art.length() == 0) art = c.id; }
         if (hand > 0) add(true, art, "Or en main", "+" + hand + " or", "À jouer quand tu veux : " + Engine.join(from, ", ") + ".");
@@ -45,7 +47,7 @@ class Counters {
         n = ench("BG_TTN_401pe"); if (n[0] > 0) add(own("BG_TTN_401"), "BG_TTN_401", "Automates invoqués", "" + n[0], "Chaque automate de plus renforce tous les autres.");
         int e = tag("BACON_ELEMENTAL_PLAY_COUNTER"), z = tag("NUM_SPELLS_PLAYED_THIS_GAME"), g = tag("NUM_RESOURCES_SPENT_THIS_GAME"), m = tag("NUM_FRIENDLY_MINIONS_THAT_DIED_THIS_GAME");
         if (e > 0) add(own("BG37_014"), "BG37_014", "Élémentaires joués", "" + e, "Depuis le début de la partie."); if (z > 0) add(own("BG37_330", "BG31_035"), "BG28_168", "Sorts joués", "" + z, "Depuis le début de la partie.");
-        if (s.untilChrono > 0) add(s.untilChrono == 1, "BG34_Treasure_610", "Taverne chrono", s.untilChrono + (s.untilChrono > 1 ? " tours" : " tour"), s.untilChrono == 1 ? "Au prochain tour." : "Dans " + s.untilChrono + " tours.");
+        if (s.untilChrono > 0) add(true, "BG34_Treasure_610", "Taverne chrono", s.untilChrono + (s.untilChrono > 1 ? " tours" : " tour"), s.untilChrono == 1 ? "Au prochain tour." : "Dans " + s.untilChrono + " tours.");
         if (g > 0) add(false, "BG28_810", "Or dépensé", "" + g, "Depuis le début de la partie."); if (m > 0) add(false, "BG25_013", "Serviteurs morts", "" + m, "Les tiens, depuis le début de la partie.");
     }
     /** Famille principale d'un plateau et nombre de serviteurs, "" si on ne sait pas. */

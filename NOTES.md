@@ -1,3 +1,7 @@
+- Tous les écrans : la famille de chaque adversaire est sur son portrait ; glisse-la pour ajuster
+- Compteurs visibles dès le début de la partie
+- All screens: each opponent's tribe sits on their portrait; drag to adjust
+- Counters show from the start of the game
 - Compteurs : or en main et au prochain tour, gemmes de sang, bonus des sorts et de la taverne, Morts-vivants, taverne chrono…
 - Le conseil compte l'or des cartes en main
 - Adversaires : leur famille à côté de chacun, toucher pour voir le dernier plateau vu ; plus de pourcentage

@@ -99,7 +99,7 @@ public class OverlayService extends Service implements Hs.Sink {
         savedSeed = key; String d = new SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE).format(new Date());
         Matcher m = Pattern.compile("(20\\d\\d)[_-](\\d\\d)[_-](\\d\\d)").matcher(file);
         if (m.find()) d = m.group(3) + "/" + m.group(2) + "/" + m.group(1);
-        History.save(this, s, d); recorder.finish(s, sim.data);
+        long now = System.currentTimeMillis(); String y = new SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE).format(new Date(now)), z = new SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE).format(new Date(now - 86400000L)); History.save(this, s, d, d.equals(y) || d.equals(z) ? now : 0); recorder.finish(s, sim.data);
     }
     private void request() { if (!queued) { queued = true; Ui.MAIN.postDelayed(render, 150); } }
 
@@ -170,7 +170,7 @@ ImageView logo = new ImageView(this); logo.setImageResource(R.mipmap.ic_launcher
         boolean menu = scene.length() == 0 ? !s.inGame || s.over : scene.equals("HUB") || scene.equals("BACON");
         badge.show(menu && live && focused ? scene.length() == 0 ? "HUB" : scene : "");
         if (!s.seed.equals(openSeed)) { openSeed = s.seed; open = -1; }
-        StringBuilder k = new StringBuilder().append(tab).append(small).append(tallyKey(s)).append(live).append(open).append(openComp).append(openCard).append(pins).append(calibrate).append(sim.version).append(reviewKey).append(picked).append(spotted).append(filterFam).append(filterLevel).append(sort).append(filters).append(planKey).append(folds).append(cardTier).append(cardFam).append(cardTag).append(rail).append(moveKey).append(openTag).append(roles).append(s.gold).append(s.hp).append(sim.data.spot == null ? 0 : Math.round(sim.data.spot.betterWon + sim.data.spot.won)).append(openTip).append(s.tier).append(s.tierTurn).append(s.mine).append(s.golden).append(s.inCombat).append(Stats.version).append(s.inGame).append(s.over).append(s.turn).append(s.choosing).append(s.combats.size()).append(Hs.lastError).append(tracker.truncated).append(Update.stamp());
+        StringBuilder k = new StringBuilder().append(tab).append(rating).append(small).append(tallyKey(s)).append(live).append(open).append(openComp).append(openCard).append(pins).append(calibrate).append(sim.version).append(reviewKey).append(picked).append(spotted).append(filterFam).append(filterLevel).append(sort).append(filters).append(planKey).append(folds).append(cardTier).append(cardFam).append(cardTag).append(rail).append(moveKey).append(openTag).append(roles).append(s.gold).append(s.hp).append(sim.data.spot == null ? 0 : Math.round(sim.data.spot.betterWon + sim.data.spot.won)).append(openTip).append(s.tier).append(s.tierTurn).append(s.mine).append(s.golden).append(s.inCombat).append(Stats.version).append(s.inGame).append(s.over).append(s.turn).append(s.choosing).append(s.combats.size()).append(Hs.lastError).append(tracker.truncated).append(Update.stamp());
         for (GameTracker.HeroChoice h : s.choices) k.append(h.cardId);
         for (GameTracker.Player p : s.players) k.append('|').append(p.playerId).append(p.name).append(p.place).append(',').append(p.tier).append(',').append(p.hp).append(p.next).append(p.board == null ? -1 : p.board.turn).append(p.board == null ? "" : names(p.board));
         if (k.toString().equals(signature)) return;
@@ -390,7 +390,14 @@ private void pictures(GameTracker.State s) {
         List<String> l = new ArrayList<String>(); for (Engine.Card k : new ArrayList<Engine.Card>(Engine.cards.values())) { if (k.tier != tier || cardTag.length() > 0 && !k.tags.contains(cardTag)) continue; boolean all = k.fam.contains("Tous types"), in = k.fam.isEmpty() || all || !d.complete; for (String x : k.fam) if (d.tribes.contains(x)) in = true; if (!in) continue; if (cardFam.equals("Sorts") ? !k.spell : cardFam.equals("Neutre") ? k.spell || !k.fam.isEmpty() : cardFam.length() > 0 && !k.fam.contains(cardFam) && !all) continue; l.add(k.id); }
         if (l.isEmpty()) note("Aucune carte avec ces filtres.", Ui.GOLD); else { LinearLayout g = card(Ui.CARD); grid(g, l.size() + " cartes" + (d.complete ? " dans cette partie" : ""), l); }
     }
-    private void today() { String x = History.today(this); if (x.length() > 0) { LinearLayout c = card(Ui.HI); c.addView(Ui.text(this, x, 14, Ui.GOLD, true)); } }
+    private String rating = "";
+    /** Session du jour et saisie de la cote apres la partie. */
+    private void today() {
+        final Session d = History.today(this); if (d == null) return; LinearLayout c = card(Ui.CARD); c.addView(Ui.text(this, "Aujourd'hui : " + d.line(), 14, Ui.GOLD, true)); final int n = d.games.size(); final org.json.JSONObject o = d.games.get(n - 1); final String sd = o.optString("seed"); int r = o.optInt("mmr"); String ch = Session.change(d.prior(n - 1), r);
+        if (rating.equals(sd)) { c.addView(Rating.pad(this, sd, d.prior(n - 1), r, 6, new Rating.Done() { public void set(int v) { History.rate(OverlayService.this, sd, "mmr", v); rating = ""; request(); } }), Ui.row(this, 8)); return; }
+        if (r > 0) { LinearLayout z = Ui.box(this, LinearLayout.HORIZONTAL); z.setGravity(Gravity.CENTER_VERTICAL); z.addView(Ui.num(this, "" + r, 22, Ui.TXT)); String all = d.change(), t = ch.length() > 0 ? ch + (all.length() > 0 && n > 1 ? " · " + all + " aujourd'hui" : "") : all.length() > 0 ? all + " aujourd'hui" : ""; TextView v = Ui.text(this, t, 13, Rating.tint(ch.length() > 0 ? ch : all), true); v.setPadding(Ui.dp(this, 10), 0, 0, 0); z.addView(v, Ui.lp(0, -2, 1)); c.addView(z, Ui.row(this, 6)); }
+        c.addView(Ui.button(this, r > 0 ? "Modifier ma cote" : "Noter ma cote", new View.OnClickListener() { public void onClick(View v) { Rating.close(); rating = sd; request(); } }, false), Ui.row(this, 8));
+    }
     private void open(Class<?> c, String seed) { Intent i = new Intent(this, c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); if (seed != null) i.putExtra("seed", seed); try { startActivity(i); small = true; size(); } catch (Throwable t) { Hs.lastError = "écran : " + t; } }
     private static String names(GameTracker.Board b) { StringBuilder x = new StringBuilder(); for (GameTracker.Minion m : b.minions) x.append(m.name); return x.toString(); }
     private void note(String t, int color) { TextView v = Ui.text(this, t, 13, color, false); v.setPadding(Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8)); body.addView(v); }

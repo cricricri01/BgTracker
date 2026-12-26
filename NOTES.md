@@ -1,2 +1,6 @@
-- Analyse des fichiers : les noms des fichiers restent lisibles, moins de fausses pistes
-- File scan: file names stay readable, fewer false leads
+- Session du jour : parties, place moyenne, top 4 et points de cote gagnés ou perdus
+- Ta cote : note-la après chaque partie, dans l'appli ou dans le panneau, et suis sa courbe
+- Analyse des fichiers : noms des fichiers lisibles
+- Today's session: games, average place, top 4 and rating gained or lost
+- Your rating: enter it after each game, in the app or the panel, and follow the curve
+- File scan: file names stay readable

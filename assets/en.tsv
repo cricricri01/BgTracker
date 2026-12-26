@@ -510,6 +510,30 @@ Rien sur les cotes ni les pseudos.	Nothing about ratings or player names.
 Peut-être des pseudos : {}.	Possible player names: {}.
 Peut-être des cotes : {}.	Possible ratings: {}.
 Analyse impossible : {}	Scan failed: {}
+Aujourd'hui	Today
+cote	rating
+cote {}	rating {}
+Noter ma cote	Enter my rating
+Modifier ma cote	Edit my rating
+Noter ma cote de départ	Enter my starting rating
+Ta cote après la dernière partie	Your rating after the last game
+Ta cote avant la première partie du jour	Your rating before today's first game
+Ta cote après cette partie	Your rating after this game
+Noter la cote de cette partie	Enter the rating for this game
+Cote : {}	Rating: {}
+Le chiffre affiché par Hearthstone	The number shown by Hearthstone
+Avant : {}	Before: {}
+{} : gros écart, vérifie le chiffre	{}: big gap, check the number
+{} depuis {}	{} from {}
+Effacer	Delete
+Ta cote	Your rating
+Actuelle : {} · {} sur {} parties notées.	Current: {} · {} over {} rated games.
+Dernières journées	Recent days
+{} parties · moyenne {} · top 4 : {}	{} games · average {} · top 4: {}
+{} partie · moyenne {} · top 4 : {}	{} game · average {} · top 4: {}
+{} aujourd'hui	{} today
+{} · {} aujourd'hui	{} · {} today
+{} : touche encore OK pour confirmer	{}: press OK again to confirm
 Tracker actif	Tracker running
 BG Tracker actif	BG Tracker is running
 BG Tracker actif, ouvrir le panneau	BG Tracker is running, open the panel

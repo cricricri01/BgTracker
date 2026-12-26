@@ -7,7 +7,7 @@ Assistant pour les Champs de bataille de Hearthstone, sur Android et Mac. Projet
 - `src/fr/perso/bgtracker/` : l'appli, commune à Android et au Mac.
   - Lecture : `Hs` (accès aux journaux), `GameTracker` (journal → état de la partie), `Recorder`, `History`, `Scan` (balayage des fichiers du jeu).
   - Conseils : `Engine` (meilleur tour), `Advisor` (choix), `Tavern` (montée), `Lobby`, `Graph` (synergies), `Counters`, `SimView` (pont vers le simulateur).
-  - Après la partie : `Coach` (bilan), `Replay`, `ReplayActivity`, `Review`.
+  - Après la partie : `Coach` (bilan), `Replay`, `ReplayActivity`, `Review`, `Session` (journée et cote), `Rating` (saisie et courbe).
   - Affichage : `OverlayService` (panneau, pastilles), `Dots` (étiquettes sur les cartes), `Home`, `MainActivity`, `Ui`, `Screen`.
   - Autres : `Lang` (anglais), `Sync` et `Near` (synchro), `Update`, `Direct` et `Adb` (débogage sans fil).
 - `mac/` : `rt/` réécrit `android.*` en Java2D, `src/` remplace quelques fichiers d'Android, `pkg.py` fabrique le paquet depuis Linux.

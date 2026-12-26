@@ -10,16 +10,17 @@ class History {
     static synchronized JSONArray all(Context c) {
         try { return new JSONArray(Stats.text(new File(c.getFilesDir(), "history.json"))); } catch (Exception e) { return new JSONArray(); }
     }
-    static synchronized void save(Context c, GameTracker.State s, String date) {
+    static synchronized void save(Context c, GameTracker.State s, String date, long at) {
         if (!s.battlegrounds || s.place == 0 || s.turn == 0 || s.seed.length() == 0) return;
         try {
-            JSONArray a = all(c); int at = a.length(); String review = ""; // meme partie relue : on met a jour la ligne
-            for (int i = 0; i < a.length(); i++) if (s.seed.equals(a.getJSONObject(i).optString("seed"))) { at = i; date = a.getJSONObject(i).optString("date"); review = a.getJSONObject(i).optString("review"); }
+            JSONArray a = all(c); int k = a.length(); JSONObject old = null; String review = ""; // meme partie relue : on met a jour la ligne
+            for (int i = 0; i < a.length(); i++) if (s.seed.equals(a.getJSONObject(i).optString("seed"))) { k = i; old = a.getJSONObject(i); date = a.getJSONObject(i).optString("date"); review = a.getJSONObject(i).optString("review"); }
             JSONObject ups = new JSONObject(); for (GameTracker.Player p : s.players) if (p.me) for (Map.Entry<Integer, Integer> e : p.ups.entrySet()) ups.put(String.valueOf(e.getKey()), e.getValue());
             int w = 0, l = 0, t = 0;
             for (GameTracker.Combat x : s.combats) { if (x.result > 0) w++; else if (x.result < 0) l++; else t++; }
-            a.put(at, new JSONObject().put("seed", s.seed).put("date", date).put("hero", s.myHero).put("place", s.place)
-                    .put("turn", s.turn).put("w", w).put("l", l).put("t", t).put("review", review).put("card", Stats.base(s.myHeroCard)).put("ups", ups));
+            if (old != null) at = old.optLong("at"); JSONObject o = new JSONObject().put("seed", s.seed).put("date", date).put("hero", s.myHero).put("place", s.place)
+                    .put("turn", s.turn).put("w", w).put("l", l).put("t", t).put("review", review).put("card", Stats.base(s.myHeroCard)).put("ups", ups);
+            if (at > 0) o.put("at", at); if (old != null) Sync.keep(o, old); a.put(k, o);
             write(c, a);
         } catch (Exception e) { Hs.lastError = "historique : " + e; }
     }
@@ -53,9 +54,10 @@ class History {
             try { JSONArray u = Sync.union(mine, h, first); write(c, u); return Math.max(0, u.length() - before); } catch (Exception e) { throw new IllegalStateException("enregistrement impossible"); }
         } }
     }; }
-    /** "Aujourd'hui : 2e, 5e, 1er · moyenne 2,7", vide si aucune partie. */
-    static String today(Context c) {
-        String d = new java.text.SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE).format(new Date()); JSONArray a = all(c); StringBuilder b = new StringBuilder(); int n = 0, sum = 0; for (int i = 0; i < a.length(); i++) { JSONObject o = a.optJSONObject(i); if (!d.equals(o.optString("date"))) continue; int p = o.optInt("place"); b.append(n++ > 0 ? ", " : "").append(OverlayService.place(p)); sum += p; }
-        return n == 0 ? "" : "Aujourd'hui : " + b + String.format(Locale.FRANCE, " · moyenne %.1f", sum / (double) n);
+    /** Session du jour, null si aucune partie. */
+    static Session today(Context c) { return Session.of(all(c), System.currentTimeMillis()); }
+    /** Cote notee par le joueur apres une partie, ou avant la premiere de la journee ("mmr0"). */
+    static synchronized void rate(Context c, String seed, String what, int value) {
+        try { JSONArray a = all(c); for (int i = 0; i < a.length(); i++) if (seed.equals(a.getJSONObject(i).optString("seed"))) { a.getJSONObject(i).put(what, value).put("mmrAt", System.currentTimeMillis()); write(c, a); return; } } catch (Exception e) { Hs.lastError = "cote : " + e; }
     }
 }

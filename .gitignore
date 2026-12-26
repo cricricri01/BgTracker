@@ -6,3 +6,4 @@ test/parties/
 Power.log
 __pycache__/
 .DS_Store
+hs_err_pid*.log

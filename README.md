@@ -6,6 +6,8 @@ Projet personnel et gratuit. Appli non officielle, sans lien avec Blizzard. L'ap
 
 *Battlegrounds assistant for Hearthstone: best move each turn, win odds, minion order, playable comps and game reviews. The app is available in English (Settings > Language). Unofficial, free, not affiliated with Blizzard.*
 
+**[Documentation](https://cricricri01.github.io/BgTracker/)** · installation, réglages, aide (français et anglais)
+
 ## Télécharger
 
 Les fichiers sont sur la page [Releases](https://github.com/cricricri01/BgTracker/releases/latest).

@@ -226,7 +226,7 @@ attaque subie	being attacked
 {} réagit à chaque {}.	{} reacts to each {}.
 {} nourrit {}.	{} feeds {}.
 Aujourd'hui : {} · moyenne {}	Today: {} · average {}
-en ★{}	on ★{}
+en ★{}	to ★{}
 +1 or maximum pour le reste de la partie	+1 maximum gold for the rest of the game
 +1 or à chaque début de tour	+1 gold at the start of each turn
 1 or à garder pour un tour clé	1 gold to keep for a key turn
@@ -497,6 +497,19 @@ Toi, avec ce héros ({} parties) : {}	You, with this hero ({} games): {}
 Toi, avec ce héros ({} partie) : {}	You, with this hero ({} game): {}
 Toi, tous héros ({} parties) : {}	You, all heroes ({} games): {}
 Toi, tous héros ({} partie) : {}	You, all heroes ({} game): {}
+Fichiers du jeu	Game files
+Regarde quels fichiers Hearthstone écrit sur cet appareil, et si l'un d'eux contient les cotes ou les pseudos. Rien n'est modifié ni envoyé sans toi.	Looks at which files Hearthstone writes on this device, and whether any contain ratings or player names. Nothing is changed or sent without you.
+Analyse en cours…	Scanning…
+Analyser les fichiers	Scan the files
+Envoyer le rapport	Send the report
+Voir le rapport	View the report
+Masquer le rapport	Hide the report
+Aucun fichier trouvé. Lance Hearthstone une fois, puis réessaie.	No files found. Start Hearthstone once, then try again.
+{} fichiers, {} journaux lus.	{} files, {} logs read.
+Rien sur les cotes ni les pseudos.	Nothing about ratings or player names.
+Peut-être des pseudos : {}.	Possible player names: {}.
+Peut-être des cotes : {}.	Possible ratings: {}.
+Analyse impossible : {}	Scan failed: {}
 Tracker actif	Tracker running
 BG Tracker actif	BG Tracker is running
 BG Tracker actif, ouvrir le panneau	BG Tracker is running, open the panel
@@ -760,8 +773,8 @@ Triées selon tes cartes.	Sorted by your cards.
 Triées pour {}.	Sorted for {}.
 {} compos masquées.	{} comps hidden.
 1 compos masquées.	1 comp hidden.
-Garde 3 or pour acheter : {} fois au maximum.	Keep 3 gold to buy: {} times at most.
-Garde 3 or pour acheter {} : {} fois au maximum.	Keep 3 gold to buy {}: {} times at most.
+Garde 3 or pour acheter : {} fois au maximum.	Keep 3 gold to buy: up to {}×.
+Garde 3 or pour acheter {} : {} fois au maximum.	Keep 3 gold to buy {}: up to {}×.
 avec {} or	with {} gold
 : ton héros	: your hero
 Conseillée pour ton héros, {} clé sur {}	Suggested for your hero, {} key of {}

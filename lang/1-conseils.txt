@@ -232,7 +232,7 @@ attaque subie => being attacked
 {} réagit à chaque {}. => {} reacts to each {}.
 {} nourrit {}. => {} feeds {}.
 Aujourd'hui : {} · moyenne {} => Today: {} · average {}
-en ★{} => on ★{}
+en ★{} => to ★{}
 # eco
 +1 or maximum pour le reste de la partie => +1 maximum gold for the rest of the game
 +1 or à chaque début de tour => +1 gold at the start of each turn

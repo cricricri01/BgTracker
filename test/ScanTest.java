@@ -1,0 +1,7 @@
+package fr.perso.bgtracker;
+import java.io.*; import java.nio.file.*;
+/** Balayage d'un faux dossier de jeu, et masquage de ce qui est personnel. */
+public class ScanTest { public static void main(String[] a) throws Exception {
+  final java.util.Map<String, String> f = new java.util.LinkedHashMap<String, String>(); f.put("log.config", "[Power]"); f.put("options.txt", "x=1"); f.put("Logs/H_1/Old.log", "vieux rating=1"); f.put("Logs/H_2/Zone.log", "rien"); f.put("Logs/H_3/BattleNet.log", "D 10:00 login=moi@exemple.fr authToken=abcDEF123456 opponentName=Zorro BattleTag: Bob#21234\nD rating=6120 player 144115198130930503 ip 10.0.0.12\nD rating=6121 encore\nkey: ABCDEFGHIJKLMNOPQRSTUVWXYZ0123"); f.put("Logs/H_3/Power.log", "GameState PlayerID=6, PlayerName=Moi#123\nx PlayerName=Autre"); f.put("Data/a.unity3d", "zz");
+  Scan.Report r = Scan.run(new Scan.Source() { public String files() { StringBuilder b = new StringBuilder(); for (String k : f.keySet()) b.append(f.get(k).length()).append(" ./").append(k).append('\n'); return b.toString(); } public void read(String p, Scan.Lines to) { for (String l : f.get(p).split("\n")) if (!to.line(l)) return; } });
+  System.out.println(r.summary + "\n" + r.text); for (String bad : new String[]{"moi@", "abcDEF", "Zorro", "Bob", "144115", "10.0.0", "ABCDEFGH", "Moi#", "Autre", "Old.log : "}) if (r.text.contains(bad)) throw new Exception("fuite " + bad); System.out.println("masquage ok"); } }

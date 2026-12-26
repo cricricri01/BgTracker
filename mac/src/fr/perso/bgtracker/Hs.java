@@ -14,6 +14,12 @@ class Hs {
   /** Du plus ancien au plus recent. */
   static List<File> logs(final String name) { List<File> l = new ArrayList<>(); File[] d = new File(dir(), "Logs").listFiles(); if (d != null) for (File x : d) { File f = x.isDirectory() ? new File(x, name) : x.getName().equals(name) ? x : null; if (f != null && f.isFile()) l.add(f); } final Map<File, Long> t = new HashMap<>(); for (File f : l) t.put(f, f.lastModified()); l.sort(new Comparator<File>() { public int compare(File a, File b) { return Long.compare(t.get(a), t.get(b)); } }); return l; }
   static void readAll(Sink s) throws Exception { for (File f : logs("Power.log")) { s.file(f.getPath()); try (BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) s.line(l); } } s.idle(); }
+  /** Fichiers du jeu, en lecture seule. Sur Mac le dossier contient aussi le jeu lui-meme : on ne liste que la racine et les journaux. */
+  static final Scan.Source SCAN = new Scan.Source() {
+    public String files() { StringBuilder b = new StringBuilder(); list(dir(), "", b, 0); return b.toString(); }
+    private void list(File d, String at, StringBuilder b, int deep) { File[] l = d.listFiles(); if (l != null) for (File f : l) if (f.isFile()) b.append(f.length()).append(' ').append(at).append(f.getName()).append('\n'); else if (deep < 3 && (deep > 0 || f.getName().equals("Logs"))) list(f, at + f.getName() + "/", b, deep + 1); }
+    public void read(String path, Scan.Lines to) throws Exception { if (path.contains("..")) throw new IOException("nom refusé"); try (BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(new File(dir(), path)), StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null && to.line(l)) { } } }
+  };
   static class Reader extends Thread {
     private final Sink sink; private volatile boolean stop; private File cur; private long at; private final ByteArrayOutputStream line = new ByteArrayOutputStream(512); private String scene = "";
     Reader(android.content.Context c, Sink s) { super("journal"); setDaemon(true); sink = s; } void quit() { stop = true; interrupt(); }

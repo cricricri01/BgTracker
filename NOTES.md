@@ -1,10 +1,4 @@
-- Tous les écrans : la famille de chaque adversaire est sur son portrait ; glisse-la pour ajuster
-- Compteurs visibles dès le début de la partie
-- All screens: each opponent's tribe sits on their portrait; drag to adjust
-- Counters show from the start of the game
-- Compteurs : or en main et au prochain tour, gemmes de sang, bonus des sorts et de la taverne, Morts-vivants, taverne chrono…
-- Le conseil compte l'or des cartes en main
-- Adversaires : leur famille à côté de chacun, toucher pour voir le dernier plateau vu ; plus de pourcentage
-- Counters: gold in hand and next turn, Blood Gems, spell and Tavern bonuses, Undead, Timewarped Tavern…
-- Advice now counts gold cards in your hand
-- Opponents: their tribe next to each one, tap for the last board seen; no more win %
+- Réglages : « Analyser les fichiers » regarde ce que Hearthstone écrit sur l'appareil et prépare un rapport à envoyer, pseudos reconnus et identifiants masqués
+- Documentation en ligne, en français et en anglais
+- Settings: "Scan the files" looks at what Hearthstone writes on the device and prepares a report to send, with recognised names and IDs masked
+- Online documentation in French and English

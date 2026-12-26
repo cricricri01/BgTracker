@@ -49,6 +49,11 @@ class Hs {
         }
         sink.idle();
     }
+    /** Fichiers du jeu, en lecture seule, pour le balayage des reglages. */
+    static final Scan.Source SCAN = new Scan.Source() {
+        public String files() throws Exception { return run("cd " + DIR + " && find . -maxdepth 5 -type f -exec stat -c '%s %n' {} + 2>/dev/null | head -n 4000"); }
+        public void read(String path, Scan.Lines to) throws Exception { if (path.indexOf('\'') >= 0 || path.contains("..")) throw new IOException("nom refusé"); Cmd p = open("cat '" + DIR + "/" + path + "'"); try { BufferedReader r = new BufferedReader(new InputStreamReader(p.in, "UTF-8")); String l; while ((l = r.readLine()) != null && to.line(l)) { } } finally { p.close(); } }
+    };
     static final String TAIL = "D=" + DIR + "/Logs\nc=; o=0; k=0; z=\nwhile :; do\n"
             + "n=$(ls -t $D/*/Power.log 2>/dev/null | head -n 1)\n"
             + "if [ -n \"$n\" ]; then\ns=$(stat -c %s \"$n\"); s=${s:-0}\n"

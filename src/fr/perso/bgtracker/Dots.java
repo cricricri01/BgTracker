@@ -51,11 +51,14 @@ class Dots extends View {
     }
     void hide() { if (shown) try { wm.removeView(this); } catch (Throwable ignored) { } shown = false; }
 
+    /** Place du panneau a l'ecran : aucune etiquette ne se dessine par-dessus. */
+    static final Rect cover = new Rect();
+    static boolean under(float x, float y, float w, float h) { return !cover.isEmpty() && x + w > cover.left && x - w < cover.right && y + h > cover.top && y - h < cover.bottom; }
     @Override protected void onDraw(Canvas c) {
         DisplayMetrics m = screen(); getLocationOnScreen(loc); float h = m.heightPixels, r = h * 0.0145f;
         float dx = prefs.getFloat(key + "dx", 0), scale = prefs.getFloat(key + "scale", 1), cy = y(h, prefs.getFloat(key + "dy", 0)) - loc[1];
         if (test) { for (int i = 0; i < most; i++) dot(c, x(i, most, m.widthPixels, h, dx, scale) - loc[0], cy, r, 0xFFFFFFFF, true); return; }
-        for (Mark k : marks) {
+        for (Mark k : marks) { float half = k.colors.isEmpty() ? h * 0.03f : (k.colors.size() + 0.5f) * r * 1.15f; if (under(x(k.slot, k.count, m.widthPixels, h, dx, scale), cy + loc[1], half, r)) continue;
             float cx = x(k.slot, k.count, m.widthPixels, h, dx, scale) - loc[0] - (k.colors.size() - 1) * r * 1.15f;
             if (k.label.length() > 0) { String word = Lang.tr(k.label);
                 boolean act = k.best || k.sell; paint.setTextSize(h * (act ? 0.019f : k.tag ? 0.0145f : 0.022f)); float pad = act ? r * 0.8f : k.tag ? r * 0.55f : r, tall = r * (act ? 1.15f : k.tag ? 0.85f : 1.35f), w = paint.measureText(word) / 2 + pad, mid = k.colors.isEmpty() ? x(k.slot, k.count, m.widthPixels, h, dx, scale) - loc[0] : cx - r * 1.4f - w;

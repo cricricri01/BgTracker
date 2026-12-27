@@ -11,7 +11,7 @@ import org.json.*;
 
 /** Regarde sur GitHub si une version plus recente est publiee. Sur demande, telecharge le fichier, controle son empreinte et ouvre l'installateur du systeme. */
 class Update {
-    static final String VERSION = "1.38", REPO = "cricricri01/BgTracker", PAGE = "https://github.com/" + REPO + "/releases/";
+    static final String VERSION = "1.39", REPO = "cricricri01/BgTracker", PAGE = "https://github.com/" + REPO + "/releases/";
     static volatile String version = "", url = "", notes = "", digest = "", state = ""; private static volatile long size; private static volatile boolean busy, failed; private static volatile String seen = ""; private static volatile boolean asking; private static final java.util.Map<Context, TextView> LINES = new java.util.WeakHashMap<Context, TextView>(); private static long last;
 
     static int[] parts(String v) { Matcher m = Pattern.compile("^v?(\\d{1,4})\\.(\\d{1,4})(?:\\.(\\d{1,4}))?$").matcher(v); return m.find() ? new int[]{Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), m.group(3) == null ? 0 : Integer.parseInt(m.group(3))} : null; }

@@ -1,14 +1,10 @@
-- Pouvoir du héros : le conseil tient compte de ce qu'il fait, dit quand le jouer et sur quoi, ou pourquoi le garder
-- Moins de sorts et d'or pour l'or : un sort est noté sur son effet réel, les serviteurs reprennent leur place
-- Choix du héros : seuls les héros jouables sont recommandés, ceux du passe payant sont grisés
-- Mac : les notes des héros et les étiquettes s'affichent sans réglage
-- Hero Power: advice looks at what it does, says when to use it and on what, or why to keep it
-- Fewer spells and less gold for gold's sake: spells are rated on their real effect
-- Hero choice: only playable heroes are recommended, paid-pass ones are greyed out
-- Mac: hero ratings and card tags show without any setup
-- Session du jour : parties, place moyenne, top 4 et points de cote gagnés ou perdus
-- Ta cote : note-la après chaque partie, dans l'appli ou dans le panneau, et suis sa courbe
-- Analyse des fichiers : noms des fichiers lisibles
-- Today's session: games, average place, top 4 and rating gained or lost
-- Your rating: enter it after each game, in the app or the panel, and follow the curve
-- File scan: file names stay readable
+- Objectif de croissance en haut de l'onglet Jouer : le moteur à trouver ou à nourrir, et ta croissance par tour comparée à celle des autres
+- Le même objectif reste visible quand le panneau est réduit
+- Les achats conseillés suivent cet objectif, et ton moteur n'est plus proposé à la vente sans bonne raison
+- Alerte quand tu gagnes encore mais que les autres grossissent plus vite
+- Les étiquettes du jeu ne passent plus par-dessus le panneau
+- Growth goal at the top of the Play tab: the card to find or feed, and your growth per turn compared with others
+- The same goal stays visible when the panel is collapsed
+- Buying advice follows that goal, and your scaling card is no longer sold without good reason
+- Warning when you're still winning but others are growing faster
+- Card tags no longer show on top of the panel

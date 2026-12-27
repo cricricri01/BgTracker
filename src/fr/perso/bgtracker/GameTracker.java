@@ -31,8 +31,10 @@ public class GameTracker {
         public Map<Integer, Integer> ups = new TreeMap<Integer, Integer>(); public int playerId, place, tier, hp; public String cardId = "", name = "";
         public boolean me, next, dead; public Board board;
     }
-    public static class HeroChoice { public String cardId = "", name = ""; public int position; }
-    public static class ShopCard { public int cost = -1, atk, hp; public boolean spell; public String cardId = "", name = ""; public int position; }
+    /** Heros jouables parmi les choix ; tous si le jeu n'en marque aucun comme ouvert. */
+    static List<HeroChoice> open(State s) { List<HeroChoice> r = new ArrayList<HeroChoice>(); for (HeroChoice h : s.choices) if (!h.locked) r.add(h); return r.isEmpty() ? s.choices : r; }
+    public static class HeroChoice { public boolean locked; /* reserve au passe payant */ public String cardId = "", name = ""; public int position; }
+    public static class ShopCard { public int cost = -1, atk, hp, boost; /* boost : stats ecrites sur un sort */ public boolean spell; public String cardId = "", name = ""; public int position; }
     /** Carte en main qui donne de l'or. */
     public static class Coin { public String id = "", name = ""; public int gold; }
     public static class State implements Cloneable {
@@ -40,7 +42,7 @@ public class GameTracker {
         /** Copie de surface : seuls les nombres peuvent changer sans toucher l'original. */
         State copy() { try { return (State) clone(); } catch (CloneNotSupportedException e) { throw new RuntimeException(e); } }
         public List<Minion> before = new ArrayList<Minion>(); // mon plateau a la fin du tour precedent
-        public List<ShopCard> shop = new ArrayList<ShopCard>(); public List<ShopCard> options = new ArrayList<ShopCard>(); public String source = "", power = "", powerName = ""; public int maxGold, upCost = -1, rollCost = 1, powerCost = -1, handMinions; public int gold; public List<Minion> board = new ArrayList<Minion>(); public boolean discover; public int tier, hp, tierTurn = -1; public Map<String, Integer> mine = new HashMap<String, Integer>(); public Set<String> golden = new HashSet<String>();
+        public List<ShopCard> shop = new ArrayList<ShopCard>(); public List<ShopCard> options = new ArrayList<ShopCard>(); public String source = "", power = "", powerName = ""; public String passive = ""; public int powerN1, powerN2; /* pouvoir passif et nombres ecrits sur le pouvoir actif */ public int maxGold, upCost = -1, rollCost = 1, powerCost = -1, handMinions; public int gold; public List<Minion> board = new ArrayList<Minion>(); public boolean discover; public int tier, hp, tierTurn = -1; public Map<String, Integer> mine = new HashMap<String, Integer>(); public Set<String> golden = new HashSet<String>();
         public boolean inGame, battlegrounds, duos, over, inCombat, choosing;
         public int turn, place; public String seed = "", myHero = "", myHeroCard = "";
         public List<Player> players = new ArrayList<Player>();
@@ -229,7 +231,7 @@ public class GameTracker {
         }
         if (WATCHED.contains(tag)) version++;
     }
-    private static final Set<String> WATCHED = new HashSet<String>(Arrays.asList("PLAYER_LEADERBOARD_PLACE", "PLAYER_TECH_LEVEL",
+    private static final Set<String> WATCHED = new HashSet<String>(Arrays.asList("BACON_LOCKED_MULLIGAN_HERO", "3877", "PLAYER_LEADERBOARD_PLACE", "PLAYER_TECH_LEVEL",
             "NEXT_OPPONENT_PLAYER_ID", "DAMAGE", "ARMOR", "PLAYSTATE", "HERO_ENTITY", "PLAYER_ID"));
 
     /** Plateau adverse au tout debut du combat, avant la premiere attaque. */
@@ -321,7 +323,8 @@ public class GameTracker {
             int newest = 0; for (Entity e : ents.values()) {
                 if (e.num("CONTROLLER") != meId) continue; String z = e.str("ZONE"), t = e.str("CARDTYPE"); if (z.equals("HAND") && t.equals("MINION")) s.handMinions++; if (!z.equals("PLAY")) continue;
                 if (e.cardId.startsWith("TB_BaconShopTechUp")) { if (e.id > newest) { newest = e.id; s.upCost = e.num("COST"); } } else if (e.cardId.equals("TB_BaconShop_8p_Reroll_Button")) s.rollCost = e.num("COST");
-                else if (t.equals("HERO_POWER") && e.num("HAS_ACTIVATE_POWER") == 1 && e.num("HIDE_COST") != 1) { s.power = e.cardId; s.powerName = e.name; s.powerCost = e.num("EXHAUSTED") == 1 ? -1 : e.num("COST"); }
+                else if (t.equals("HERO_POWER") && e.num("HAS_ACTIVATE_POWER") == 1 && e.num("HIDE_COST") != 1) { s.power = e.cardId; s.powerName = e.name; s.powerCost = e.num("EXHAUSTED") == 1 ? -1 : e.num("COST"); s.powerN1 = e.num("TAG_SCRIPT_DATA_NUM_1"); s.powerN2 = e.num("TAG_SCRIPT_DATA_NUM_2"); if (s.passive.length() == 0) s.passive = e.cardId; }
+                else if (t.equals("HERO_POWER") && e.cardId.length() > 0) s.passive = e.cardId;
             }
             for (Entity e : ents.values()) if (e.num("CONTROLLER") == meId && e.str("CARDTYPE").equals("MINION") && e.str("ZONE").equals("PLAY")) { Minion x = new Minion(); x.entityId = e.id; x.cardId = e.cardId; x.name = e.name; x.atk = e.num("ATK"); x.health = e.num("HEALTH") - e.num("DAMAGE"); x.golden = e.num("PREMIUM") == 1; at.put(x, e.num("ZONE_POSITION")); s.board.add(x); }
             Collections.sort(s.board, new Comparator<Minion>() { public int compare(Minion a, Minion b) { return at.get(a) - at.get(b); } });
@@ -336,10 +339,10 @@ public class GameTracker {
             for (Entity e : ents.values()) if (e.str("ZONE").equals("PLAY") && e.num("CONTROLLER") == bobId && e.num("ZONE_POSITION") > 0
                     && (e.str("CARDTYPE").equals("MINION") || e.str("CARDTYPE").equals("BATTLEGROUND_SPELL"))) l.add(e);
             Collections.sort(l, new Comparator<Entity>() { public int compare(Entity a, Entity b) { return a.num("ZONE_POSITION") - b.num("ZONE_POSITION"); } });
-            for (Entity e : l) { ShopCard c = new ShopCard(); c.cardId = e.cardId; c.name = e.name; c.position = e.num("ZONE_POSITION"); c.spell = !e.str("CARDTYPE").equals("MINION"); c.atk = e.num("ATK"); c.hp = e.num("HEALTH"); c.cost = e.num("BACON_OVERRIDE_BG_COST") > 0 ? e.num("BACON_OVERRIDE_BG_COST") : e.tags.containsKey("COST") ? e.num("COST") : -1; s.shop.add(c); }
+            for (Entity e : l) { ShopCard c = new ShopCard(); c.cardId = e.cardId; c.name = e.name; c.position = e.num("ZONE_POSITION"); c.spell = !e.str("CARDTYPE").equals("MINION"); c.atk = e.num("ATK"); c.hp = e.num("HEALTH"); if (c.spell) c.boost = e.num("TAG_SCRIPT_DATA_NUM_1") + e.num("TAG_SCRIPT_DATA_NUM_2"); c.cost = e.num("BACON_OVERRIDE_BG_COST") > 0 ? e.num("BACON_OVERRIDE_BG_COST") : e.tags.containsKey("COST") ? e.num("COST") : -1; s.shop.add(c); }
         }
         if (s.choosing) for (int id : choiceIds) {
-            Entity e = ent(id); HeroChoice h = new HeroChoice(); h.cardId = e.cardId; h.name = e.name; h.position = e.num("ZONE_POSITION"); s.choices.add(h);
+            Entity e = ent(id); HeroChoice h = new HeroChoice(); h.cardId = e.cardId; h.name = e.name; h.position = e.num("ZONE_POSITION"); h.locked = e.num("BACON_LOCKED_MULLIGAN_HERO") == 1 || e.num("3877") == 1; s.choices.add(h);
         }
         Collections.sort(s.choices, new Comparator<HeroChoice>() { public int compare(HeroChoice a, HeroChoice b) { return a.position - b.position; } });
         Entity me = ents.get(meEnt); int next = me == null ? 0 : me.num("NEXT_OPPONENT_PLAYER_ID");

@@ -25,7 +25,7 @@ class Recorder {
     private JSONObject snap(GameTracker.State s) throws JSONException {
         JSONArray sh = new JSONArray(), b = new JSONArray(); for (GameTracker.ShopCard c : s.shop) { sh.put(c.cardId + "|" + c.cost + "|" + (c.spell ? 1 : 0) + "|" + c.atk + "|" + c.hp); name(c.cardId, c.name); } for (GameTracker.Minion m : s.board) { b.put(m.cardId + "|" + m.atk + "|" + m.health + "|" + (m.golden ? 1 : 0)); name(m.cardId, m.name); }
         JSONObject m = new JSONObject(); for (Map.Entry<String, Integer> e : s.mine.entrySet()) m.put(e.getKey(), e.getValue());
-        return new JSONObject().put("g", s.gold).put("mg", s.maxGold).put("t", s.tier).put("tt", s.tierTurn).put("hp", s.hp).put("up", s.upCost).put("ro", s.rollCost).put("po", s.powerCost).put("pw", s.power).put("pn", s.powerName).put("hm", s.handMinions).put("sh", sh).put("b", b).put("m", m).put("gd", new JSONArray(s.golden));
+        return new JSONObject().put("g", s.gold).put("mg", s.maxGold).put("t", s.tier).put("tt", s.tierTurn).put("hp", s.hp).put("up", s.upCost).put("ro", s.rollCost).put("po", s.powerCost).put("pw", s.power).put("pn", s.powerName).put("pa", s.passive).put("p1", s.powerN1).put("p2", s.powerN2).put("hm", s.handMinions).put("sh", sh).put("b", b).put("m", m).put("gd", new JSONArray(s.golden));
     }
     private void step(GameTracker.State s, String line, String kind, String id, String n, String to, JSONArray options) throws JSONException {
         JSONObject t = turn(s.turn); JSONArray l = t.optJSONArray("steps"); if (l == null) t.put("steps", l = new JSONArray()); String at = line.length() > 18 ? line.substring(2, 18).trim() : "" + l.length();

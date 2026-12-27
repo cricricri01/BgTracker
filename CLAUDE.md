@@ -6,7 +6,7 @@ Assistant pour les Champs de bataille de Hearthstone, sur Android et Mac. Projet
 
 - `src/fr/perso/bgtracker/` : l'appli, commune à Android et au Mac.
   - Lecture : `Hs` (accès aux journaux), `GameTracker` (journal → état de la partie), `Recorder`, `History`, `Scan` (balayage des fichiers du jeu).
-  - Conseils : `Engine` (meilleur tour), `Advisor` (choix), `Tavern` (montée), `Lobby`, `Graph` (synergies), `Counters`, `SimView` (pont vers le simulateur).
+  - Conseils : `Engine` (meilleur tour), `Advisor` (choix), `Tavern` (montée), `Lobby`, `Graph` (synergies), `Counters`, `Powers` (effet des pouvoirs et des sorts), `SimView` (pont vers le simulateur).
   - Après la partie : `Coach` (bilan), `Replay`, `ReplayActivity`, `Review`, `Session` (journée et cote), `Rating` (saisie et courbe).
   - Affichage : `OverlayService` (panneau, pastilles), `Dots` (étiquettes sur les cartes), `Home`, `MainActivity`, `Ui`, `Screen`.
   - Autres : `Lang` (anglais), `Sync` et `Near` (synchro), `Update`, `Direct` et `Adb` (débogage sans fil).
@@ -29,6 +29,7 @@ Assistant pour les Champs de bataille de Hearthstone, sur Android et Mac. Projet
 - Tout texte affiché s'écrit en français dans le code, et sa traduction dans `lang/` : `français => anglais`, `{}` pour les parties variables.
 - Téléphone et tablette n'ont pas la même disposition de jeu : `phone()` dans `OverlayService`, constantes `P_…` dans `Dots`.
 - Le journal annonce des choses avant qu'elles soient à l'écran : `ChoiceCardMgr` dit quand un choix est vraiment visible.
+- Un nouveau pouvoir ou sort s'ajoute dans `Powers` ; sans entrée, il reçoit une note prudente. `test/BiasTest` mesure la part de sorts, serviteurs, montées et pouvoirs conseillés sur des parties enregistrées.
 - Un conseil faux est pire que pas de conseil. Dans le doute, l'appli se tait ou dit que c'est une estimation.
 
 ## Publier une version

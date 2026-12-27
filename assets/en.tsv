@@ -256,6 +256,55 @@ ton prochain sort coûte 1 or de moins	your next spell costs 1 gold less
 à la vente, donne une Aberration au choix	when sold, gives an Aberration of your choice
 à la vente, donne une Tentacule à revendre 1 or	when sold, gives a Tentacle that sells for 1 gold
 à la vente, découvre un serviteur, meilleur à chaque tour	when sold, discovers a minion, better each turn
+Réservé au passe payant	Paid pass only
+Effet que je ne sais pas noter : à toi de juger.	I can't rate this effect: your call.
+Pouvoir : disponible au tour {}.	Hero Power: available on turn {}.
+Pouvoir : disponible en taverne ★{}.	Hero Power: available at Tavern ★{}.
+Pouvoir : garde-le, il te faut un Mort-vivant.	Hero Power: keep it, you need an Undead.
+Avant d'acheter : la carte découverte peut changer tes achats.	Before buying: the card you Discover may change your buys.
+Avant d'acheter : regarde d'abord ce que tu reçois.	Before buying: see what you get first.
+Plateau plein : cherche une carte meilleure que ton plus faible, ou un triple.	Full board: look for a card better than your weakest, or a triple.
+Après tes achats : chaque serviteur acheté ce tour améliore la découverte.	After buying: each minion bought this turn improves the Discover.
+Prends toute la taverne quand plusieurs cartes te servent.	Take the whole Tavern when several cards help you.
+Prends {} sans payer ses 3 or.	Take {} without paying its 3 gold.
+Pouvoir : garde-le, rien en vente ne le mérite.	Hero Power: keep it, nothing on offer is worth it.
+Achète d'abord ce qui te plaît, puis joue-le à la place d'une actualisation en gardant 3 or.	Buy what you like first, then use it instead of a refresh, keeping 3 gold.
+À la place d'une actualisation, en gardant 3 or : tu vois les cartes de ton dernier adversaire.	Instead of a refresh, keeping 3 gold: you see your last opponent's cards.
+Quand tu veux des sorts : garde de l'or pour les acheter.	When you want spells: keep gold to buy them.
+Avant d'acheter, sur la carte la moins utile : tu en choisis une meilleure à la place.	Before buying, on the least useful card: you pick a better one instead.
+Avant d'acheter, sur la carte la moins utile de la taverne.	Before buying, on the least useful card in the Tavern.
+Après tes achats : il renforce tes serviteurs sans famille.	After buying: it buffs your minions with no tribe.
+Après tes achats : il renforce des serviteurs au hasard.	After buying: it buffs random minions.
+Après tes achats, sur un serviteur que tu vas garder : {}.	After buying, on a minion you'll keep: {}.
+Pouvoir : garde-le, il faut un serviteur à renforcer.	Hero Power: keep it, you need a minion to buff.
+Pouvoir : peu utile à ce stade, ton or sert mieux ailleurs.	Hero Power: weak at this stage, your gold is better spent elsewhere.
+En dernier, juste avant le combat, une fois ton plateau placé.	Last, right before combat, once your board is set.
+En dernier, juste avant le combat, sur {}.	Last, right before combat, on {}.
+Pouvoir : garde-le, tu n'as pas encore de serviteur.	Hero Power: keep it, you have no minion yet.
+Pouvoir : pas besoin, tu gagnes déjà ce combat.	Hero Power: no need, you already win this fight.
+Pouvoir : il ne changerait pas ce combat, garde ton or.	Hero Power: it wouldn't change this fight, keep your gold.
+Pouvoir : garde-le, tu n'as aucun Cri de guerre en jeu.	Hero Power: keep it, you have no Battlecry in play.
+Relance le meilleur Cri de guerre : {}.	Retrigger the best Battlecry: {}.
+Pouvoir : garde-le jusqu'à avoir une paire.	Hero Power: keep it until you have a pair.
+Tu as deux {} : il te donne la troisième, donc un triple.	You have two {}: it gives you the third, so a triple.
+Une seule fois dans la partie. Meilleure cible : {}.	Once per game. Best target: {}.
+Pouvoir : une seule fois dans la partie, garde-le pour une carte clé de ta compo.	Hero Power: once per game, keep it for a key card of your comp.
+Une seule fois dans la partie : {} or pour un gros tour.	Once per game: {} gold for a big turn.
+Pouvoir : une seule fois, il gagne 1 or par tour. Garde-le pour un gros tour.	Hero Power: once per game, it gains 1 gold per turn. Keep it for a big turn.
+Plus tôt tu augmentes ton or, plus il rapporte.	The sooner you raise your gold, the more it pays.
+À chaque tour : mise sur le plateau le plus fort.	Every turn: bet on the strongest board.
+Juste avant d'acheter un sort.	Right before buying a spell.
+Au début du tour, pour profiter de l'or tout de suite.	At the start of the turn, to use the gold right away.
+Pouvoir : garde-le, aucun sort en vente.	Hero Power: keep it, no spell on offer.
+Pouvoir : inutile, ta montée ne coûte plus rien.	Hero Power: no use, your upgrade is already free.
+Avant de monter : chaque or dépensé ici baisse le prix de la taverne.	Before upgrading: each gold spent here lowers the Tavern cost.
+Pouvoir : garde-le, tes serviteurs valent plus que l'échange.	Hero Power: keep it, your minions are worth more than the trade.
+Chaque niveau rend tes Zergs meilleurs.	Each level makes your Zerg better.
+Défausse la carte la moins utile de ta main.	Discard the least useful card in your hand.
+Sur ton serviteur le moins utile : {}.	On your least useful minion: {}.
+Avant d'acheter : le sort reçu peut changer ton tour.	Before buying: the spell you get may change your turn.
+Après ton meilleur sort du tour : il en donne une copie.	After your best spell of the turn: it gives a copy.
+Dès que tu as de l'or en trop : un serviteur doré au bout.	Whenever you have spare gold: a Golden minion at the end.
 Échec : {}	Failed: {}
 Erreur : {}	Error: {}
 Mes parties	My games

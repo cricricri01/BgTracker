@@ -1,0 +1,4 @@
+package fr.perso.bgtracker;
+import java.io.*; import java.util.*;
+/** Heros payants reconnus dans un vrai journal. */
+public class HeroTest { public static void main(String[] a) throws Exception { GameTracker t = new GameTracker(); BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(a[0]), "UTF-8")); String l; while ((l = r.readLine()) != null) { t.line(l); if (!l.contains("EndCurrentTaskList")) continue; GameTracker.State s = t.state(); if (!s.choosing || s.choices.size() < 4) continue; if (s.choices.get(0).position == 0) continue; for (GameTracker.HeroChoice h : s.choices) System.out.println(h.position + " " + h.name + (h.locked ? " VERROUILLE" : "")); System.out.println("jouables " + GameTracker.open(s).size()); if (GameTracker.open(s).size() != 2) throw new Exception("attendu 2"); return; } throw new Exception("pas de choix"); } }

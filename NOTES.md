@@ -1,3 +1,11 @@
+- Pouvoir du héros : le conseil tient compte de ce qu'il fait, dit quand le jouer et sur quoi, ou pourquoi le garder
+- Moins de sorts et d'or pour l'or : un sort est noté sur son effet réel, les serviteurs reprennent leur place
+- Choix du héros : seuls les héros jouables sont recommandés, ceux du passe payant sont grisés
+- Mac : les notes des héros et les étiquettes s'affichent sans réglage
+- Hero Power: advice looks at what it does, says when to use it and on what, or why to keep it
+- Fewer spells and less gold for gold's sake: spells are rated on their real effect
+- Hero choice: only playable heroes are recommended, paid-pass ones are greyed out
+- Mac: hero ratings and card tags show without any setup
 - Session du jour : parties, place moyenne, top 4 et points de cote gagnés ou perdus
 - Ta cote : note-la après chaque partie, dans l'appli ou dans le panneau, et suis sa courbe
 - Analyse des fichiers : noms des fichiers lisibles

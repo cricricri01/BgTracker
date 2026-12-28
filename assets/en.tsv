@@ -1207,7 +1207,10 @@ Objectif	Goal
 Compo et cartes à garder	Comp and cards to keep
 Toi +{} par tour, les autres environ +{}.	You +{} per turn, others about +{}.
 Repère : environ {} de stats sur le plateau au tour {}.	Benchmark: about {} stats on board by turn {}.
-Fais grossir {}	Grow {}
+Pièce à ajouter : {}	Piece to add: {}
+Ton moteur : {}	Your scaling card: {}
+Garde tes serviteurs avec Bouclier divin : chacun le fait agir une fois de plus à chaque fin de tour.	Keep your Divine Shield minions: each one makes it trigger once more at end of turn.
+Il grossit avec chaque autre automate : prends ses copies et les Assembleurs auto.	It grows with every other Automaton: take copies and Auto Assemblers.
 Trouve un moteur	Find a scaling card
 Trouve ton moteur : {}	Find your scaling card: {}
 Prépare ton moteur : {}	Plan your scaling card: {}

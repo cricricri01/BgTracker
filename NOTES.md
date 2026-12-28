@@ -1,10 +1,10 @@
-- Tablette : le conseil réduit n'est plus coupé et reste entier près du bord de l'écran
-- Tablette et Mac : les étiquettes de la taverne sont au-dessus de chaque carte et ne cachent plus le prix. Un ancien réglage manuel de leur position est remis à zéro
-- Tablette et Mac : la famille des adversaires est accrochée à gauche du portrait, sans cacher le visage ni les PV
-- « Mixte » ne s'affiche plus quand l'adversaire a trop peu de serviteurs
-- La pastille de montée se cache quand elle n'a rien à dire
-- Tablet: the collapsed advice is no longer cut off and stays fully visible near the screen edge
-- Tablet and Mac: tavern tags sit above each card and no longer hide the price. Any older manual position is reset
-- Tablet and Mac: opponents' types are attached to the left of the portrait, without hiding the face or health
-- "Mixed" no longer shows when an opponent has too few minions
-- The upgrade badge hides when it has nothing to say
+- Objectif : « Toi +… par tour » est maintenant la vraie croissance de ton plateau, mesurée sur tes derniers tours
+- Objectif : les moteurs qui agissent en fin de tour sont mieux reconnus, comme le Sanctificateur chronodistordu
+- Objectif plus stable d'un tour à l'autre
+- Automate ancestral : l'appli sait qu'il ne grossit qu'avec d'autres automates
+- « Tu gagnes encore » ne s'affiche plus après une défaite, et un combat perdu contre toute attente compte vraiment
+- Goal: "You +… per turn" is now your board's real growth, measured over your last turns
+- Goal: end-of-turn scaling cards are better recognised, such as Timewarped Sanctifier
+- Goal is more stable from turn to turn
+- Ancestral Automaton: the app knows it only grows with other Automatons
+- "You're still winning" no longer shows after a loss, and an unexpected loss now really counts

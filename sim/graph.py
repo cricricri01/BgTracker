@@ -132,6 +132,10 @@ def rules(c):
     if re.search(r'Has \+(\d+)/\+(\d+)',x): r=[a for a in r if a[0]!='static']; m=re.search(r'Has \+(\d+)/\+(\d+)',x); r.append(('discard' if 'discard' in x else 'hurt' if 'damage' in x else 'summon=Méca','stat',int(m[1])+int(m[2]),'one',''))
     return list(dict.fromkeys(r)),amp,x
 FIX={ # regles que le texte seul ne donne pas bien
+# l'automate ne grossit qu'avec d'autres automates, pas avec n'importe quel Méca
+'Ancestral Automaton':'automate>stat:6:one','Auto Assembler':'death1>summon:1:fam=Méca;death1>automate:1:-;turn>magnet:0.5:-','Prototype Builder':'start>summon:1:fam=Méca;start>automate:1:-',
+# Sanctify ne renforce que les Boucliers divins ; le Sanctificateur chronodistordu recommence une fois par bouclier (mesure : +25/+15 par tour avec 4 boucliers)
+'Timewarped Sanctifier':'end1>cast:1:-;end1>stat:8:shields2','Surging Sanctifier':'caston>cast:1:-;caston>stat:6:shields;start>shield:1:-',
 'Gatekeeper Amalgam':'caston>cast:1:-;caston>stat:6:type','Lurking Leviathan':'summon=Bête>stat:6:one','Razorfen Vineweaver':'rally1>gem:4:-','Squirky':'cast>stat:6:one','Polarizing Beatboxer':'magnet>magnet:1:-;magnet>stat:6:one',
 'Timewarped Whirl-O-Tron':'start>redeath:2:-','Timewarped Electron':'cast>magnet:0.5:-;cast>stat:4:fam=Méca','Ruthless Pursuer':'sold>cast:2:-;sold>stat:8:one','Timewarped Shivarra':'consume>stat:14:one','Decoy Conjurer':'turn>hand:0.7:-;turn>play:0.7:-;turn>gold:1.2:-',
 'Timewarped Stormcloud':'death1>play=Élémentaire:1:-;death1>hand:1:-;avenge>play=Élémentaire:1:-;avenge>hand:1:-','Timewarped Riplash':'death1>cast:1:-;death1>hand:1:-;death1>stat:4:one','Timewarped Voidpriest':'discard>hand:1:-','Timewarped Botani':'end1>hand:1:-;end1>play:1:-;end1>sell:0.6:-;end1>gold:0.8:-',

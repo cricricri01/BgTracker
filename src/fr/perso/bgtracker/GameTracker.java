@@ -41,7 +41,7 @@ public class GameTracker {
         public List<Coin> coins = new ArrayList<Coin>(); public Map<String, Integer> tags = new HashMap<String, Integer>(); public Map<String, int[]> enchants = new HashMap<String, int[]>(); public int untilChrono; // compteurs
         /** Copie de surface : seuls les nombres peuvent changer sans toucher l'original. */
         State copy() { try { return (State) clone(); } catch (CloneNotSupportedException e) { throw new RuntimeException(e); } }
-        public List<Minion> before = new ArrayList<Minion>(); // mon plateau a la fin du tour precedent
+        public double grew = -1; /* stats gagnees par tour par mon plateau, mesurees sur mes derniers combats ; -1 = inconnu */ public List<Minion> before = new ArrayList<Minion>(); // mon plateau a la fin du tour precedent
         public List<ShopCard> shop = new ArrayList<ShopCard>(); public List<ShopCard> options = new ArrayList<ShopCard>(); public String source = "", power = "", powerName = ""; public String passive = ""; public int powerN1, powerN2; /* pouvoir passif et nombres ecrits sur le pouvoir actif */ public int maxGold, upCost = -1, rollCost = 1, powerCost = -1, handMinions; public int gold; public List<Minion> board = new ArrayList<Minion>(); public boolean discover; public int tier, hp, tierTurn = -1; public Map<String, Integer> mine = new HashMap<String, Integer>(); public Set<String> golden = new HashSet<String>();
         public boolean inGame, battlegrounds, duos, over, inCombat, choosing;
         public int turn, place; public String seed = "", myHero = "", myHeroCard = "";
@@ -358,7 +358,7 @@ public class GameTracker {
             s.players.add(p);
         }
         Collections.sort(s.players, new Comparator<Player>() { public int compare(Player a, Player b) { return a.place - b.place; } });
-        counts(s); if (!mineSeed.equals(s.seed)) { mineSeed = s.seed; mineAt.clear(); } if (s.inGame && !s.over && !s.inCombat && !s.board.isEmpty()) mineAt.put(s.turn, new ArrayList<Minion>(s.board)); List<Minion> was = mineAt.get(s.turn - 1); if (was != null) s.before.addAll(was);
+        counts(s); if (!mineSeed.equals(s.seed)) { mineSeed = s.seed; mineAt.clear(); } if (s.inGame && !s.over && !s.inCombat && !s.board.isEmpty()) mineAt.put(s.turn, new ArrayList<Minion>(s.board)); List<Minion> was = mineAt.get(s.turn - 1); if (was != null) s.before.addAll(was); s.grew = Engine.grew(mineAt.get(s.turn - 1), mineAt.get(s.turn - 2), mineAt.get(s.turn - 3));
         return s;
     }
 }

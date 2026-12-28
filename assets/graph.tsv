@@ -78,7 +78,7 @@ BG31_818	P	2	Élémentaire	3	4	sold>stat:1:all
 BG31_835	P	6	Mort-vivant	8	8	avenge>hand:1:-;avenge>play=Mort-vivant:1:-;avenge>sell:0.6:-;avenge>gold:0.8:-;death1>summon:1:-	
 BG31_871	P	6	Démon	6	2	cast>consume:1:-;cast>stat:14:one	
 BG31_999	P	7	Mort-vivant	16	4	start>redeath:1:-;start>death:1:-;death1>summon:1:-	
-BG32_172	P	3	Méca	2	2	death1>summon:1:fam=Méca;turn>magnet:0.5:-	
+BG32_172	P	3	Méca	2	2	death1>summon:1:fam=Méca;death1>automate:1:-;turn>magnet:0.5:-	
 BG32_235	P	3	Pirate	3	5	end1>stat:2:two	
 BG32_236	P	1	Pirate	2	2	start>shield:1:-	
 BG32_237	P	3		4	5	cry1>spells:2:-	
@@ -336,7 +336,7 @@ BG37_013	P	5	Élémentaire	5	5	sold>hand:1:-;sold>cast:1:-
 BG37_014	P	6	Élémentaire	9	3	death1>stat:5:fam=Élémentaire:c	
 BG37_015	P	3	Élémentaire	3	3	end1>hand:1:-;end1>cast:1:-;end1>caston:0.5:-;end1>stat:4:one	
 BG37_016	P	4	Élémentaire	4	4	cry1>hand:1:-;cry1>cast:1:-;cry1>caston:0.5:-;cry1>stat:4:one;death1>hand:1:-;death1>cast:1:-;death1>caston:0.5:-;death1>stat:4:one	
-BG37_018	P	4	Méca	2	6	start>summon:1:fam=Méca	
+BG37_018	P	4	Méca	2	6	start>summon:1:fam=Méca;start>automate:1:-	
 BG37_019	P	4	Méca	4	4	shield>stat:2:all	
 BG37_022	P	5	Murloc	4	6	play>hand:0.333:-;play>cast:0.333:-;play>caston:0.167:-;play>stat:1.333:one	
 BG37_023	P	5	Murloc	6	8	end1>cast:1:-	
@@ -356,7 +356,7 @@ BG37_052	P	5	Aberration	4	8	turn>discard:3:-;turn>gold:3:-
 BG37_054	P	4	Aberration	2	7	avenge>stat:14:deity	
 BG37_110	P	4	Mort-vivant	4	4	caston>summon:1:fam=Mort-vivant	
 BG37_170	C	3	Méca	6	6		
-BG37_173	P	6	Méca	4	8	caston>cast:1:-;caston>stat:6:all;start>shield:1:-	
+BG37_173	P	6	Méca	4	8	caston>cast:1:-;caston>stat:6:shields;start>shield:1:-	
 BG37_176	C	5	Méca	7	7	start>shield:1:-	
 BG37_178	P	6	Méca	6	6	shield>spells:2:-	
 BG37_180	P	3	Méca	3	1	shield>hand:0.4:-;shield>play=Méca:0.4:-;shield>sell:0.24:-;shield>gold:0.32:-;shield>magnet:0.4:-;start>shield:1:-	
@@ -396,7 +396,7 @@ BG37_886	P	4	Élémentaire	7	7	bonus>hand:0.125:-;bonus>bonus:0.25:-
 BG37_887	P	3	Élémentaire	6	5	bonus>stat:7:one	
 BG37_888	P	6	Élémentaire	6	6	bonus>stat:12:all	
 BG37_Giant_170	C	3	Méca	6	8	sold>hand:2:-;sold>play=Méca:2:-;sold>sell:1.2:-;sold>gold:1.6:-;sold>magnet:2:-	
-BG37_Giant_171	C	5	Méca	7	4	end1>cast:1:-;end1>stat:6:all	
+BG37_Giant_171	C	5	Méca	7	4	end1>cast:1:-;end1>stat:8:shields2	
 BG37_Giant_172	C	5	Méca	3	8	start>bonus:1:-;start>shield:1:-	
 BG37_Giant_230	C	3	Pirate	5	4	cry1>gold:1:-;cry1>hand:1:-;death1>gold:1:-;death1>hand:1:-;rally1>gold:1:-;rally1>hand:1:-	
 BG37_Giant_231	C	5	Pirate	5	7	turn>gold:2:-	
@@ -479,4 +479,4 @@ BG_BOT_911	P	2	Méca	2	4	turn>magnet:0.5:-
 BG_CFM_315	P	1	Bête	1	1	cry1>summon:1:fam=Bête	
 BG_DEEP_015	P	3	Mort-vivant/Méca	3	1	start>reborn:1:-;start>redeath:1:-	
 BG_LOE_077	P	5		2	4		cry=2
-BG_TTN_401	P	2	Méca	3	4	summon=Méca>stat:6:one	
+BG_TTN_401	P	2	Méca	3	4	automate>stat:6:one	

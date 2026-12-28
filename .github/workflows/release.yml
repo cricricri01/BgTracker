@@ -1,4 +1,4 @@
-# Compile l'appli Android et l'appli Mac, puis publie la release.
+# Compile les applis Android, Windows et Mac, puis publie la release.
 # Se lance a la main : onglet Actions > Publier une version > Run workflow.
 # Il faut le secret CLE_SIGNATURE : le fichier perso.keystore en base64.
 name: Publier une version
@@ -20,12 +20,12 @@ jobs:
           [ -n "$CLE" ] || { echo "::error::Le secret CLE_SIGNATURE manque (Settings > Secrets and variables > Actions)."; exit 1; }
           printf %s "$CLE" | tr -d ' \r\n' | base64 -d > perso.keystore
           V=$(sed -n 's/.*String VERSION = "\([0-9.]*\)".*/\1/p' src/fr/perso/bgtracker/Update.java); echo "V=$V" >> "$GITHUB_ENV"; echo "Version $V"
-          FAIT=$(gh release view "v$V" --json assets,isPrerelease,isDraft --jq '(.assets|length)>=2 and (.isPrerelease or .isDraft|not)' 2>/dev/null || true)
+          FAIT=$(gh release view "v$V" --json assets,isPrerelease,isDraft --jq '(.assets|length)>=3 and (.isPrerelease or .isDraft|not)' 2>/dev/null || true)
           [ "$FAIT" != true ] || { echo "::error::La version $V est deja publiee. Il faut un nouveau numero."; exit 1; }
       - name: Outils
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq aapt apksigner zipalign dalvik-exchange libandroid-23-java android-sdk-platform-23 android-framework-res openjdk-21-jdk-headless libandroid-json-org-java
+          sudo apt-get install -yq aapt apksigner zipalign dalvik-exchange libandroid-23-java android-sdk-platform-23 android-framework-res openjdk-21-jdk-headless libandroid-json-org-java nsis libjmdns-java libslf4j-java unzip
           J=$(ls -d /usr/lib/jvm/java-21-openjdk-*); echo "JAVA_HOME=$J" >> "$GITHUB_ENV"; echo "$J/bin" >> "$GITHUB_PATH"
           pip install --break-system-packages -q ziglang==0.17.1 pillow
       - name: Appli Android
@@ -36,11 +36,15 @@ jobs:
         run: |
           sh mac/prepare.sh "$RUNNER_TEMP/mac"
           python3 mac/pkg.py "$RUNNER_TEMP/mac" "$PWD/dist/BGTracker-Mac.pkg"
+      - name: Appli Windows
+        run: |
+          sh win/prepare.sh "$RUNNER_TEMP/win"
+          python3 win/build.py "$RUNNER_TEMP/win" "$PWD/dist/BGTracker-Windows.exe"
       - name: Publication
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           rm -f perso.keystore
           gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --draft --target "$GITHUB_SHA" --title "BG Tracker $V" --notes-file NOTES.md
-          gh release upload "v$V" dist/BGTracker.apk dist/BGTracker-Mac.pkg --clobber
+          gh release upload "v$V" dist/BGTracker.apk dist/BGTracker-Windows.exe dist/BGTracker-Mac.pkg --clobber
           gh release edit "v$V" --draft=false --prerelease=false --latest --title "BG Tracker $V" --notes-file NOTES.md

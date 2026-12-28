@@ -76,7 +76,7 @@ abstract class Home extends Activity {
         LinearLayout to = side == null ? list : side; if (Update.url.length() > 0) Update.card(this, panel(to, "Version " + Update.version + " disponible"), mine);
         session(to); JSONArray a = History.all(this); if (a.length() > 0) { final JSONObject o = a.optJSONObject(a.length() - 1); LinearLayout q = panel(to, "Dernière partie"); q.addView(row(o, false), Ui.row(this, 8)); }
         LinearLayout t = panel(to, "Apprendre"); dim(t, "Tutos courts et exercices tirés de tes parties."); button(t, "Ouvrir les tutos", false, 10, open(LearnActivity.class));
-        LinearLayout s = panel(to, "Tes autres appareils"); boolean linked = Near.peers(this).length() > 0; dim(s, linked ? Near.state.length() > 0 ? Near.state : "Appareils associés. La synchro se fait quand les deux applis sont ouvertes." : "Retrouve tes parties sur ton téléphone, ta tablette et ton Mac."); button(s, linked ? "Synchroniser" : "Associer un appareil", false, 10, open(SyncActivity.class));
+        LinearLayout s = panel(to, "Tes autres appareils"); boolean linked = Near.peers(this).length() > 0; dim(s, linked ? Near.state.length() > 0 ? Near.state : "Appareils associés. La synchro se fait quand les deux applis sont ouvertes." : "Retrouve tes parties sur ton téléphone, ta tablette et ton ordinateur."); button(s, linked ? "Synchroniser" : "Associer un appareil", false, 10, open(SyncActivity.class));
     }
 
     // ---- page Mes parties

@@ -14,7 +14,7 @@ import java.util.concurrent.*;
 class Ui {
     static final int BG = 0xF0161A20, /* verre : on voit le jeu a travers */ GLASS = 0xBE161B22, EDGE = 0x2EFFFFFF, CARD = 0xFF1D222A, HI = 0xFF2A313B, TXT = 0xFFF4F2EE, DIM = 0xFFB4BAC4, GOLD = 0xFFFFC65C, GREEN = 0xFF7FD6C2, RED = 0xFFFF9A76;
     static final Handler MAIN = new Handler(Looper.getMainLooper());
-    static final boolean MAC = "Mac".equals(android.os.Build.MODEL);
+    static final boolean WIN = "Windows".equals(android.os.Build.MODEL), MAC = WIN || "Mac".equals(android.os.Build.MODEL); // MAC : version ordinateur, Mac ou Windows
     static int dp(Context c, float v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
     static TextView text(Context c, CharSequence s, float sp, int color, boolean bold) {
         TextView t = new TextView(c); t.setText(s instanceof android.text.SpannableString ? s : Lang.tr(s)); t.setTextSize(sp); t.setTextColor(color);

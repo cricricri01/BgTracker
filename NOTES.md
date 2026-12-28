@@ -1,10 +1,6 @@
-- Objectif : « Toi +… par tour » est maintenant la vraie croissance de ton plateau, mesurée sur tes derniers tours
-- Objectif : les moteurs qui agissent en fin de tour sont mieux reconnus, comme le Sanctificateur chronodistordu
-- Objectif plus stable d'un tour à l'autre
-- Automate ancestral : l'appli sait qu'il ne grossit qu'avec d'autres automates
-- « Tu gagnes encore » ne s'affiche plus après une défaite, et un combat perdu contre toute attente compte vraiment
-- Goal: "You +… per turn" is now your board's real growth, measured over your last turns
-- Goal: end-of-turn scaling cards are better recognised, such as Timewarped Sanctifier
-- Goal is more stable from turn to turn
-- Ancestral Automaton: the app knows it only grows with other Automatons
-- "You're still winning" no longer shows after a loss, and an unexpected loss now really counts
+- Nouveau : BG Tracker existe pour Windows 10 et 11, avec les mêmes conseils que sur Android et Mac
+- Windows : les panneaux suivent la fenêtre du jeu, même en mode fenêtré ou sur un second écran
+- Windows : les étiquettes laissent passer les clics vers le jeu
+- New: BG Tracker is available for Windows 10 and 11, with the same advice as on Android and Mac
+- Windows: the panels follow the game window, even in windowed mode or on a second screen
+- Windows: card tags let clicks through to the game

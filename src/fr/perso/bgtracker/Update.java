@@ -11,7 +11,7 @@ import org.json.*;
 
 /** Regarde sur GitHub si une version plus recente est publiee. Sur demande, telecharge le fichier, controle son empreinte et ouvre l'installateur du systeme. */
 class Update {
-    static final String VERSION = "1.41", REPO = "cricricri01/BgTracker", PAGE = "https://github.com/" + REPO + "/releases/";
+    static final String VERSION = "1.42", REPO = "cricricri01/BgTracker", PAGE = "https://github.com/" + REPO + "/releases/";
     static volatile String version = "", url = "", notes = "", digest = "", state = ""; private static volatile long size; private static volatile boolean busy, failed; private static volatile String seen = ""; private static volatile boolean asking; private static final java.util.Map<Context, TextView> LINES = new java.util.WeakHashMap<Context, TextView>(); private static long last;
 
     static int[] parts(String v) { Matcher m = Pattern.compile("^v?(\\d{1,4})\\.(\\d{1,4})(?:\\.(\\d{1,4}))?$").matcher(v); return m.find() ? new int[]{Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), m.group(3) == null ? 0 : Integer.parseInt(m.group(3))} : null; }
@@ -29,10 +29,10 @@ class Update {
         synchronized (Update.class) { long t = System.currentTimeMillis(); if (busy || asking || !force && t - last < 3600000L) return; last = t; asking = true; } if (force) found.run();
         new Thread("mise a jour") { @Override public void run() { try {
             InputStream in = Stats.open(System.getProperty("bg.update", "https://api.github.com/repos/" + REPO + "/releases/latest")); ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] k = new byte[8192]; int n; try { while ((n = in.read(k)) > 0 && b.size() < 1000000) b.write(k, 0, n); } finally { in.close(); }
-            String[] r = read(b.toString("UTF-8"), VERSION, Ui.MAC ? ".pkg" : ".apk"); if (r == null) { url = ""; state = ""; seen = "Tu as la dernière version."; return; } seen = ""; if (!r[1].equals(url)) { state = ""; failed = false; } version = r[0]; notes = r[2]; digest = r[3]; size = Long.parseLong(r[4]); url = r[1];
+            String[] r = read(b.toString("UTF-8"), VERSION, Ui.WIN ? ".exe" : Ui.MAC ? ".pkg" : ".apk"); if (r == null) { url = ""; state = ""; seen = "Tu as la dernière version."; return; } seen = ""; if (!r[1].equals(url)) { state = ""; failed = false; } version = r[0]; notes = r[2]; digest = r[3]; size = Long.parseLong(r[4]); url = r[1];
         } catch (Throwable t) { synchronized (Update.class) { last = 0; } seen = (t.getMessage() + "").contains("HTTP 403") ? "Trop de vérifications. Réessaie dans une heure." : "Vérification impossible. Regarde ta connexion."; } finally { asking = false; Ui.MAIN.post(found); } } }.start();
     }
-    static File file(Context c) { return new File(new File(c.getCacheDir(), "maj"), Ui.MAC ? "BGTracker-Mac.pkg" : "BGTracker.apk"); }
+    static File file(Context c) { return new File(new File(c.getCacheDir(), "maj"), Ui.WIN ? "BGTracker-Windows.exe" : Ui.MAC ? "BGTracker-Mac.pkg" : "BGTracker.apk"); }
     /** L'installateur vient d'etre ouvert. */
     static boolean ready() { return !busy && !failed && state.length() > 0; }
     /** Change quand l'affichage doit etre refait ; la progression, elle, est ecrite directement. */

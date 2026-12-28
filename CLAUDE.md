@@ -26,6 +26,7 @@ Assistant pour les Champs de bataille de Hearthstone, sur Android, Windows et Ma
 ## Règles de code
 
 - Android : Java 8 sans lambda ni référence de méthode (`dalvik-exchange` ne les accepte pas). Compilé avec le SDK 23, cible 36, minimum 26 : une API plus récente passe par réflexion.
+- Remplacer un fichier : toujours `Stats.swap`, jamais `File.renameTo`, qui échoue sous Windows quand la cible existe.
 - Pas de XML d'interface : tout est créé en Java avec `Ui`. Pas de réseau ni de lecture de fichier sur le fil d'affichage.
 - Toute modification dans `src/` doit aussi compiler avec `mac/compile.sh`. Si une méthode d'Android manque dans `mac/rt`, l'ajouter.
 - Tout texte affiché s'écrit en français dans le code, et sa traduction dans `lang/` : `français => anglais`, `{}` pour les parties variables.

@@ -24,6 +24,8 @@ class History {
             write(c, a);
         } catch (Exception e) { Hs.lastError = "historique : " + e; }
     }
+    /** Partie enregistree en entier, avec sa ligne dans l'historique. */
+    static synchronized boolean complete(Context c, String seed) { JSONObject g = game(c, seed); if (g == null || !g.optBoolean("over")) return false; JSONArray a = all(c); for (int i = 0; i < a.length(); i++) { JSONObject o = a.optJSONObject(i); if (o != null && seed.equals(o.optString("seed"))) return true; } return false; }
     static synchronized void attach(Context c, String seed, String review) {
         try { JSONArray a = all(c); for (int i = 0; i < a.length(); i++) if (seed.equals(a.getJSONObject(i).optString("seed"))) { a.getJSONObject(i).put("review", review); write(c, a); return; } }
         catch (Exception e) { Hs.lastError = "historique : " + e; }
@@ -31,14 +33,14 @@ class History {
     private static void write(Context c, JSONArray a) throws Exception {
             File f = new File(c.getFilesDir(), "history.json"), n = new File(c.getFilesDir(), "history.tmp");
             FileOutputStream o = new FileOutputStream(n); try { o.write(a.toString().getBytes("UTF-8")); } finally { o.close(); }
-            n.renameTo(f);
+            Stats.swap(n, f);
     }
     // ---- parties detaillees, une par fichier, 300 au plus
     private static File dir(Context c) { File d = new File(c.getFilesDir(), "games"); d.mkdirs(); return d; }
     static synchronized JSONObject game(Context c, String seed) { try { return new JSONObject(Stats.text(new File(dir(c), seed.replaceAll("[^0-9A-Za-z-]", "") + ".json"))); } catch (Exception e) { return null; } }
     static synchronized void game(Context c, String seed, JSONObject g) {
         try {
-            File f = new File(dir(c), seed.replaceAll("[^0-9A-Za-z-]", "") + ".json"), t = new File(dir(c), "tmp"); FileOutputStream o = new FileOutputStream(t); try { o.write(g.toString().getBytes("UTF-8")); } finally { o.close(); } t.renameTo(f);
+            File f = new File(dir(c), seed.replaceAll("[^0-9A-Za-z-]", "") + ".json"), t = new File(dir(c), "tmp"); FileOutputStream o = new FileOutputStream(t); try { o.write(g.toString().getBytes("UTF-8")); } finally { o.close(); } Stats.swap(t, f);
             File[] l = dir(c).listFiles(); if (l != null && l.length > 300) { File old = l[0]; for (File x : l) if (x.lastModified() < old.lastModified()) old = x; old.delete(); }
         } catch (IOException e) { Hs.lastError = "partie : " + e; }
     }

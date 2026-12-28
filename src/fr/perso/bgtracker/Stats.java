@@ -56,10 +56,12 @@ class Stats {
         try {
             InputStream in = open(url); OutputStream o = new FileOutputStream(t);
             try { byte[] b = new byte[16384]; int n; while ((n = in.read(b)) > 0) o.write(b, 0, n); } finally { o.close(); in.close(); }
-            if (!t.renameTo(f)) throw new IOException("cache");
+            swap(t, f);
         } catch (IOException e) { if (!f.exists()) throw e; }
         return f;
     }
+    /** Remplace f par t. File.renameTo ne suffit pas : sous Windows il echoue des que f existe. */
+    static void swap(File t, File f) throws IOException { try { android.system.Os.rename(t.getPath(), f.getPath()); } catch (Throwable e) { if (!t.renameTo(f)) throw new IOException("écriture impossible : " + e.getMessage()); } }
     static String text(File f) throws IOException {
         InputStream in = new FileInputStream(f); ByteArrayOutputStream o = new ByteArrayOutputStream();
         try { byte[] b = new byte[16384]; int n; while ((n = in.read(b)) > 0) o.write(b, 0, n); } finally { in.close(); }
@@ -182,7 +184,7 @@ class Stats {
                             w.write(id + "\t" + clean(x.name) + "\t" + x.tier + "\t" + x.atk + "\t" + x.hp + "\t" + x.race + "\t" + x.text + "\n");
                     }
                 } finally { r.close(); w.close(); }
-                if (!t.renameTo(f)) throw new IOException("cache cartes");
+                swap(t, f);
             } catch (IOException e) { if (!f.exists()) throw e; }
         }
         BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(f), "UTF-8")); String l;

@@ -1,12 +1,6 @@
-- Synchro : un appareil déjà associé peut de nouveau en rejoindre un autre, par exemple ton téléphone avec ton PC après ta tablette
-- Synchro : chaque appareil peut appeler l'autre, utile quand un pare-feu bloque un sens
-- Windows : la synchro cherche sur toutes les cartes réseau
-- Nouveau : BG Tracker existe pour Windows 10 et 11, avec les mêmes conseils que sur Android et Mac
-- Windows : les panneaux suivent la fenêtre du jeu, même en mode fenêtré ou sur un second écran
-- Windows : les étiquettes laissent passer les clics vers le jeu
-- Sync: a device that is already paired can join another one again, such as your phone with your PC after your tablet
-- Sync: either device can call the other, which helps when a firewall blocks one direction
-- Windows: sync looks on every network card
-- New: BG Tracker is available for Windows 10 and 11, with the same advice as on Android and Mac
-- Windows: the panels follow the game window, even in windowed mode or on a second screen
-- Windows: card tags let clicks through to the game
+- Windows : les parties jouées, synchronisées ou importées sont enfin toutes gardées. Avant, seule la première l'était
+- Windows : les stats en ligne et les noms de cartes se mettent bien à jour après le premier jour
+- « Importer depuis le journal » est aussi en bas de Mes parties, et répare les parties enregistrées à moitié
+- Windows: games you play, sync or import are now all kept. Before, only the first one was
+- Windows: online stats and card names now update properly after the first day
+- "Import from the log" is also at the bottom of My games, and repairs half-saved games

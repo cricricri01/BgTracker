@@ -60,7 +60,7 @@ class Ui {
                     catch (IOException e) { if (!String.valueOf(e.getMessage()).startsWith("HTTP 4")) throw e; in = Stats.open("https://art.hearthstonejson.com/v1/render/latest/frFR/256x/" + id + ".png"); }
                     OutputStream o = new FileOutputStream(t);
                     try { byte[] q = new byte[8192]; int n; while ((n = in.read(q)) > 0) o.write(q, 0, n); } finally { o.close(); in.close(); }
-                    t.renameTo(f);
+                    Stats.swap(t, f);
                 }
                 BitmapFactory.Options op = new BitmapFactory.Options(); op.inSampleSize = 2;
                 final Bitmap raw = BitmapFactory.decodeFile(f.getPath(), op), x = raw == null ? null : trim(raw);

@@ -26,6 +26,10 @@ Les fichiers sont sur la page [Releases](https://github.com/cricricri01/BgTracke
 
 L'appli prévient quand une nouvelle version est publiée ici, et un bouton la télécharge puis ouvre l'installateur. C'est toujours toi qui confirmes.
 
+## Code signing policy
+
+Le fichier Windows n'est pas encore signé : une demande est en préparation auprès de la fondation SignPath, qui signe gratuitement des logiciels libres. *The Windows file isn't signed yet; an application to the SignPath Foundation is being prepared.* Rôles, confidentialité et règles de signature : [Code signing policy](CODE_SIGNING.md).
+
 ## Fonctionnement
 
 L'appli lit les journaux que Hearthstone écrit sur l'appareil. Elle ne modifie pas le jeu et ne joue pas à ta place ; elle ajoute seulement quelques lignes à `log.config` et `client.config` pour activer ces journaux. Les parties restent sur tes appareils ; la synchro se fait directement de l'un à l'autre, chiffrée.

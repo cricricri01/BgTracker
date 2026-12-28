@@ -10,10 +10,10 @@ import java.util.*;
 class Dots extends View {
     static final int[] COLORS = {0xFF5CE08A, 0xFF5AA9FF, 0xFFC98CFF};
     // Mesures en fraction de la hauteur d'ecran : la taverne est centree et proportionnelle a la hauteur.
-    static final float CENTER = 0.503f, STEP = 0.1275f, TOP = 0.222f; // taverne
+    static final float CENTER = 0.503f, T_CENTER = 0.5007f, STEP = 0.1285f, TOP = 0.267f; // taverne, mesuree sur Galaxy Tab S9 FE, 2304 x 1440 : juste au-dessus de l'etoile de niveau, sans cacher le prix
     static final float HERO_STEP = 0.315f, HERO_TOP = 0.27f; // choix du heros
     static final float PICK_STEP = 0.30f, PICK_TOP = 0.235f; // decouverte et autres choix
-    static final float BOARD_TOP = 0.452f; // mon plateau : position estimee, reglable
+    static final float BOARD_TOP = 0.466f; // mon plateau : bord haut des serviteurs, reglable
     // Telephone (interface plus grosse), mesure sur des captures de Galaxy S23, 2340 x 1080
     static final float P_CENTER = 0.4972f, P_STEP = 0.1803f, P_TOP = 0.241f, P_BOARD = 0.503f, P_PICK_CENTER = 0.4987f, P_PICK = 0.1889f, P_PICK_TOP = 0.241f;
     static final int SHOP = 0, HERO = 1, PICK = 2, BOARD = 3;
@@ -24,9 +24,9 @@ class Dots extends View {
     private final SharedPreferences prefs; private final WindowManager wm; private boolean shown;
     private List<Mark> marks = new ArrayList<Mark>(); boolean test;
 
-    Dots(Context c, WindowManager w, SharedPreferences p, int kind) { super(c); wm = w; prefs = p; this.kind = kind; DisplayMetrics q = c.getResources().getDisplayMetrics(); phone = (!Ui.MAC || System.getProperty("bg.phone") != null) && Math.min(q.widthPixels, q.heightPixels) < 500 * q.density; boolean mine = phone && (kind == SHOP || kind == BOARD); gap = mine ? P_STEP : kind == HERO ? HERO_STEP : kind == PICK ? PICK_STEP : STEP; top = mine ? kind == SHOP ? P_TOP : P_BOARD : kind == HERO ? HERO_TOP : kind == PICK ? PICK_TOP : kind == BOARD ? BOARD_TOP : TOP; key = mine ? kind == SHOP ? "ms" : "mb" : kind == HERO ? "h" : kind == PICK ? "p" : kind == BOARD ? "b" : ""; most = kind == HERO ? 4 : kind == PICK ? 3 : 7; paint.setTextAlign(Paint.Align.CENTER); paint.setTypeface(Ui.font(c, 1)); }
+    Dots(Context c, WindowManager w, SharedPreferences p, int kind) { super(c); wm = w; prefs = p; this.kind = kind; DisplayMetrics q = c.getResources().getDisplayMetrics(); phone = (!Ui.MAC || System.getProperty("bg.phone") != null) && Math.min(q.widthPixels, q.heightPixels) < 500 * q.density; boolean mine = phone && (kind == SHOP || kind == BOARD); gap = mine ? P_STEP : kind == HERO ? HERO_STEP : kind == PICK ? PICK_STEP : STEP; top = mine ? kind == SHOP ? P_TOP : P_BOARD : kind == HERO ? HERO_TOP : kind == PICK ? PICK_TOP : kind == BOARD ? BOARD_TOP : TOP; key = mine ? kind == SHOP ? "ms" : "mb" : kind == HERO ? "h" : kind == PICK ? "p" : kind == BOARD ? "b" : "s2"; most = kind == HERO ? 4 : kind == PICK ? 3 : 7; paint.setTextAlign(Paint.Align.CENTER); paint.setTypeface(Ui.font(c, 1)); }
 
-    private float x(int slot, int count, float w, float h, float dx, float scale) { if (five(count)) return w * P_PICK_CENTER + (slot - 2) * h * P_PICK; return w * (gap == P_STEP ? P_CENTER : CENTER) + (slot - (count - 1) / 2f) * h * (gap != PICK_STEP || count <= 3 ? gap : count == 4 ? 0.25f : 0.13f) * scale + dx * h; }
+    private float x(int slot, int count, float w, float h, float dx, float scale) { if (five(count)) return w * P_PICK_CENTER + (slot - 2) * h * P_PICK; return w * (gap == P_STEP ? P_CENTER : gap == STEP ? T_CENTER : CENTER) + (slot - (count - 1) / 2f) * h * (gap != PICK_STEP || count <= 3 ? gap : count == 4 ? 0.25f : 0.13f) * scale + dx * h; }
     /** Taverne chronodistordue (cinq cartes) sur telephone : position mesuree. */
     private boolean five(int count) { return phone && kind == PICK && count == 5 && !test; }
     private float y(float h, float dy) { return !marks.isEmpty() && five(marks.get(0).count) ? h * P_PICK_TOP : h * (top + dy); }
@@ -62,7 +62,7 @@ class Dots extends View {
             float cx = x(k.slot, k.count, m.widthPixels, h, dx, scale) - loc[0] - (k.colors.size() - 1) * r * 1.15f;
             if (k.label.length() > 0) { String word = Lang.tr(k.label);
                 boolean act = k.best || k.sell; paint.setTextSize(h * (act ? 0.019f : k.tag ? 0.0145f : 0.022f)); float pad = act ? r * 0.8f : k.tag ? r * 0.55f : r, tall = r * (act ? 1.15f : k.tag ? 0.85f : 1.35f), w = paint.measureText(word) / 2 + pad, mid = k.colors.isEmpty() ? x(k.slot, k.count, m.widthPixels, h, dx, scale) - loc[0] : cx - r * 1.4f - w;
-                paint.setStyle(Paint.Style.FILL); paint.setColor(k.best ? Ui.GOLD : k.sell ? 0xFF12151A : k.tag ? 0x5912151A : 0xFF12151A); c.drawRoundRect(new RectF(mid - w, cy - tall, mid + w, cy + tall), tall, tall, paint);
+                paint.setStyle(Paint.Style.FILL); paint.setColor(k.best ? Ui.GOLD : k.sell ? 0xFF12151A : k.tag ? 0xA612151A : 0xFF12151A); c.drawRoundRect(new RectF(mid - w, cy - tall, mid + w, cy + tall), tall, tall, paint);
                 if (k.sell) { paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(h * 0.002f); paint.setColor(Ui.RED); c.drawRoundRect(new RectF(mid - w, cy - tall, mid + w, cy + tall), tall, tall, paint); paint.setStyle(Paint.Style.FILL); }
                 paint.setColor(k.best ? 0xFF1D1503 : k.tint); if (k.tag && !act) paint.setShadowLayer(h * 0.003f, 0, 0, 0xFF000000); c.drawText(word, mid, cy + h * (act ? 0.0067f : k.tag ? 0.0051f : 0.0078f), paint); paint.clearShadowLayer();
             }

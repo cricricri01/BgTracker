@@ -1,10 +1,10 @@
-- Objectif de croissance en haut de l'onglet Jouer : le moteur à trouver ou à nourrir, et ta croissance par tour comparée à celle des autres
-- Le même objectif reste visible quand le panneau est réduit
-- Les achats conseillés suivent cet objectif, et ton moteur n'est plus proposé à la vente sans bonne raison
-- Alerte quand tu gagnes encore mais que les autres grossissent plus vite
-- Les étiquettes du jeu ne passent plus par-dessus le panneau
-- Growth goal at the top of the Play tab: the card to find or feed, and your growth per turn compared with others
-- The same goal stays visible when the panel is collapsed
-- Buying advice follows that goal, and your scaling card is no longer sold without good reason
-- Warning when you're still winning but others are growing faster
-- Card tags no longer show on top of the panel
+- Tablette : le conseil réduit n'est plus coupé et reste entier près du bord de l'écran
+- Tablette et Mac : les étiquettes de la taverne sont au-dessus de chaque carte et ne cachent plus le prix. Un ancien réglage manuel de leur position est remis à zéro
+- Tablette et Mac : la famille des adversaires est accrochée à gauche du portrait, sans cacher le visage ni les PV
+- « Mixte » ne s'affiche plus quand l'adversaire a trop peu de serviteurs
+- La pastille de montée se cache quand elle n'a rien à dire
+- Tablet: the collapsed advice is no longer cut off and stays fully visible near the screen edge
+- Tablet and Mac: tavern tags sit above each card and no longer hide the price. Any older manual position is reset
+- Tablet and Mac: opponents' types are attached to the left of the portrait, without hiding the face or health
+- "Mixed" no longer shows when an opponent has too few minions
+- The upgrade badge hides when it has nothing to say

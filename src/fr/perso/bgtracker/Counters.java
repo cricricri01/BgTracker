@@ -54,6 +54,6 @@ class Counters {
     static String family(GameTracker.Board b) {
         if (b == null || b.minions.isEmpty()) return ""; Map<String, Integer> n = new TreeMap<String, Integer>(); int all = 0; String best = ""; int top = 0;
         for (GameTracker.Minion m : b.minions) { String id = m.cardId.endsWith("_G") ? m.cardId.substring(0, m.cardId.length() - 2) : m.cardId; Stats.Info x = Stats.info.get(id); if (x == null) continue; for (String r : Stats.FAMILIES) if (x.race.contains(r)) { Integer k = n.get(r); n.put(r, k = k == null ? 1 : k + 1); if (k > top) { top = k; best = r; } } }
-        return top >= 2 && top * 5 >= b.minions.size() * 2 ? best : "Mixte";
+        return top >= 2 && top * 5 >= b.minions.size() * 2 ? best : b.minions.size() < 4 ? "" : "Mixte"; // trop peu de serviteurs : rien a en dire
     }
 }

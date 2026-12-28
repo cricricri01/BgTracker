@@ -1,0 +1,7 @@
+package fr.perso.bgtracker;
+import android.content.*; import org.json.*;
+/** Un appareil fictif : args = identifiant, nom, deja associe a un autre (0/1), puis etapes "accueil:sec" et "synchro:sec". Accepte tout code. */
+public class NearSim { public static void main(final String[] a) throws Exception { System.setProperty("java.awt.headless", "true"); java.lang.reflect.Field f = mac.Main.class.getField("APP"); final Context c = new android.app.Application(); f.set(null, c); SharedPreferences p = Near.prefs(c); p.edit().putString("id", a[0]).apply(); if (a[2].equals("1")) p.edit().putString("peers", new JSONObject().put("00000000000000aa", new JSONObject().put("name", "Vieille tablette").put("secret", new String(new char[64]).replace('\0', '1'))).toString()).apply();
+  final long t0 = System.currentTimeMillis(); final String[] last = {""}; Near.changed = new Runnable() { public void run() { if (!Near.state.equals(last[0])) System.out.println(a[1] + " " + (System.currentTimeMillis() - t0) / 1000 + "s " + (last[0] = Near.state) + " " + Near.code); if (Near.code.length() > 0) Near.answer(true); } };
+  for (int i = 3; i < a.length; i++) { String[] q = a[i].split(":"); boolean sync = q[0].equals("synchro"); if (sync || Near.peers(c).length() > 0) Near.start(c, sync, false); else if (q[0].equals("accueil")) Near.stop(); Thread.sleep(Long.parseLong(q[1]) * 1000); }
+  System.out.println(a[1] + " FIN associes " + Near.peers(c).length() + (Near.done > 0 ? " SYNCHRO OK" : " ECHEC")); System.exit(0); } }

@@ -61,9 +61,11 @@ class Sync {
         JSONObject read() throws Exception { byte[] b = raw(MAX), p; try { p = cipher(Cipher.DECRYPT_MODE, rx, nr++).doFinal(b); } catch (GeneralSecurityException e) { throw new Refused("l'autre appareil n'est plus associé : refais l'association"); } return new JSONObject(unzip(new ByteArrayInputStream(p), MAX)); }
     }
     /** Une synchronisation complete. client : c'est moi qui ai ouvert la connexion. ask null = pas d'association possible maintenant. */
-    static Result talk(Socket s, boolean client, String id, String name, Peers peers, Ask ask, final Store st) throws Exception {
+    static Result talk(Socket s, boolean client, String id, String name, Peers peers, Ask ask, Store st) throws Exception { return talk(new Result(), s, client, id, name, peers, ask, st); }
+    /** r est rempli au fur et a mesure : l'appelant sait a qui il parlait meme si l'echange echoue. */
+    static Result talk(final Result r, Socket s, boolean client, String id, String name, Peers peers, Ask ask, final Store st) throws Exception {
         s.setSoTimeout(15000); s.setTcpNoDelay(true); final Wire w = new Wire(s); byte[] nonce = random(16); JSONObject me = new JSONObject().put("app", "bgtracker").put("v", 1).put("id", id).put("name", name).put("n", hex(nonce)).put("pair", ask != null);
-        byte[] a = me.toString().getBytes("UTF-8"), b; if (client) { w.raw(a); b = w.raw(4096); } else { b = w.raw(4096); w.raw(a); } JSONObject you = new JSONObject(new String(b, "UTF-8")); final Result r = new Result(); r.id = you.optString("id"); r.name = clean(you.optString("name"));
+        byte[] a = me.toString().getBytes("UTF-8"), b; if (client) { w.raw(a); b = w.raw(4096); } else { b = w.raw(4096); w.raw(a); } JSONObject you = new JSONObject(new String(b, "UTF-8")); r.id = you.optString("id"); r.name = clean(you.optString("name"));
         if (!you.optString("app").equals("bgtracker") || !r.id.matches("[0-9a-f]{16}") || r.id.equals(id)) throw new IOException("appareil inconnu"); if (you.optInt("v") != 1) throw new Refused("les deux appareils n'ont pas la même version de BG Tracker");
         byte[] hc = client ? a : b, hs = client ? b : a, secret = peers.secret(r.id); w.raw(new byte[]{(byte) (secret != null ? 1 : 0)}); boolean both = w.raw(1)[0] == 1 && secret != null;
         if (both) w.keys(hash("auto", secret, hc, hs), client);

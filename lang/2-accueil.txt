@@ -281,3 +281,4 @@ Dernières journées => Recent days
 {} aujourd'hui => {} today
 {} · {} aujourd'hui => {} · {} today
 {} : touche encore OK pour confirmer => {}: press OK again to confirm
+Rien ne vient ? Windows bloque peut-être BG Tracker : dans « Autoriser une application via le pare-feu Windows », coche-le pour les réseaux privés et publics. => Nothing showing up? Windows may be blocking BG Tracker: in “Allow an app through Windows Firewall”, tick it for private and public networks.

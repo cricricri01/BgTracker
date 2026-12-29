@@ -693,7 +693,7 @@ private ImageView pic(String card, int size) { ImageView v = new ImageView(this)
     /** Meilleur ordre avant le combat, contre le dernier plateau connu du prochain adversaire. */
 private void spot(GameTracker.State s, SimView.Data d) {
         SimView.Odds o = d.spot; if (o == null) return; String foe = "ton adversaire"; for (GameTracker.Player p : s.players) if (p.playerId == d.spotFoe) foe = p.name; LinearLayout c = card(Ui.CARD); orderHead(c, "Prochain : " + foe, o, 0); if (better(o)) order(c, o.order, 0);
-        c.addView(Ui.text(this, (better(o) ? "Dans cet ordre, contre" : o.won > 97 ? "Rien à changer, contre" : o.order.isEmpty() ? "Je cherche un meilleur ordre, contre" : o.won < 10 ? "Aucun ordre n'aide vraiment, contre" : "Ton ordre est déjà bon, contre") + " son plateau du tour " + d.spotSeen + (s.turn - d.spotSeen >= 2 ? ", qui a pu changer." : "."), 13, Ui.DIM, false), Ui.row(this, 8));
+        c.addView(Ui.text(this, (better(o) ? "Dans cet ordre, contre" : o.won > 97 ? "Rien à changer, contre" : o.order.isEmpty() ? "Je cherche un meilleur ordre, contre" : o.won < 10 ? "Aucun ordre n'aide vraiment, contre" : "Ton ordre est déjà bon, contre") + " son plateau du tour " + d.spotSeen + (s.turn - d.spotSeen >= 1 ? ", vieilli jusqu'à ce tour. C'est une estimation." : "."), 13, Ui.DIM, false), Ui.row(this, 8));
     }
 private void engine(GameTracker.State s) {
         Engine.Result e = move; if (e == null || e.best == null || e.turn != s.turn) { note("Calcul du meilleur coup…", Ui.DIM); return; }

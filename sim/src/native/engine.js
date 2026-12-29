@@ -415,7 +415,8 @@ function cardFlags(card) {
 
 // look vanilla to the classifier but act in combat and are not implemented
 const FORCE_COMBAT = new Set([]);
-const isSupported = (cards, id) => !id || IMPLEMENTED.has(id) || (!FORCE_COMBAT.has(id) && classify(cards.getCard(id)) === 'vanilla');
+// EBG_Spell_…e : bonus de caracteristiques laisse par un sort de taverne, deja compte dans les valeurs du serviteur
+const isSupported = (cards, id) => !id || /^EBG_Spell_\w+e\d*$/.test(id) || IMPLEMENTED.has(id) || (!FORCE_COMBAT.has(id) && classify(cards.getCard(id)) === 'vanilla');
 
 // every board of the combat (Duos: the teammates' too)
 const allSides = (bi) => [bi.playerBoard, bi.opponentBoard, bi.playerTeammateBoard, bi.opponentTeammateBoard].filter(Boolean);
@@ -650,14 +651,14 @@ function toProtocol(battleInfo, cards, { sims, threads, timeMs, seed = 0 }) {
     }
     if (ek) out.push(`EKDEAD ${s} ${ek}`);
     if (gi.ElementalsPlayedThisGame) out.push(`ELEMPLAYED ${s} ${gi.ElementalsPlayedThisGame}`);
-    // Ancestral Automatons summoned this game: player counter, else an Automaton's aura enchantment (+3/+2 per other one), else unknown (0)
+    // Ancestral Automatons summoned this game: player counter, else an Automaton's aura enchantment (+4/+2 per other one), else unknown (0)
     if (side.board.some((m) => [FX.PROTO_BUILDER, FX.AUTOMATON].includes(EFFECTS[m.cardId]?.fx) || /^BG32_172/.test(m.cardId)
       || (m.enchantments || []).some((e) => /^BG32_172(_G)?e$/.test(e.cardId)))) {
       let n = gi.AstralAutomatonsSummonedThisGame | 0;
       if (!n) for (const m of side.board) if (EFFECTS[m.cardId]?.fx === FX.AUTOMATON) {
         const g = m.cardId.endsWith('_G') ? 2 : 1;
         const e = (m.enchantments || []).find((x) => x.cardId === 'BG_TTN_401e');
-        n = Math.max(n, Math.round((e?.tagScriptDataNum1 | 0) / (3 * g)) + 1);
+        n = Math.max(n, Math.round((e?.tagScriptDataNum1 | 0) / (4 * g)) + 1);
       }
       if (n) out.push(`AUTOMATON ${s} ${n}`);
     }

@@ -18,23 +18,42 @@ class SimView {
         Map<Integer, String> foe = new HashMap<Integer, String>(); Map<Integer, Odds> preds = new HashMap<Integer, Odds>(), fights = new TreeMap<Integer, Odds>();
     }
     volatile Data data = new Data(); volatile String status = "démarrage"; volatile long version;
-    private final Context c; private final Runnable changed; private WebView web; private volatile boolean ready, dead;
+    private final Context c; private final Runnable changed; private WebView web; private volatile boolean ready, dead, off; private int life, tries; private boolean skip; private final List<String> game = new ArrayList<String>(); // game : partie en cours, pour la redonner a un simulateur relance (ordinateur)
     private final ArrayDeque<String> queue = new ArrayDeque<String>(); private StringBuilder part = new StringBuilder(); private long queued; private String last = "";
 
     SimView(Context ctx, Runnable onChange) {
-        c = ctx; changed = onChange;
+        c = ctx; changed = onChange; start();
+    }
+    private void start() {
         try {
-            web = new WebView(c); web.getSettings().setJavaScriptEnabled(true); web.addJavascriptInterface(new Bridge(), "B");
+            ready = false; web = new WebView(c); web.getSettings().setJavaScriptEnabled(true); web.addJavascriptInterface(new Bridge(++life), "B");
             web.loadUrl("file:///android_asset/sim.html");
         } catch (Throwable t) { dead = true; status = "indisponible : " + t; }
     }
     /** Thread de lecture : ne garde que les lignes utiles au simulateur. */
     void line(String l) {
-        if (dead || l.indexOf("GameState.") < 0 || l.indexOf("DebugPrintOptions") > 0) return;
+        if (off || l.indexOf("GameState.") < 0 || l.indexOf("DebugPrintOptions") > 0) return;
         synchronized (queue) {
+            if (l.indexOf("DebugPrintPower() - CREATE_GAME") > 0) fresh(); else if (dead || skip) return;
             part.append(l).append('\n'); queued += l.length();
             if (part.length() > 200000) { queue.add(part.toString()); part = new StringBuilder(); }
-            if (queued > 60000000L) { dead = true; status = "arrêté : trop de retard"; queue.clear(); part = new StringBuilder(); }
+            if (queued > 200000000L) { skip = true; status = "trop de retard, reprise à la prochaine partie"; queue.clear(); part = new StringBuilder(); queued = 0; }
+        }
+    }
+    /** Nouvelle partie : les anciennes parties encore en attente ne servent plus, et un simulateur arrêté repart. */
+    private void fresh() {
+        if (part.length() > 0) { queue.add(part.toString()); part = new StringBuilder(); }
+        if (queued > 3000000L || dead) { queue.clear(); queued = 0; } skip = false; tries = 0;
+        if (dead && Ui.MAC) { dead = false; game.clear(); start(); }
+    }
+    /** Sur ordinateur le simulateur est un programme à part : s'il s'arrête, on le relance et on lui redonne la partie en cours. */
+    private void again(String e) {
+        synchronized (queue) {
+            if (off) return; status = "échec : " + e;
+            if (!Ui.MAC || ++tries > 3) { dead = true; queue.clear(); part = new StringBuilder(); queued = 0; return; }
+            List<String> l = new ArrayList<String>(game); l.addAll(queue); queue.clear(); queue.addAll(l); game.clear(); queued = part.length(); for (String t : l) queued += t.length();
+            try { web.destroy(); } catch (Throwable ignored) { }
+            start();
         }
     }
     void pump() { if (!dead && ready) try { web.evaluateJavascript("pump()", null); } catch (Throwable t) { status = "erreur : " + t; } }
@@ -44,23 +63,25 @@ class SimView {
         web.evaluateJavascript("Sim.report()", new ValueCallback<String>() { public void onReceiveValue(String v) {
             try { out.got(new JSONArray("[" + v + "]").getString(0)); } catch (Exception e) { out.got(null); } } });
     }
-    void destroy() { dead = true; try { web.destroy(); } catch (Throwable ignored) { } }
+    void destroy() { off = dead = true; try { web.destroy(); } catch (Throwable ignored) { } }
 
     class Bridge {
+        private final int me; Bridge(int life) { me = life; }
         @JavascriptInterface public String cards() throws IOException { return new String(asset("cards.json"), "UTF-8"); }
         @JavascriptInterface public String engine() throws IOException { return Base64.encodeToString(asset("bgsim.wasm"), Base64.NO_WRAP); }
-        @JavascriptInterface public void ready() { ready = true; status = "prêt"; }
-        @JavascriptInterface public void failed(String e) { dead = true; status = "échec : " + e; }
+        @JavascriptInterface public void ready() { if (me != life) return; ready = true; status = "prêt"; }
+        @JavascriptInterface public void failed(String e) { if (me == life) again(e); }
         @JavascriptInterface public String take() {
             synchronized (queue) {
+                if (me != life) return "";
                 String s = queue.poll();
                 if (s == null && part.length() > 0) { s = part.toString(); part = new StringBuilder(); }
-                if (s != null) queued -= s.length();
+                if (s != null) { queued -= s.length(); if (Ui.MAC) { int n = s.indexOf('\n'); if (s.lastIndexOf("CREATE_GAME", n < 0 ? s.length() : n) >= 0) game.clear(); game.add(s); } }
                 return s == null ? "" : s;
             }
         }
         @JavascriptInterface public void state(String s) {
-            if (s.equals(last)) return;
+            if (me != life || s.equals(last)) return;
             last = s; try { data = parse(s); version++; Ui.MAIN.post(changed); } catch (JSONException e) { status = "lecture : " + e; }
         }
     }

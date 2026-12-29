@@ -33,6 +33,7 @@ Assistant pour les Champs de bataille de Hearthstone, sur Android, Windows et Ma
 - Téléphone et tablette n'ont pas la même disposition de jeu : `phone()` dans `OverlayService`, constantes `P_…` dans `Dots`.
 - Le journal annonce des choses avant qu'elles soient à l'écran : `ChoiceCardMgr` dit quand un choix est vraiment visible.
 - Un nouveau pouvoir ou sort s'ajoute dans `Powers` ; sans entrée, il reçoit une note prudente. `test/BiasTest` mesure la part de sorts, serviteurs, montées et pouvoirs conseillés sur des parties enregistrées.
+- Après un patch du jeu, `sim/patch.py` liste les cartes changées : relire celles marquées ENGINE dans `sim/bgsim.cpp`, où des valeurs sont écrites en dur, puis `sim/build.sh` et copier `sim.js` et `bgsim.wasm` dans `assets/`.
 - Un conseil faux est pire que pas de conseil. Dans le doute, l'appli se tait ou dit que c'est une estimation.
 
 ## Publier une version

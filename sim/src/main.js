@@ -3,23 +3,68 @@
 const { GameState } = require('./gamestate'); const { blockers, toProtocol } = require('./native/engine'); const wasm = require('./wasm');
 const { lobbyTribes, mainTribe } = require('./tribes'); const { Cards } = require('./ref');
 let cards, gs, seed, foes, fights, preds, jobs = [], busy = false, lastKey = '', steady = 0, errors = [], buys = null, buyKey = '', buySteady = 0, spot = null, spotKey = '', spotSteady = 0;
+let shopEnd = null, gains = null; // mon plateau a la fin de l'achat, et ce que les effets de fin de tour y ont ajoute
 let offers, slots, finds, lastMap = null, seen = 0, choosing = false; // cartes proposees pendant la partie
 const COPIES = [0, 15, 15, 13, 11, 9, 7, 5];
 const fail = (w, e) => { errors.push(w + ' : ' + ((e && e.message) || e)); if (errors.length > 5) errors.shift(); };
-function clear() { foes = new Map(); fights = new Map(); preds = new Map(); jobs = []; lastKey = ''; steady = 0; buys = null; buyKey = ''; spot = null; spotKey = ''; offers = new Map(); slots = []; finds = []; }
+function clear() { shopEnd = null; gains = null; foes = new Map(); fights = new Map(); preds = new Map(); jobs = []; lastKey = ''; steady = 0; buys = null; buyKey = ''; spot = null; spotKey = ''; offers = new Map(); slots = []; finds = []; }
 async function init(list, bytes) {
   cards = new Cards(list); await wasm.load(bytes); clear(); seed = null; gs = new GameState();
   gs.on('combat', (info, meta) => {
     try {
       if (gs.isDuos || !meta.oppPlayerId) return;
+      learn(info.playerBoard.board, meta.turn);
       foes.set(meta.oppPlayerId, { board: info.opponentBoard, turn: meta.turn, tribe: mainTribe(info.opponentBoard.board.map((m) => m.cardId), cards) });
       if (!fights.has(meta.turn)) { const f = { turn: meta.turn, opp: meta.oppPlayerId }; fights.set(meta.turn, f); jobs.unshift({ info, sims: 20000, ms: 700, done: (r) => { Object.assign(f, r); if (r.won < 97 && info.playerBoard.board.length > 1) jobs.push({ reorder: true, info, fight: f }); } }); }
     } catch (e) { fail('combat', e); }
   });
 }
+// Force d'un adversaire, mesuree sur 37 parties (173 adversaires revus) : total attaque + vie et nombre de serviteurs habituels a chaque tour.
+const TYPICAL = [5, 5, 5, 14, 25, 36, 57, 98, 160, 268, 520, 840, 1390, 2100, 2700, 3700, 5000, 6400], BODIES = [1, 1, 1, 2, 3, 4, 5, 6, 6, 7];
+const usual = (t) => TYPICAL[Math.min(Math.max(t, 1), TYPICAL.length - 1)], FILL = 'BG30_103'; // FILL : serviteur sans effet en combat
+/** Plateau adverse vu il y a quelques tours, vieilli jusqu'a aujourd'hui ; mult : plus fort ou plus faible que prevu. */
+function aged(f, turn, mult = 1) {
+  const old = f.board.board, gap = turn - f.turn; if (gap <= 0) return f.board;
+  const sum = old.reduce((a, m) => a + m.attack + m.health, 0) || 5, goal = usual(turn) * Math.pow(sum / usual(f.turn), Math.pow(0.8, gap)) * mult;
+  const board = old.slice(), size = Math.max(old.length, BODIES[Math.min(turn, BODIES.length - 1)]), mid = old.map((m) => m.attack + m.health).sort((x, y) => x - y)[old.length >> 1] || 2;
+  for (let i = old.length; i < size; i++) board.push({ entityId: -100 - i, cardId: FILL, attack: mid / 2, health: mid / 2, maxHealth: mid / 2, enchantments: [], tags: {} });
+  const now = board.reduce((a, m) => a + m.attack + m.health, 0) || 1, g = goal / now, up = (v) => Math.max(1, Math.round(v * g));
+  return { ...f.board, board: board.map((m) => ({ ...m, attack: m.attack ? up(m.attack) : 0, health: up(m.health), maxHealth: up(m.maxHealth ?? m.health) })) };
+}
+const SPREAD = [-1.53, -0.89, -0.49, -0.16, 0.16, 0.49, 0.89, 1.53]; // huit forces aussi probables les unes que les autres
+/** Chances contre un adversaire dont on ne connait qu'un ancien plateau : moyenne sur huit forces plausibles. them(m) donne son plateau pour une force. */
+async function guess(info, f, them, sims, ms) {
+  const gap = info.gameState.currentTurn - f.turn; if (gap <= 0) return simulate({ ...info, opponentBoard: them(1) }, sims, ms);
+  const sd = gap <= 2 ? 0.55 : 0.72, r = { won: 0, tied: 0, lost: 0, kill: 0, die: 0, dealt: 0, taken: 0, sims: 0, missing: [] }; let w = 0, l = 0;
+  const k = 1 / SPREAD.length;
+  for (const z of SPREAD) {
+    const x = await simulate({ ...info, opponentBoard: them(Math.exp(z * sd)) }, Math.ceil(sims * k), ms / 4); for (const i of ['won', 'tied', 'lost', 'kill', 'die']) r[i] += k * x[i];
+    r.dealt += k * x.won * x.dealt; w += k * x.won; r.taken += k * x.lost * x.taken; l += k * x.lost; r.sims += x.sims; if (z === 0.16) { r.dealtRange = x.dealtRange; r.missing = x.missing; }
+    if (x.lost >= 1 && (!r.takenRange || z === 0.16)) r.takenRange = x.takenRange;
+  }
+  r.dealt = w ? r.dealt / w : 0; r.taken = l ? r.taken / l : 0; r.takenRange = r.takenRange || [0, 0]; return r;
+}
+const plainId = (id) => id.replace(/_G$/, ''), lateText = (id) => /end of (your |each )?turn/i.test((cards.getCard(id)?.text || '').replace(/<[^>]+>|\[x\]/g, '').replace(/\s+/g, ' '));
+/** Compare mon plateau avant et apres les effets de fin de tour. */
+function learn(board, turn) {
+  const was = shopEnd; shopEnd = null; gains = null; if (!was) return;
+  const by = new Map(was.map((m) => [m.entityId, m])), l = {};
+  for (const m of board) { const o = by.get(m.entityId); if (!o) continue; const a = m.attack - o.attack, h = m.health - o.health, k = plainId(m.cardId); (l[k] = l[k] || []).push({ a: Math.max(0, a), h: Math.max(0, h), s: o.attack + o.health }); }
+  for (const k in l) l[k].sort((x, y) => y.s - x.s);
+  if (Object.values(l).some((v) => v.some((x) => x.a + x.h > 0))) gains = { turn, l, src: was.filter((m) => lateText(m.cardId)).length };
+}
+/** Mon plateau tel qu'il sera apres mes effets de fin de tour, s'ils font comme au tour d'avant. */
+function ready(mine, turn) {
+  if (!gains || turn - gains.turn !== 1) return mine;
+  const k = gains.src ? Math.min(1, mine.board.filter((m) => lateText(m.cardId)).length / gains.src) : 1; if (!k) return mine;
+  const rank = {}, out = new Map();
+  for (const m of [...mine.board].sort((x, y) => y.attack + y.health - x.attack - x.health)) { const c = plainId(m.cardId), g = (gains.l[c] || [])[rank[c] = (rank[c] ?? -1) + 1]; if (g) out.set(m, { ...m, attack: m.attack + Math.round(g.a * k), health: m.health + Math.round(g.h * k), maxHealth: (m.maxHealth ?? m.health) + Math.round(g.h * k) }); }
+  return { ...mine, board: mine.board.map((m) => out.get(m) || m) };
+}
 function feed(text) {
   for (const l of text.split('\n')) {
     try { note(l); } catch (e) { fail('cartes', e); }
+    if (l.indexOf('Entity=GameEntity tag=STEP value=MAIN_END') > 0 && !gs.inCombat) try { const h = gs.heroOf(true); shopEnd = h ? gs.buildBoard(h, h.get('CONTROLLER'), true).board : null; } catch (e) { fail('fin de tour', e); }
     try { gs.line(l); } catch (e) { fail('journal', e); }
     if (l.indexOf('tag=GAME_SEED value=') > 0) { const s = /GAME_SEED value=(\S+)/.exec(l)[1]; if (s !== seed) { seed = s; clear(); } }
   }
@@ -61,8 +106,7 @@ async function simulate(info, sims, ms) {
 function planPredictions() {
   if (gs.inCombat || gs.gameOver || !gs.isBattlegrounds || gs.isDuos || !foes.size) return;
   const hero = gs.heroOf(true); if (!hero) return;
-  const mine = gs.buildBoard(hero, hero.get('CONTROLLER'), true); if (!mine.board.length) return;
-  const turn = Math.ceil((gs.entities.get(gs.gameEntityId)?.get('TURN') || 0) / 2);
+  const turn = Math.ceil((gs.entities.get(gs.gameEntityId)?.get('TURN') || 0) / 2), mine = ready(gs.buildBoard(hero, hero.get('CONTROLLER'), true), turn); if (!mine.board.length) return;
   const key = turn + mine.board.map((m) => `${m.cardId},${m.attack},${m.health},${m.divineShield},${m.reborn},${m.taunt},${m.venomous}`).join('|') + [...foes].map(([p, f]) => p + ':' + f.turn);
   if (key !== lastKey) { lastKey = key; steady = 0; return; } // attend que le plateau soit stable
   if (++steady !== 2) return;
@@ -70,9 +114,9 @@ function planPredictions() {
   jobs = jobs.filter((j) => !j.pred);
   for (const [pid, f] of [...foes].sort((a, b) => (b[0] === next) - (a[0] === next))) {
     const p = place.get(pid); if (p && p.hp <= 0) { preds.delete(pid); continue; }
-    const them = p ? { ...f.board, player: { ...f.board.player, hpLeft: p.hp } } : f.board;
-    const info = { playerBoard: mine, opponentBoard: them, options: { applyDamageCap: true }, gameState: { currentTurn: turn, numberOfPlayersAlive: gs.playersAlive(), anomalies: gs.anomalies(), validTribes: gs.validTribes() } };
-    jobs.push({ pred: true, info, sims: pid === next ? 8000 : 3000, ms: 300, done: (r) => preds.set(pid, { ...r, turn: f.turn }) });
+    const them = (m) => { const now = aged(f, turn, m); return p ? { ...now, player: { ...now.player, hpLeft: p.hp } } : now; };
+    const info = { playerBoard: mine, options: { applyDamageCap: true }, gameState: { currentTurn: turn, numberOfPlayersAlive: gs.playersAlive(), anomalies: gs.anomalies(), validTribes: gs.validTribes() } };
+    jobs.push({ pred: true, run: async () => { preds.set(pid, { ...await guess(info, f, them, pid === next ? 8000 : 3000, 300), turn: f.turn }); } });
   }
 }
 /** Chaque serviteur en vente est ajoute a mon plateau puis joue contre le prochain adversaire (ou le dernier vu). */
@@ -80,12 +124,12 @@ function planBuys() {
   if (gs.inCombat || gs.gameOver || !gs.isBattlegrounds || gs.isDuos || !foes.size) return;
   const hero = gs.heroOf(true); if (!hero) return; const me = hero.get('CONTROLLER'), next = gs.playerEntity(true)?.get('NEXT_OPPONENT_PLAYER_ID'), turn = Math.ceil((gs.entities.get(gs.gameEntityId)?.get('TURN') || 0) / 2);
   const shop = [...gs.entities.values()].filter((e) => e.get('ZONE') === 'PLAY' && e.get('CARDTYPE') === 'MINION' && e.get('CONTROLLER') !== me && e.get('ZONE_POSITION') > 0 && e.cardId); if (!shop.length) return;
-  const mine = gs.buildBoard(hero, me, true), board = mine.board, pid = foes.has(next) && turn - foes.get(next).turn <= 2 ? next : [...foes].sort((a, b) => b[1].turn - a[1].turn)[0][0];
+  const mine = ready(gs.buildBoard(hero, me, true), turn), board = mine.board, pid = foes.has(next) && turn - foes.get(next).turn <= 2 ? next : [...foes].sort((a, b) => b[1].turn - a[1].turn)[0][0];
   const key = turn + '/' + pid + '/' + shop.map((e) => e.id) + '/' + board.map((m) => `${m.cardId},${m.attack},${m.health}`); if (key !== buyKey) { buyKey = key; buySteady = 0; return; } if (++buySteady !== 2) return;
-  const p = gs.leaderboard().find((x) => x.playerId === pid), f = foes.get(pid), them = p && p.hp > 0 ? { ...f.board, player: { ...f.board.player, hpLeft: p.hp } } : f.board; let weak = 0; board.forEach((m, i) => { if (m.attack + m.health < board[weak].attack + board[weak].health) weak = i; });
+  const p = gs.leaderboard().find((x) => x.playerId === pid), f = foes.get(pid), them = (m) => { const now = aged(f, turn, m); return p && p.hp > 0 ? { ...now, player: { ...now.player, hpLeft: p.hp } } : now; }; let weak = 0; board.forEach((m, i) => { if (m.attack + m.health < board[weak].attack + board[weak].health) weak = i; });
   jobs = jobs.filter((j) => !j.buy);
   jobs.push({ buy: true, run: async () => {
-    const play = (b, sims) => simulate({ playerBoard: { ...mine, board: b }, opponentBoard: them, options: { applyDamageCap: true }, gameState: { currentTurn: turn, numberOfPlayersAlive: gs.playersAlive(), anomalies: gs.anomalies(), validTribes: gs.validTribes() } }, sims, 120);
+    const play = (b, sims) => guess({ playerBoard: { ...mine, board: b }, options: { applyDamageCap: true }, gameState: { currentTurn: turn, numberOfPlayersAlive: gs.playersAlive(), anomalies: gs.anomalies(), validTribes: gs.validTribes() } }, f, them, sims, 120);
     const r = { turn, foe: pid, seen: f.turn, base: await play(board, 3000), cards: {} }; for (const e of shop) { const m = gs.toBoardEntity(e), b = board.length >= 7 ? board.map((x, i) => (i === weak ? m : x)) : [...board, m]; r.cards[e.cardId.replace(/_G$/, '')] = await play(b, 2000); }
     if (key === buyKey) buys = r;
   } });
@@ -94,13 +138,15 @@ function planBuys() {
 function planSpot() {
   if (gs.inCombat || gs.gameOver || !gs.isBattlegrounds || gs.isDuos || !foes.size) return;
   const hero = gs.heroOf(true); if (!hero) return; const next = gs.playerEntity(true)?.get('NEXT_OPPONENT_PLAYER_ID'), turn = Math.ceil((gs.entities.get(gs.gameEntityId)?.get('TURN') || 0) / 2), f = foes.get(next); if (!f || turn - f.turn > 5) { spot = null; return; }
-  const mine = gs.buildBoard(hero, hero.get('CONTROLLER'), true), b = mine.board; if (b.length < 3) { spot = null; return; }
+  const mine = ready(gs.buildBoard(hero, hero.get('CONTROLLER'), true), turn), b = mine.board; if (b.length < 3) { spot = null; return; }
   const key = turn + '/' + next + '/' + b.map((m) => `${m.cardId},${m.attack},${m.health},${m.divineShield},${m.reborn}`); if (key !== spotKey) { spotKey = key; spotSteady = 0; spot = null; return; } if (++spotSteady !== 5) return;
-  const p = gs.leaderboard().find((x) => x.playerId === next), them = p && p.hp > 0 ? { ...f.board, player: { ...f.board.player, hpLeft: p.hp } } : f.board;
-  const info = { playerBoard: mine, opponentBoard: them, options: { applyDamageCap: true }, gameState: { currentTurn: turn, numberOfPlayersAlive: gs.playersAlive(), anomalies: gs.anomalies(), validTribes: gs.validTribes() } };
+  const p = gs.leaderboard().find((x) => x.playerId === next), them = (m) => { const now = aged(f, turn, m); return p && p.hp > 0 ? { ...now, player: { ...now.player, hpLeft: p.hp } } : now; };
+  const info = { playerBoard: mine, opponentBoard: them(1), options: { applyDamageCap: true }, gameState: { currentTurn: turn, numberOfPlayersAlive: gs.playersAlive(), anomalies: gs.anomalies(), validTribes: gs.validTribes() } };
   jobs = jobs.filter((j) => !j.spot); jobs.push({ spot: true, run: async () => {
-    const r = await simulate(info, 6000, 300), o = { turn, foe: next, seen: f.turn, won: r.won, tied: r.tied, lost: r.lost, die: r.die }; if (key !== spotKey) return; spot = o; if (r.won > 97 || r.won + r.tied < 0.5 && r.lost > 99.5 && f.turn < turn - 2) return;
-    const stop = () => key !== spotKey || gs.inCombat || jobs.some((j) => j.buy); await reorder(info, o, stop); if (key === spotKey) { if (o.better) spot = { ...o }; else if (!gs.inCombat) spotSteady = 0; } // interrompu par un calcul plus urgent : on reessaie
+    const r = await guess(info, f, them, 6000, 300), o = { turn, foe: next, seen: f.turn, won: r.won, tied: r.tied, lost: r.lost, die: r.die }; if (key !== spotKey) return; spot = o; if (r.won > 97 || r.won + r.tied < 0.5 && r.lost > 99.5 && f.turn < turn - 2) return;
+    const stop = () => key !== spotKey || gs.inCombat || jobs.some((j) => j.buy); const c = await simulate(info, 6000, 300), z = { won: c.won, tied: c.tied, lost: c.lost }; await reorder(info, z, stop);
+    if (z.better) { const e = z.better, y = e.gain > 0 ? await guess({ ...info, playerBoard: { ...mine, board: e.from.map((i) => b[i]) } }, f, them, 6000, 300) : r; o.better = { ...e, gain: y.won + y.tied / 2 - r.won - r.tied / 2, won: y.won, tied: y.tied, lost: y.lost }; }
+    if (key === spotKey) { if (o.better) spot = { ...o }; else if (!gs.inCombat) spotSteady = 0; } // interrompu par un calcul plus urgent : on reessaie
   } });
 }
 /** Avec le recul : un autre placement de mes serviteurs aurait-il mieux marche contre ce plateau ? */
@@ -125,4 +171,4 @@ function tick() {
   const foe = {}; for (const [p, f] of foes) foe[p] = f.tribe || '';
   return JSON.stringify({ seed: seed || '', tribes, foe, preds: Object.fromEntries(preds), fights: [...fights.values()].filter((f) => f.won !== undefined), buys, spot, waiting: jobs.length + (busy ? 1 : 0), errors });
 }
-module.exports = { init, feed, tick, report, _: { gs: () => gs } };
+module.exports = { init, feed, tick, report, _: { gs: () => gs, ready, aged, guess, simulate, foes: () => foes } };

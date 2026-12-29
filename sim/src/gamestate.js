@@ -234,7 +234,7 @@ class GameState extends EventEmitter {
       if (tag === 'BACON_IN_COMBAT_PHASE') {
         if (value === 1 && !this.inCombat) this.startCombat();
         else if (value === 0 && this.inCombat) this.endCombat();
-      } else if (tag === 'STEP' && value === 'MAIN_START' && this.inCombat) {
+      } else if (this.inCombat && (tag === 'STEP' && value === 'MAIN_START' || tag === '2022' && value === 0)) { // 2022 : plateaux poses ; seul repere quand le combat suit une taverne temporelle
         this.combat.started = true; // boards may still be created inside MAIN_START blocks
       } else if (tag === 'STEP' && value === 'MAIN_ACTION' && this.inCombat && !this.combat.snapshotTaken) {
         this.takeSnapshot();

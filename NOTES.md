@@ -1,6 +1,8 @@
-- Windows : les parties jouées, synchronisées ou importées sont enfin toutes gardées. Avant, seule la première l'était
-- Windows : les stats en ligne et les noms de cartes se mettent bien à jour après le premier jour
-- « Importer depuis le journal » est aussi en bas de Mes parties, et répare les parties enregistrées à moitié
-- Windows: games you play, sync or import are now all kept. Before, only the first one was
-- Windows: online stats and card names now update properly after the first day
-- "Import from the log" is also at the bottom of My games, and repairs half-saved games
+- Ordinateur : les chances de victoire reviennent. Le simulateur s'arrêtait pour de bon quand l'appli démarrait après une longue session, et il repart maintenant tout seul s'il s'arrête
+- Les chances s'affichent aussi au combat qui suit une taverne temporelle
+- Combats mis à jour avec les cartes actuelles : Ancestral Automaton (+4/+2), Unholy Ritual, Humming Bird, Goldrinn's Blessing, Lurking Leviathan, Light Generator, Sin'dorei Straight Shot, Voidtouched Geopriestess, Timewarped Cage Gnawer, Timewarped Spawn of N'Zoth
+- Avant le combat, l'estimation compte tes effets de fin de tour et le fait que l'adversaire a grandi depuis son dernier plateau connu. Elle dit moins souvent 100 %
+- Computer: win chances are back. The simulator stopped for good when the app started after a long session, and it now restarts by itself if it stops
+- Chances also show for the fight that follows a Timewarped Tavern
+- Fights updated to current cards: Ancestral Automaton (+4/+2), Unholy Ritual, Humming Bird, Goldrinn's Blessing, Lurking Leviathan, Light Generator, Sin'dorei Straight Shot, Voidtouched Geopriestess, Timewarped Cage Gnawer, Timewarped Spawn of N'Zoth
+- Before a fight, the estimate counts your end of turn effects and the fact that the opponent grew since their last known board. It says 100% less often

@@ -220,7 +220,7 @@ struct Side {
   int heroAvenge = 0;          // Broodmother avenge progress this combat
   int quillN = 0, quillProg = 0;  // Quilligraphy Set: Avenge (N): Blood Gems +1 Health
   int handN = 0;               // cards in hand (max 10)
-  int automN = 0;              // Ancestral Automatons summoned this game (each new one has +3/+2 per other)
+  int automN = 0;              // Ancestral Automatons summoned this game (each new one has +4/+2 per other)
   int elemPlayed = 0;          // Elementals played this game (Flourishing Frostling stats)
   int mechDead = 0;            // friendly Mechs that died this combat (Elementium Squirrel Bomb)
   int eclUsed = 0;             // Eclipsion Illidari: attacks made Immune so far
@@ -332,7 +332,7 @@ struct Combat {
       for (int i = 0; i < b.n; i++) {
         Minion &l = b.m[i];
         if (i == pos || l.dead || CARDS[l.card].effect != FX_LEVIATHAN) continue;
-        int inc = 2 * std::max(1, CARDS[l.card].p1);
+        int inc = CARDS[l.card].sd[1] ? CARDS[l.card].sd[1] : 3 * std::max(1, CARDS[l.card].p1);
         int bonus = l.sd2 ? l.sd2 : l.sd1 ? l.sd1 : inc;
         b.m[pos].atk += bonus;
         l.sd1 = bonus; l.sd2 = bonus + inc;
@@ -340,9 +340,9 @@ struct Combat {
       for (int i = 0; i < b.n; i++)  // Banana Slamma: double / triple its Attack
         if (i != pos && !b.m[i].dead && CARDS[b.m[i].card].effect == FX_BANANA) b.m[pos].atk *= std::max(2, CARDS[b.m[i].card].p1);
     }
-    if (CARDS[mm.card].effect == FX_AUTOMATON && aura) {  // Ancestral Automaton: +3/+2 (golden +6/+4) for each other one summoned this game
+    if (CARDS[mm.card].effect == FX_AUTOMATON && aura) {  // Ancestral Automaton: +4/+2 (golden +8/+4) for each other one summoned this game
       int m = std::max(1, CARDS[mm.card].p1);
-      b.m[pos].atk += 3 * m * b.automN; b.m[pos].hp += 2 * m * b.automN; b.m[pos].maxHp += 2 * m * b.automN;
+      b.m[pos].atk += 4 * m * b.automN; b.m[pos].hp += 2 * m * b.automN; b.m[pos].maxHp += 2 * m * b.automN;
       b.automN++;
     }
     if (aura) summonHooks(s, pos);
@@ -391,8 +391,8 @@ struct Combat {
         k.atk += a; k.hp += h; k.maxHp += h;
         buffDeity(s, a, h);
       }
-      if (fx == FX_AUTOMATON && def(t).effect == FX_AUTOMATON) {  // other Ancestral Automatons: +3/+2 (golden +6/+4) per Automaton summoned
-        int m = std::max(1, def(k).p1); k.atk += 3 * m; k.hp += 2 * m; k.maxHp += 2 * m;
+      if (fx == FX_AUTOMATON && def(t).effect == FX_AUTOMATON) {  // other Ancestral Automatons: +4/+2 (golden +8/+4) per Automaton summoned
+        int m = std::max(1, def(k).p1); k.atk += 4 * m; k.hp += 2 * m; k.maxHp += 2 * m;
       }
       if (fx == FX_TW_DEADSTOMPER) { int v = k.sd1 ? k.sd1 : 4 * std::max(1, def(k).p1); for (int j = 0; j < b.n; j++) if (!b.m[j].dead) b.m[j].atk += v; }
     }
@@ -443,7 +443,7 @@ struct Combat {
       int fx = def(k).effect, m = std::max(1, def(k).p1);
       if (fx == FX_DJINNI) { int a = sdv(k, 1) * m, h = sdv(k, 2) * m; k.atk += a; k.hp += h; k.maxHp += h; }
       if (fx == FX_DUELIST) { int a = sdv(k, 1) * m, h = sdv(k, 2) * m; for (int j = 0; j < b.n; j++) if (!b.m[j].dead) { b.m[j].atk += a; b.m[j].hp += h; b.m[j].maxHp += h; atkGained(b.m[j], a); } }
-      if (fx == FX_GEOPRIESTESS) { int q = sdv(k, 1); for (int j = 0; j < b.n; j++) if (!b.m[j].dead) playGems(s, b.m[j], q); }
+      if (fx == FX_GEOPRIESTESS) { int q = sdv(k, 1); for (int j = 0; j < b.n; j++) if (j != i && !b.m[j].dead) playGems(s, b.m[j], q); }
     }
   }
   // after summoning for dead #order, dead minions further left now have more minions to their right
@@ -478,7 +478,7 @@ struct Combat {
       Minion &x = b.m[i];
       if (x.dead) continue;
       if (def(x).effect == FX_HAMMER_HERO) { int a = sdv(x, 1), h = sdv(x, 2); for (int j = 0; j < b.n; j++) if (!b.m[j].dead) { b.m[j].atk += a; b.m[j].hp += h; b.m[j].maxHp += h; atkGained(b.m[j], a); } }
-      if (def(x).effect == FX_LIGHT_GEN) b.spellA += std::max(1, def(x).p1);
+      if (def(x).effect == FX_LIGHT_GEN) b.spellA += std::max(1, sdv(x, 1));
       if (def(x).effect == FX_MECHEREL && &x != &t && !(x.flags & DS) && x.hp > 0) gainKw(s, x, DS);
       if (def(x).effect == FX_TW_GEMSPLITTER) b.gemA += x.sd1 ? x.sd1 : std::max(1, def(x).p1);
       if (def(x).effect == FX_HOPEBRINGER) {  // permanently improves its Start of Combat buff by +4/+3 (golden +8/+6)
@@ -729,8 +729,8 @@ struct Combat {
     if (spell == 0) {
       int a = 1 + b.spellA + ga, h = 1 + b.spellH + 2 * ga;
       for (int i = 0; i < b.n; i++) if (!b.m[i].dead) { b.m[i].atk += a; b.m[i].hp += h; b.m[i].maxHp += h; }
-    } else if (spell == 3) {  // Goldrinn's Blessing: your Beasts have +1/+1 this game (wherever they are)
-      int a = 1 + b.spellA + ga, h = 1 + b.spellH + 2 * ga;
+    } else if (spell == 3) {  // Goldrinn's Blessing: your Beasts have +2/+2 this game (wherever they are)
+      int a = 2 + b.spellA + ga, h = 2 + b.spellH + 2 * ga;
       b.beastAtk += a; b.beastHp += h;
       for (int i = 0; i < b.n; i++) if (!b.m[i].dead && CARDS[b.m[i].card].beast) { b.m[i].atk += a; b.m[i].hp += h; b.m[i].maxHp += h; }
     } else if (spell == 1) {
@@ -867,11 +867,6 @@ struct Combat {
           if (b.m[g].uid != att.uid) b.m[g].atk += v;
         }
       if (c.effect == FX_CONTORTIONIST) { b.spellA += sdv(att, 1); b.spellH += sdv(att, 2); }  // Rally: Tavern spells give an extra +sd1/+sd2
-      if (c.beast) {  // Timewarped Cage Gnawer: whenever another friendly Beast attacks, cast Goldrinn's Blessing (golden twice)
-        int casts = 0;
-        for (int g = 0; g < b.n; g++) if (b.m[g].uid != att.uid && !b.m[g].dead && def(b.m[g]).effect == FX_TW_GNAWER) casts += std::max(1, def(b.m[g]).p1);
-        for (int k = 0; k < casts; k++) castSpell(s, 3);
-      }
       if (c.dragon)  // Roaring Recruiter: whenever another friendly Dragon attacks, give it +sd1/+sd2
         for (int g = 0; g < b.n; g++)
           if (b.m[g].uid != att.uid && !b.m[g].dead && def(b.m[g]).effect == FX_RECRUITER) { att.atk += b.m[g].sd1; att.hp += b.m[g].sd2; att.maxHp += b.m[g].sd2; }
@@ -1235,8 +1230,8 @@ struct Combat {
     }
     if (def(b.m[i]).effect == FX_HUMMINGBIRD) {
       int x = std::max(1, def(b.m[i]).p1);
-      b.beastAtk += x;
-      for (int k = 0; k < b.n; k++) if (!b.m[k].dead && CARDS[b.m[k].card].beast) b.m[k].atk += x;
+      b.auraA += x;  // all your minions, new ones too
+      for (int k = 0; k < b.n; k++) if (!b.m[k].dead) { b.m[k].atk += x; atkGained(b.m[k], x); }
     }
     if (def(b.m[i]).effect == FX_DIREMUCK && b.nPend < 4) {
       bool anyHand = false;
@@ -1756,7 +1751,7 @@ struct Combat {
       count += times;
       for (int t = 0; t < times; t++) for (int i = 0; i < sd[s].n; i++) { Minion &x = sd[s].m[i]; if (!x.dead && x.uid != d.m.uid) { x.atk += d.m.atk; x.hp += d.m.maxHp; x.maxHp += d.m.maxHp; } }
     }
-    if (d.m.rit && SKELETON_TOKEN >= 0) { count += times * d.m.rit; summonAt(s, d, SKELETON_TOKEN, 2 * times * d.m.rit, 1, 1); }  // Unholy Ritual
+    if (d.m.rit && SKELETON_TOKEN >= 0) { count += times * d.m.rit; summonAt(s, d, SKELETON_TOKEN, times * d.m.rit, 1, 1); }  // Unholy Ritual: one Skeleton each
     if (d.m.ench & E_REPLICATE) {  // Sneed's Replicate: a random minion from a Tier lower
       int t = std::max(1, def(d.m).tier - 1);
       count += times;
@@ -1921,7 +1916,7 @@ struct Combat {
           return;
         case FX_PRICKLY: b.gemA += m; return;  // your Blood Gems give an extra +1 (golden +2) Attack
         case FX_TW_GOLDRINN: for (int k = 0; k < 2 * m; k++) castSpell(s, 3); return;  // cast Goldrinn's Blessing twice (golden 4x)
-        case FX_SPAWN_NZOTH: buffDeity(s, d.m.atk * m, d.m.maxHp * m); return;  // its maximum stats to your Deity (golden: double)
+        case FX_SPAWN_NZOTH: buffDeity(s, d.m.atk * m, 0); return;  // its maximum Attack to your Deity (golden: double)
         case FX_INFESTOR:  // two (golden four) 1/1 Tentacles with this minion's Attack
           if (TENTACLE_AB_CARD >= 0)
             for (int k = 0; k < c.p4; k++) {
@@ -2266,6 +2261,7 @@ struct Combat {
         continue;
       }
       if (def(x).effect == FX_LURKER) { int v = std::max(1, def(x).p1); x.atk += v; x.hp += v; x.maxHp += v; continue; }  // Avenge (1): +1/+1
+      if (def(x).effect == FX_TW_GNAWER && ++x.av >= std::max(1, sdv(x, 1))) { x.av = 0; for (int r = 0; r < std::max(1, def(x).p1); r++) castSpell(s, 3); continue; }  // Goldrinn's Blessing
       if (def(x).effect == FX_PREACHER && ++x.av >= std::max(1, sdv(x, 1))) { x.av = 0; buffDeity(s, sdv(x, 2), sdv(x, 3)); continue; }  // Deity +sd2/+sd3
       if (def(x).effect == FX_RIBBITING && ++x.av >= std::max(1, sdv(x, 1))) { x.av = 0; b.spellA += sdv(x, 2); b.spellH += sdv(x, 3); continue; }
       if (def(x).effect == FX_DEFLECTOR && ++x.av >= std::max(1, def(x).sd[0] ? def(x).sd[0] : 3)) { x.av = 0; x.flags |= DS; x.dsc = std::max(1, x.dsc); }
@@ -2590,9 +2586,9 @@ struct Combat {
         for (int g = 0; g < a.n; g++) if (!a.m[g].dead && def(a.m[g]).effect == FX_ECLIPSION) ch = std::max(ch, std::max(1, def(a.m[g]).p1));
         if (a.eclUsed < ch) { a.eclUsed++; eclImm = true; }
       }
-      if (CARDS[att2.card].effect == FX_STRAIGHT_SHOT) {  // Rally: remove Reborn and Taunt from the target
+      if (CARDS[att2.card].effect == FX_STRAIGHT_SHOT) {  // Rally: remove Reborn, Taunt and Resilient from the target
         int tj = ti < d.n ? ti : -1;
-        if (tj >= 0) d.m[tj].flags &= ~(REBORN | TAUNT);
+        if (tj >= 0) d.m[tj].flags &= ~(REBORN | TAUNT | RESILIENT);
       }
       if (CARDS[att2.card].effect == FX_RAVAGER) {  // Rally: its Attack as damage to the target and one (golden: both) neighbour(s)
         int v = att2.atk;
